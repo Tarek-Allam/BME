@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOP: Optovue XR Avanti Data Collection</title>
+    <title>إجراء تشغيل قياسي: جمع بيانات جهاز Optovue XR Avanti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
             background: #e8ecf1;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 30px 20px;
+            direction: rtl;
+            text-align: right;
         }
-
         .sop-container {
             max-width: 1000px;
             width: 100%;
@@ -28,60 +27,33 @@
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
             border-radius: 12px;
             padding: 50px 55px;
-            transition: all 0.2s;
         }
-
-        /* Header */
         .sop-header {
             text-align: center;
             border-bottom: 3px solid #1a4d7a;
             padding-bottom: 20px;
             margin-bottom: 30px;
         }
-
-        .sop-header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #1a2e44;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .sop-header .subtitle {
-            font-size: 15px;
-            color: #3d5a73;
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
-
-        .sop-header .doc-id {
-            font-size: 13px;
-            color: #7a8b9c;
-            margin-top: 6px;
-        }
-
-        /* Meta info */
+        .sop-header h1 { font-size: 24px; font-weight: 800; color: #1a2e44; margin-bottom: 6px; }
+        .sop-header .subtitle { font-size: 16px; color: #3d5a73; font-weight: 600; }
+        .sop-header .doc-id { font-size: 13px; color: #7a8b9c; margin-top: 6px; direction: ltr; }
         .meta-info {
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
             background: #f4f7fa;
             padding: 14px 22px;
             border-radius: 8px;
             margin-bottom: 30px;
             font-size: 14px;
             color: #2c3e50;
-            border-left: 4px solid #1a4d7a;
+            border-right: 4px solid #1a4d7a;
         }
-
-        .meta-info span strong {
-            color: #1a2e44;
-        }
-
-        /* Section titles */
+        .meta-info span strong { color: #1a2e44; }
         .section-title {
             font-size: 17px;
-            font-weight: 700;
+            font-weight: 800;
             color: #1a2e44;
             margin-top: 28px;
             margin-bottom: 12px;
@@ -91,11 +63,10 @@
             align-items: center;
             gap: 10px;
         }
-
         .section-title .badge {
             background: #1a4d7a;
             color: white;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             border-radius: 50%;
             width: 28px;
@@ -105,27 +76,15 @@
             justify-content: center;
             flex-shrink: 0;
         }
-
-        /* Content text */
-        p,
-        li {
-            font-size: 15px;
-            line-height: 1.65;
-            color: #1e2b36;
+        p, li { font-size: 15px; line-height: 1.75; color: #1e2b36; }
+        ul, ol { padding-right: 25px; margin-top: 6px; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        .ltr-inline {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-weight: 600;
         }
-
-        ul,
-        ol {
-            padding-left: 25px;
-            margin-top: 6px;
-            margin-bottom: 10px;
-        }
-
-        li {
-            margin-bottom: 4px;
-        }
-
-        /* Special blocks */
         .highlight-box {
             background: #f0f6ff;
             border: 1px solid #b8d0e8;
@@ -134,11 +93,7 @@
             margin: 14px 0;
             font-size: 14.5px;
         }
-
-        .highlight-box strong {
-            color: #0d3b66;
-        }
-
+        .highlight-box strong { color: #0d3b66; }
         .path-box {
             background: #f5f5f5;
             border-left: 4px solid #6b8fa8;
@@ -148,149 +103,70 @@
             color: #1e2b36;
             border-radius: 4px;
             margin: 8px 0;
+            direction: ltr;
+            text-align: left;
             word-break: break-all;
         }
-
         .license-list {
             list-style: none;
-            padding-left: 0;
+            padding-right: 0;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             margin: 10px 0 6px;
         }
-
         .license-list li {
             background: #eef3f9;
             padding: 6px 18px;
             border-radius: 20px;
-            font-weight: 500;
+            font-weight: 600;
             border: 1px solid #c8d8e8;
             font-size: 14px;
             color: #1a3a5e;
+            direction: ltr;
         }
-
-        /* Step styling */
-        .step {
-            padding-left: 8px;
-            margin-bottom: 6px;
-        }
-
-        .step strong {
-            color: #1a4d7a;
-        }
-
-        /* Print styles */
+        .step strong { color: #1a4d7a; }
         @media print {
-            body {
-                background: #fff;
-                padding: 0;
-                display: block;
-            }
-
-            .sop-container {
-                box-shadow: none;
-                border-radius: 0;
-                padding: 40px 45px;
-                max-width: 100%;
-                page-break-inside: avoid;
-            }
-
-            .section-title {
-                break-after: avoid;
-            }
-
-            .highlight-box,
-            .path-box {
-                break-inside: avoid;
-            }
-
-            .meta-info {
-                background: #f4f7fa !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            .license-list li {
-                background: #eef3f9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            .badge {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
+            body { background: #fff; padding: 0; display: block; }
+            .sop-container { box-shadow: none; border-radius: 0; padding: 35px 40px; max-width: 100%; }
+            .section-title { break-after: avoid; }
+            .highlight-box, .path-box { break-inside: avoid; }
+            .meta-info, .license-list li, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
-
-        /* Responsive */
         @media (max-width: 700px) {
-            .sop-container {
-                padding: 30px 22px;
-            }
-
-            .sop-header h1 {
-                font-size: 19px;
-            }
-
-            .meta-info {
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .license-list li {
-                font-size: 13px;
-                padding: 4px 14px;
-            }
+            .sop-container { padding: 28px 20px; }
+            .sop-header h1 { font-size: 20px; }
         }
     </style>
 </head>
 <body>
-
     <div class="sop-container">
-
-        <!-- HEADER -->
         <div class="sop-header">
-            <h1>Standard Operating Procedure</h1>
-            <div class="subtitle">Optovue XR Avanti — System Data Collection &amp; Verification</div>
+            <h1>إجراء التشغيل القياسي (Standard Operating Procedure)</h1>
+            <div class="subtitle">جهاز Optovue XR Avanti — جمع بيانات النظام والتحقق من التراخيص</div>
             <div class="doc-id">SOP-OPT-001 &nbsp;|&nbsp; Revision 1.0</div>
         </div>
-
-        <!-- META -->
         <div class="meta-info">
-            <span><strong>Department:</strong> Biomedical Engineering / IT</span>
-            <span><strong>Effective Date:</strong> _______________</span>
-            <span><strong>Review Date:</strong> _______________</span>
+            <span><strong>القسم:</strong> الهندسة الطبية الحيوية / تقنية المعلومات</span>
+            <span><strong>تاريخ السريان:</strong> _______________</span>
+            <span><strong>تاريخ المراجعة:</strong> _______________</span>
         </div>
-
-        <!-- PURPOSE & SCOPE -->
-        <div class="section-title">
-            <span class="badge">i</span> Purpose &amp; Scope
-        </div>
+        <div class="section-title"><span class="badge">i</span> الغرض والنطاق</div>
         <p>
-            This document outlines the standard procedure for verifying software licenses, generating patient reports,
-            and collecting system logs and diagnostic data from the <strong>Optovue XR Avanti</strong> device.
-            It applies to all personnel responsible for the maintenance, troubleshooting, or data backup of the system.
+            يوضح هذا المستند الإجراء القياسي للتحقق من تراخيص البرمجيات، وإنشاء تقارير المرضى، وجمع سجلات النظام والبيانات التشخيصية من جهاز <span class="ltr-inline">Optovue XR Avanti</span>.
+            ويُطبق هذا الإجراء على جميع المهندسين والفنيين المسؤولين عن صيانة النظام أو استكشاف أعطاله أو أخذ نسخ احتياطية لبياناته.
         </p>
-
-        <!-- PREREQUISITES -->
-        <div class="section-title">
-            <span class="badge">0</span> Prerequisites
-        </div>
+        <div class="section-title"><span class="badge">0</span> المتطلبات المسبقة</div>
         <ul>
-            <li>Access to the Optovue XR Avanti system with appropriate user permissions.</li>
-            <li>A clean, formatted USB drive with sufficient storage capacity.</li>
+            <li>صلاحية الدخول إلى نظام <span class="ltr-inline">Optovue XR Avanti</span> بصلاحيات مستخدم مناسبة.</li>
+            <li>وحدة تخزين <span class="ltr-inline">USB</span> نظيفة ومهيأة بسعة تخزينية كافية.</li>
         </ul>
-
-        <!-- STEP 1 -->
-        <div class="section-title">
-            <span class="badge">1</span> License Verification
-        </div>
+        <div class="section-title"><span class="badge">1</span> التحقق من التراخيص (License Verification)</div>
         <ol>
-            <li class="step">Open the <strong>XR Avanti</strong> software.</li>
-            <li class="step">Navigate to the <strong>Help</strong> menu and select <strong>About RTVUE XR</strong>.</li>
-            <li class="step">In the window that appears, click the <strong>View All Licenses</strong> button.</li>
-            <li class="step">Verify that the following licenses are present and active:</li>
+            <li class="step">افتح برنامج <strong><span class="ltr-inline">XR Avanti</span></strong>.</li>
+            <li class="step">انتقل إلى قائمة <strong><span class="ltr-inline">Help</span></strong> واختر <strong><span class="ltr-inline">About RTVUE XR</span></strong>.</li>
+            <li class="step">في النافذة التي ستظهر، اضغط على زر <strong><span class="ltr-inline">View All Licenses</span></strong>.</li>
+            <li class="step">تحقق من أن التراخيص التالية موجودة ومفعّلة:</li>
         </ol>
         <ul class="license-list">
             <li>AngioVUE</li>
@@ -299,121 +175,90 @@
             <li>Cornea Power</li>
         </ul>
         <div class="highlight-box">
-            <strong>&#128247; Capture a screenshot</strong> of the license window as proof of verification and save it to the USB drive.
+            <strong>&#128247; التقط لقطة شاشة (Screenshot)</strong> لنافذة التراخيص كإثبات للتحقق واحفظها على وحدة الـ <span class="ltr-inline">USB</span>.
         </div>
-
-        <!-- STEP 2 -->
-        <div class="section-title">
-            <span class="badge">2</span> Generating Patient Reports
-        </div>
+        <div class="section-title"><span class="badge">2</span> إنشاء تقارير المرضى (Generating Patient Reports)</div>
         <ol>
-            <li class="step">On the main <strong>Patient Window</strong>, use the search bar to find the designated <strong>service patient</strong>.</li>
-            <li class="step">Select the service patient's name from the Patient tab.</li>
-            <li class="step">Right-click on the patient's visit and select <strong>Add Visit</strong>.</li>
-            <li class="step">In the new visit window, select the following scan types:</li>
+            <li class="step">في نافذة المرضى الرئيسية <strong><span class="ltr-inline">Patient Window</span></strong>، استخدم شريط البحث للعثور على مريض الخدمة المخصص <strong><span class="ltr-inline">service patient</span></strong>.</li>
+            <li class="step">اختر اسم مريض الخدمة من تبويب <span class="ltr-inline">Patient</span>.</li>
+            <li class="step">انقر بزر الفأرة الأيمن على زيارة المريض واختر <strong><span class="ltr-inline">Add Visit</span></strong>.</li>
+            <li class="step">في نافذة الزيارة الجديدة، اختر نوعي الفحص التاليين:</li>
         </ol>
         <ul>
-            <li><strong>OU Retina Map and ONH</strong></li>
-            <li><strong>Pachymetry Wide</strong></li>
+            <li><strong><span class="ltr-inline">OU Retina Map and ONH</span></strong></li>
+            <li><strong><span class="ltr-inline">Pachymetry Wide</span></strong></li>
         </ul>
         <ol start="5">
-            <li class="step">Once the scans are complete, <strong>print the reports</strong> for your records and save digital copies to the USB drive.</li>
+            <li class="step">بعد اكتمال الفحوصات، <strong>اطبع التقارير</strong> لسجلاتك واحفظ نسخاً رقمية منها على وحدة الـ <span class="ltr-inline">USB</span>.</li>
         </ol>
-
-        <!-- STEP 3 -->
-        <div class="section-title">
-            <span class="badge">3</span> Log File Collection
-        </div>
+        <div class="section-title"><span class="badge">3</span> جمع ملفات السجلات (Log File Collection)</div>
         <ol>
-            <li class="step">Open <strong>File Explorer</strong>.</li>
-            <li class="step">Navigate to the following path:</li>
+            <li class="step">افتح مستكشف الملفات <strong><span class="ltr-inline">File Explorer</span></strong>.</li>
+            <li class="step">انتقل إلى المسار التالي:</li>
         </ol>
         <div class="path-box">C:\Optovue</div>
         <ol start="3">
-            <li class="step">Locate the <strong>logs</strong> folder.</li>
-            <li class="step"><strong>Copy</strong> the entire <code>logs</code> folder to the prepared USB drive.</li>
+            <li class="step">حدد موقع مجلد <strong><span class="ltr-inline">logs</span></strong>.</li>
+            <li class="step"><strong>انسخ</strong> مجلد <span class="ltr-inline">logs</span> بالكامل إلى وحدة الـ <span class="ltr-inline">USB</span> المجهزة.</li>
         </ol>
-
-        <!-- STEP 4 -->
-        <div class="section-title">
-            <span class="badge">4</span> Database Backup Verification
-        </div>
+        <div class="section-title"><span class="badge">4</span> التحقق من النسخ الاحتياطي لقاعدة البيانات (Database Backup Verification)</div>
         <ol>
-            <li class="step">Open <strong>File Explorer</strong>.</li>
-            <li class="step">Navigate to the D: drive.</li>
-            <li class="step">Go to the directory:</li>
+            <li class="step">افتح مستكشف الملفات <strong><span class="ltr-inline">File Explorer</span></strong>.</li>
+            <li class="step">انتقل إلى القرص <span class="ltr-inline">D:</span>.</li>
+            <li class="step">افتح المجلد التالي:</li>
         </ol>
         <div class="path-box">D:\DbBkup</div>
         <ol start="4">
-            <li class="step">Verify that a folder exists for the current date (e.g., a folder named <code>DbYYMMDD</code> like <code>Db261205</code>).</li>
-            <li class="step"><strong>Copy</strong> the current date's backup folder to the USB drive.</li>
+            <li class="step">تحقق من وجود مجلد بتاريخ اليوم الحالي (مثلاً مجلد بصيغة <span class="ltr-inline">DbYYMMDD</span> مثل <span class="ltr-inline">Db261205</span>).</li>
+            <li class="step"><strong>انسخ</strong> مجلد النسخة الاحتياطية الخاص بتاريخ اليوم إلى وحدة الـ <span class="ltr-inline">USB</span>.</li>
         </ol>
-
-        <!-- STEP 5 -->
-        <div class="section-title">
-            <span class="badge">5</span> Disk Management Screenshot
-        </div>
+        <div class="section-title"><span class="badge">5</span> لقطة شاشة لإدارة الأقراص (Disk Management Screenshot)</div>
         <ol>
-            <li class="step">Press <strong>Win + R</strong> on the keyboard to open the Run dialog box.</li>
-            <li class="step">Type <code>diskmgmt.msc</code> and press <strong>Enter</strong>.</li>
-            <li class="step">Maximize the Disk Management window.</li>
-            <li class="step"><strong>Capture a screenshot</strong> of the window, ensuring it clearly shows the hard disk details (partitions, sizes, health status). Save to the USB drive.</li>
+            <li class="step">اضغط على <strong><span class="ltr-inline">Win + R</span></strong> من لوحة المفاتيح لفتح نافذة التشغيل <span class="ltr-inline">Run</span>.</li>
+            <li class="step">اكتب <span class="ltr-inline">diskmgmt.msc</span> ثم اضغط <strong><span class="ltr-inline">Enter</span></strong>.</li>
+            <li class="step">قم بتكبير نافذة إدارة الأقراص (<span class="ltr-inline">Disk Management</span>).</li>
+            <li class="step"><strong>التقط لقطة شاشة</strong> للنافذة مع التأكد من وضوح تفاصيل القرص الصلب (الأقسام، المساحات، وحالة السلامة)، واحفظها على وحدة الـ <span class="ltr-inline">USB</span>.</li>
         </ol>
-
-        <!-- STEP 6 -->
-        <div class="section-title">
-            <span class="badge">6</span> Event Log Collection
-        </div>
+        <div class="section-title"><span class="badge">6</span> جمع سجلات الأحداث (Event Log Collection)</div>
         <ol>
-            <li class="step">Press <strong>Win + R</strong> to open the Run dialog, type <code>eventvwr.msc</code>, and press <strong>Enter</strong>.</li>
-            <li class="step">In the Event Viewer, navigate to <strong>Windows Logs &gt; Application</strong>.</li>
-            <li class="step">From the <strong>Actions</strong> pane on the right, select <strong>Save All Events As…</strong>.</li>
-            <li class="step">Save the file with the name <code>34519Apps</code> to the USB drive.</li>
-            <li class="step">Navigate to <strong>Windows Logs &gt; System</strong>.</li>
-            <li class="step">From the <strong>Actions</strong> pane, select <strong>Save All Events As…</strong>.</li>
-            <li class="step">Save the file with the name <code>34519Sys</code> to the USB drive.</li>
+            <li class="step">اضغط على <strong><span class="ltr-inline">Win + R</span></strong>، واكتب <span class="ltr-inline">eventvwr.msc</span> ثم اضغط <strong><span class="ltr-inline">Enter</span></strong>.</li>
+            <li class="step">في عارض الأحداث (<span class="ltr-inline">Event Viewer</span>)، انتقل إلى <strong><span class="ltr-inline">Windows Logs &gt; Application</span></strong>.</li>
+            <li class="step">من قائمة الإجراءات <strong><span class="ltr-inline">Actions</span></strong>، اختر <strong><span class="ltr-inline">Save All Events As…</span></strong>.</li>
+            <li class="step">احفظ الملف باسم <span class="ltr-inline">34519Apps</span> على وحدة الـ <span class="ltr-inline">USB</span>.</li>
+            <li class="step">انتقل إلى <strong><span class="ltr-inline">Windows Logs &gt; System</span></strong>.</li>
+            <li class="step">من قائمة الإجراءات <strong><span class="ltr-inline">Actions</span></strong>، اختر <strong><span class="ltr-inline">Save All Events As…</span></strong>.</li>
+            <li class="step">احفظ الملف باسم <span class="ltr-inline">34519Sys</span> على وحدة الـ <span class="ltr-inline">USB</span>.</li>
         </ol>
-
-        <!-- STEP 7 -->
-        <div class="section-title">
-            <span class="badge">7</span> Final Data Consolidation
-        </div>
+        <div class="section-title"><span class="badge">7</span> تجميع البيانات النهائية (Final Data Consolidation)</div>
         <ol>
-            <li class="step">Ensure all collected items are saved to the <strong>clean USB drive</strong>:</li>
+            <li class="step">تأكد من حفظ جميع العناصر التالية على <strong>وحدة الـ <span class="ltr-inline">USB</span> النظيفة</strong>:</li>
         </ol>
         <ul>
-            <li>License verification screenshot(s)</li>
-            <li>Patient reports (printed + digital copies)</li>
-            <li><code>logs</code> folder from <code>C:\Optovue</code></li>
-            <li>Current date's database backup folder from <code>D:\DbBkup</code></li>
-            <li>Disk Management screenshot</li>
-            <li><code>34519Apps</code> event log file</li>
-            <li><code>34519Sys</code> event log file</li>
+            <li>لقطة (أو لقطات) شاشة التحقق من التراخيص</li>
+            <li>تقارير المريض التجريبي (نسخ مطبوعة + نسخ رقمية)</li>
+            <li>مجلد <span class="ltr-inline">logs</span> من المسار <span class="ltr-inline">C:\Optovue</span></li>
+            <li>مجلد النسخ الاحتياطي لقاعدة البيانات بتاريخ اليوم من المسار <span class="ltr-inline">D:\DbBkup</span></li>
+            <li>لقطة شاشة إدارة الأقراص (<span class="ltr-inline">Disk Management</span>)</li>
+            <li>ملف سجل الأحداث <span class="ltr-inline">34519Apps</span></li>
+            <li>ملف سجل الأحداث <span class="ltr-inline">34519Sys</span></li>
         </ul>
         <ol start="2">
-            <li class="step">Safely eject the USB drive from the system.</li>
+            <li class="step">قم بإخراج وحدة الـ <span class="ltr-inline">USB</span> بأمان (<span class="ltr-inline">Safely eject</span>) من النظام.</li>
         </ol>
-
-        <!-- SIGN OFF -->
-        <div class="section-title" style="margin-top: 40px;">
-            <span class="badge">&#10003;</span> Sign-Off
-        </div>
+        <div class="section-title" style="margin-top: 40px;"><span class="badge">&#10003;</span> الاعتماد والتوقيع (Sign-Off)</div>
         <div style="display: flex; justify-content: space-between; gap: 30px; margin-top: 18px; flex-wrap: wrap;">
             <div style="flex: 1; min-width: 180px;">
-                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>Performed by:</strong></p>
-                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">Name / Signature / Date</p>
+                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>تم التنفيذ بواسطة (Performed by):</strong></p>
+                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">الاسم / التوقيع / التاريخ</p>
             </div>
             <div style="flex: 1; min-width: 180px;">
-                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>Verified by:</strong></p>
-                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">Name / Signature / Date</p>
+                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>تمت المراجعة بواسطة (Verified by):</strong></p>
+                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">الاسم / التوقيع / التاريخ</p>
             </div>
         </div>
-
         <div style="text-align: center; margin-top: 35px; font-size: 12px; color: #95a5b8; border-top: 1px solid #d0dce8; padding-top: 14px;">
-            — End of Procedure —
+            — نهاية الإجراء —
         </div>
-
     </div>
-
 </body>
 </html>

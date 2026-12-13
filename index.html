@@ -407,7 +407,7 @@
 
           <div class="form-group">
             <label>نوع الجهاز:</label>
-            <select id="deviceSelect" onchange="toggleInput('deviceSelect', 'newDeviceGroup', 'NEW_DEVICE')">
+            <select id="deviceSelect" onchange="onDeviceChanged()">
               <option value="INTALIGHT DREAM OCTA VG100D">INTALIGHT DREAM OCTA VG100D</option>
               <option value="INTALIGHT DREAM OCTA VG200D">INTALIGHT DREAM OCTA VG200D</option>
               <option value="INTALIGHT DREAM OCTA VG200C">INTALIGHT DREAM OCTA VG200C</option>
@@ -518,10 +518,14 @@
           <div class="sop-reader-box">
             <div class="sop-reader-header">
               <strong id="sopTitleText" style="color:#0a2540; font-size:14px;">إجراء التشغيل القياسي (SOP)</strong>
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <a id="sopDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini hidden" style="text-decoration:none; padding:3px 10px; font-size:11.5px;">فتح نموذج الطباعة (SOP)</a>
                 <span id="sopCodeBadge" class="sop-code-pill">SOP</span>
               </div>
+            </div>
+            <div id="deviceSopsBar" class="hidden" style="background:#f8fafc; border:1px dashed #93c5fd; border-radius:8px; padding:8px 10px; margin-bottom:8px;">
+              <strong id="deviceSopsBarTitle" style="font-size:12px; color:#1e40af; display:block;">إجراءات التشغيل القياسية (SOPs) الخاصة بالجهاز:</strong>
+              <div id="deviceSopsList"></div>
             </div>
             <div id="sopObjectiveText" style="font-size:12.5px; color:#334155;"></div>
             <div id="sopSafetyText" class="sop-safety-alert"></div>
@@ -613,6 +617,8 @@
         if (json && typeof json === "object") {
           checklistsData = json;
           renderChecklistForTask();
+          var curDev = document.getElementById("deviceSelect");
+          if (curDev) renderDeviceSopsPanel(curDev.value);
           return;
         }
       }
@@ -632,12 +638,16 @@
   }
 
   function renderChecklistForTask() {
+    var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || "";
+    renderChecklistByKey(taskVal);
+  }
+
+  function renderChecklistByKey(sopKey) {
     var container = document.getElementById("checklistContainer");
     var hintEl = document.getElementById("checklistSourceHint");
     if (!container) return;
 
-    var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || "";
-    var sopObj = (checklistsData && checklistsData[taskVal]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
+    var sopObj = (checklistsData && checklistsData[sopKey]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
 
     var sopCode = sopObj.code || "SOP-GEN";
     var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (taskVal || "عام"));
@@ -965,6 +975,7 @@
 
     renderEngineersUI();
     renderChecklistForTask();
+    updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
 
     var today = new Date().toISOString().split("T")[0];
     if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
@@ -1034,6 +1045,123 @@
     else group.classList.add("hidden");
   }
 
+  const DEFAULT_DEVICE_SOPS = {
+    "OPTOVUE XRAVANTI OCTA": [
+      {
+        code: "SOP-OPT-001",
+        title: "Optovue XR Avanti — System Data Collection & Verification",
+        url: "SOP-OPT-001_AR.html",
+        checklistKey: "Optovue XR Avanti — System Data Collection & Verification"
+      }
+    ],
+    "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer": [
+      {
+        code: "SOP-FPS-PPM-001",
+        title: "Preventive Maintenance (PPM) – STERLINK FPS-15SP",
+        url: "PLASMA.html",
+        checklistKey: "Preventive Maintenance (PPM) – STERLINK FPS-15SP"
+      }
+    ]
+  };
+
+  function getDeviceSopsList(deviceVal) {
+    var list = [];
+    var seenCodes = {};
+    if (checklistsData && typeof checklistsData === "object") {
+      Object.keys(checklistsData).forEach(function(key) {
+        var entry = checklistsData[key];
+        if (entry && Array.isArray(entry.devices) && entry.devices.indexOf(deviceVal) !== -1) {
+          var code = entry.code || key;
+          if (!seenCodes[code]) {
+            seenCodes[code] = true;
+            list.push({
+              code: code,
+              title: entry.title || key,
+              url: entry.docUrl || "",
+              checklistKey: key
+            });
+          }
+        }
+      });
+    }
+    var defaults = DEFAULT_DEVICE_SOPS[deviceVal] || [];
+    defaults.forEach(function(item) {
+      if (!seenCodes[item.code]) {
+        seenCodes[item.code] = true;
+        list.push(item);
+      }
+    });
+    return list;
+  }
+
+  function renderDeviceSopsPanel(deviceVal) {
+    var bar = document.getElementById("deviceSopsBar");
+    var listContainer = document.getElementById("deviceSopsList");
+    var titleEl = document.getElementById("deviceSopsBarTitle");
+    if (!bar || !listContainer) return;
+
+    var sops = getDeviceSopsList(deviceVal);
+    if (!sops || sops.length === 0) {
+      bar.classList.add("hidden");
+      listContainer.innerHTML = "";
+      return;
+    }
+
+    titleEl.innerText = "إجراءات التشغيل القياسية (SOPs) الخاصة بالجهاز (" + sops.length + "):";
+    listContainer.innerHTML = "";
+
+    sops.forEach(function(sop) {
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:7px; padding:6px 10px; margin-top:6px;";
+
+      var info = document.createElement("span");
+      info.style.cssText = "font-size:12px; font-weight:700; color:#0a2540;";
+      info.innerText = sop.code + " — " + sop.title;
+      row.appendChild(info);
+
+      var btns = document.createElement("div");
+      btns.style.cssText = "display:flex; gap:6px; flex-wrap:wrap;";
+
+      if (sop.checklistKey && checklistsData[sop.checklistKey]) {
+        var applyBtn = document.createElement("button");
+        applyBtn.type = "button";
+        applyBtn.className = "btn-mini";
+        applyBtn.style.cssText = "padding:3px 9px; font-size:11px; background-color:#0f62fe;";
+        applyBtn.innerText = "تطبيق خطواته هنا";
+        applyBtn.onclick = function() {
+          renderChecklistByKey(sop.checklistKey);
+        };
+        btns.appendChild(applyBtn);
+      }
+
+      if (sop.url) {
+        var openLink = document.createElement("a");
+        openLink.href = sop.url;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.className = "btn-mini";
+        openLink.style.cssText = "text-decoration:none; padding:3px 9px; font-size:11px; background-color:#0e6027;";
+        openLink.innerText = "فتح ملف SOP";
+        btns.appendChild(openLink);
+      }
+
+      row.appendChild(btns);
+      listContainer.appendChild(row);
+    });
+
+    bar.classList.remove("hidden");
+  }
+
+  function updateDeviceSopLink(deviceVal, _unused) {
+    renderDeviceSopsPanel(deviceVal);
+  }
+
+  function onDeviceChanged() {
+    toggleInput("deviceSelect", "newDeviceGroup", "NEW_DEVICE");
+    var deviceVal = document.getElementById("deviceSelect").value;
+    renderDeviceSopsPanel(deviceVal);
+  }
+
   function onTaskTypeChanged() {
     var taskVal = document.getElementById("taskSelect").value;
     var demoGroup = document.getElementById("demoDatesGroup");
@@ -1067,6 +1195,7 @@
       document.getElementById("newDeviceGroup").classList.remove("hidden");
       document.getElementById("newDeviceName").value = deviceName;
     }
+    updateDeviceSopLink(deviceSelect.value, false);
   }
 
   function populateDropdownList(selectId, items, placeholderText) {
