@@ -83,6 +83,34 @@
       { "id": "emrg_4", "step": "04", "title": "توثيق التوصيات والمتابعة", "detail": "كتابة تقرير واضح بالأسباب الجذرية وأي قطع غيار مطلوبة للمتابعة.", "required": true }
     ]
   },
+  "فحص وجمع بيانات Optovue XR Avanti": {
+    "code": "SOP-OPT-001",
+    "title": "إجراء جمع بيانات النظام والتحقق من التراخيص — Optovue XR Avanti (System Data Collection & Verification)",
+    "objective": "التحقق من التراخيص البرمجية، إنشاء تقارير الفحص للمريض التجريبي، وجمع سجلات النظام والنسخ الاحتياطية على وحدة USB (Verify licenses, generate patient reports, and collect system logs and diagnostic data).",
+    "safety": "استخدم وحدة USB نظيفة ومهيأة بسعة كافية، وقم بإخراجها بأمان (Safely Eject) بعد اكتمال النسخ (Clean, formatted USB drive with sufficient storage; safely eject after completion).",
+    "steps": [
+      { "id": "opt_1", "step": "01", "title": "التحقق من التراخيص (License Verification)", "detail": "فتح Help > About RTVUE XR > View All Licenses والتأكد من تفعيل AngioVUE وAngioAnalytics وEpithelium Mapping وCornea Power وحفظ لقطة شاشة على USB.", "required": true },
+      { "id": "opt_2", "step": "02", "title": "إنشاء تقارير المرضى (Generating Patient Reports)", "detail": "البحث عن service patient، إضافة زيارة (Add Visit)، اختيار OU Retina Map and ONH وPachymetry Wide، وطباعة التقارير وحفظ نسخ رقمية على USB.", "required": true },
+      { "id": "opt_3", "step": "03", "title": "جمع ملفات السجلات (Log File Collection)", "detail": "فتح مستكشف الملفات والانتقال إلى C:\\Optovue ونسخ مجلد logs بالكامل إلى وحدة USB.", "required": true },
+      { "id": "opt_4", "step": "04", "title": "التحقق من النسخ الاحتياطي لقاعدة البيانات (Database Backup Verification)", "detail": "الانتقال إلى D:\\DbBkup والتحقق من وجود مجلد التاريخ الحالي (DbYYMMDD) ونسخه إلى وحدة USB.", "required": true },
+      { "id": "opt_5", "step": "05", "title": "لقطة شاشة لإدارة الأقراص (Disk Management Screenshot)", "detail": "تشغيل diskmgmt.msc عبر Win + R وتكبير النافذة والتقاط لقطة شاشة واضحة للأقراص وحفظها على USB.", "required": true },
+      { "id": "opt_6", "step": "06", "title": "جمع سجلات الأحداث (Event Log Collection)", "detail": "تشغيل eventvwr.msc وحفظ Windows Logs > Application باسم 34519Apps وWindows Logs > System باسم 34519Sys على وحدة USB.", "required": true },
+      { "id": "opt_7", "step": "07", "title": "تجميع البيانات النهائية وإخراج USB بأمان (Final Data Consolidation)", "detail": "التأكد من حفظ جميع العناصر السبعة على وحدة USB النظيفة ثم إخراجها بأمان (Safely eject).", "required": true }
+    ]
+  },
+  "صيانة وقائية STERLINK FPS-15SP": {
+    "code": "SOP-FPS-PPM-001",
+    "title": "الصيانة الوقائية (PPM) — STERLINK FPS-15SP Low-Temperature Plasma Sterilizer",
+    "objective": "تعريف إجراء الصيانة الوقائية القياسي (6 أشهر و12 شهراً) والفحص والمعايرة وتغيير الزيت والفلاتر والتصعيد الشرطي لفك مضخة التفريغ وتسجيل الحالة النهائية للمهندس القادم.",
+    "safety": "في حال كان الزيت داكناً أو عكراً بالماء أو عدسة البيان غير واضحة، يجب فك مضخة التفريغ جزئياً وتنظيفها قبل حقن الزيت الجديد (280 ml) وفحص مانع تسرب الزيت (16×28×7 mm).",
+    "steps": [
+      { "id": "ppm_1", "step": "01", "title": "مرجع بيانات التسليم السابق (Handover Data Reference)", "detail": "مراجعة سجل الصيانة السابق، إصدار البرنامج وتاريخ آخر تحديث، وتاريخ آخر تغيير لبطارية CMOS من نوع CR1220.", "required": true },
+      { "id": "ppm_2", "step": "02", "title": "الفحص والبيانات قبل الصيانة (Pre-Service Inspection & Data Collection)", "detail": "التقاط صور الشاشات (القائمة الرئيسية بكلمة المرور 0322، الاختبار اليدوي، وآخر 30 دورة في 5 صور) وتسجيل قياسات المبخر والغرفة وROR.", "required": true },
+      { "id": "ppm_3", "step": "03", "title": "الفحص الظاهري والتصعيد الشرطي (Physical Inspection & Escalation)", "detail": "فحص Loading Block وChamber O-Ring وحالة الزيت (اللون، وجود الماء، وضوح Sight Glass، المستوى) والفلاتر (Vent وOZON وفلتر إزالة الروائح الداخلي للـ 12 شهراً).", "required": true },
+      { "id": "ppm_4", "step": "04", "title": "مهام الصيانة 6M / 12M وتغيير الزيت والفلاتر (Preventive Maintenance Tasks)", "detail": "سحب الزيت بمضخة مزدوجة، تنفيذ الفك والتنظيف الجزئي للمضخة وOME عند اللزوم، تعبئة 280 ml زيت تشغيل جديد، وتغيير الفلاتر المطلوبة.", "required": true },
+      { "id": "ppm_5", "step": "05", "title": "المعايرة، البيانات بعد الصيانة، والحالة النهائية (Post-Service, Calibration & Final State)", "detail": "تشغيل معايرة التفريغ (VC) وجولتي معايرة (P_chamber وP_vapor وPCT وباركود الخرطوشة)، حفظ مطبوعات/قيم المعايرة، وتسجيل الحالة النهائية للمهندس القادم.", "required": true }
+    ]
+  },
   "أخرى": {
     "code": "SOP-OTH-07",
     "title": "إجراء المهام الفنية الخاصة والاستشارية",
@@ -95,3 +123,14 @@
     ]
   }
 }
+```[cite: 3, 4]
+
+### Additions in `index.html` (`#taskSelect`)
+Add these two `<option>` entries inside `<select id="taskSelect" onchange="onTaskTypeChanged()">` so both SOPs appear directly in your form dropdown[cite: 3, 4]:
+
+```html
+<option value="فحص وجمع بيانات Optovue XR Avanti">فحص وجمع بيانات Optovue XR Avanti</option>
+<option value="صيانة وقائية STERLINK FPS-15SP">صيانة وقائية STERLINK FPS-15SP</option>
+```[cite: 3, 4]
+
+Would you like to save this JSON file or add a quick button in the SOP reader to open the full printable HTML sheet (`SOP-OPT-001` or `STERLINK FPS-15SP`)?
