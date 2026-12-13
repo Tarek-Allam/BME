@@ -40,10 +40,10 @@
     .profile-card {
       background: linear-gradient(135deg, #0a2540 0%, #0052cc 100%);
       color: white; padding: 20px 24px; border-radius: var(--radius);
-      margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
     }
-    .profile-info h3 { margin: 0 0 2px 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .profile-info h3 { margin: 0 0 2px 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .profile-info p { margin: 0; font-size: 13px; color: #d0e2ff; }
     .badge-verified { background: rgba(255, 255, 255, 0.2); font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: normal; }
 
@@ -81,6 +81,7 @@
     .form-group { margin-bottom: 16px; }
     .form-group:last-child { margin-bottom: 0; }
     label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .helper-hint { font-size: 11.5px; color: #52606d; margin-top: 4px; display: block; }
 
     select, input, textarea {
       width: 100%; padding: 10px 12px; font-size: 14px;
@@ -91,12 +92,18 @@
     textarea { resize: vertical; min-height: 80px; }
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .btn-submit {
       width: 100%; padding: 14px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px;
       font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 12px rgba(15, 98, 254, 0.25);
     }
     .btn-submit:hover { background-color: var(--primary-hover); }
+    .btn-reset {
+      width: 100%; padding: 10px; background-color: #eef2f6; color: #334155; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .btn-reset:hover { background-color: #e2e8f0; }
     .btn-analytics { background-color: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
     .btn-analytics:hover { background-color: #059669; }
 
@@ -109,7 +116,7 @@
 
 <div id="loginSection" class="login-wrapper">
   <div class="login-header">
-    <h2>🔐 تسجيل الدخول للنظام</h2>
+    <h2>تسجيل الدخول للنظام</h2>
     <p>أدخل بيانات الاعتماد للوصول إلى لوحة التوثيق</p>
   </div>
   <form id="loginForm">
@@ -121,7 +128,7 @@
       <label>كلمة السر:</label>
       <input type="password" id="passwordInput" required placeholder="أدخل كلمة السر">
     </div>
-    <button type="submit" id="loginBtn" class="btn-submit">دخول للنظام 🚀</button>
+    <button type="submit" id="loginBtn" class="btn-submit">دخول للنظام</button>
   </form>
   <div id="loginStatusMsg" class="status-msg"></div>
 </div>
@@ -130,26 +137,25 @@
 
   <div class="profile-card">
     <div class="profile-info">
-      <h3>Eng. Tarek Allam <span class="badge-verified">Biomedical Service Lead</span></h3>
-      <p>System Management & Documentation</p>
+      <h3>Eng. Tarek Allam <span id="roleBadge" class="badge-verified">Biomedical Service Lead</span></h3>
+      <p id="activeUserLabel">System Management & Documentation</p>
     </div>
     <div class="action-btns">
-      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">📄 فتح المستند</a>
-      <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn 🔗</a>
+      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
+      <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
 
   <div class="form-wrapper">
     <div class="form-header">
       <h2>نظام توثيق المهام الهندسية</h2>
-      <button type="button" class="btn-logout" onclick="logout()">🚪 تسجيل الخروج</button>
+      <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
     </div>
 
-    <!-- لوحة تحليلات البيانات وسرد المهام حسب الحالة -->
     <div class="analytics-panel">
       <div class="analytics-title">
-        <span>📈 تحليل بيانات المهام والحالات</span>
-        <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">📊 عرض التحليلات</button>
+        <span>تحليل بيانات المهام والحالات</span>
+        <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">عرض التحليلات</button>
       </div>
       <div id="analyticsBody" class="analytics-content hidden">
         <p>جاري تحليل البيانات...</p>
@@ -162,9 +168,9 @@
         <div class="form-group" style="margin-bottom:0;">
           <label>نوع الإجراء المطلوب:</label>
           <select id="actionType" onchange="toggleActionType()">
-            <option value="NEW">➕ إضافة بلاغ جديد</option>
-            <option value="UPDATE">✏️ تحديث بيانات بلاغ حالي</option>
-            <option value="DELETE">🗑️ حذف بلاغ من المستند</option>
+            <option value="NEW">إضافة بلاغ جديد (كود الشهر والتاريخ)</option>
+            <option value="UPDATE">تحديث بيانات بلاغ حالي (Admin: Tarek)</option>
+            <option value="DELETE">حذف بلاغ من المستند (Admin: Tarek)</option>
           </select>
         </div>
         <div class="form-group hidden" id="taskIdGroup" style="margin-top:12px; margin-bottom:0;">
@@ -175,7 +181,7 @@
 
       <div id="formDetailsBody">
         <div class="form-section">
-          <div class="section-title">🛠️ تفاصيل الجهاز والمهمة وحالتها</div>
+          <div class="section-title">تفاصيل الجهاز والمهمة وحالتها</div>
 
           <div class="grid-2">
             <div class="form-group">
@@ -193,9 +199,9 @@
             <div class="form-group">
               <label>حالة المهمة:</label>
               <select id="taskStatus">
-                <option value="تم الانتهاء بنجاح">🟢 تم الانتهاء بنجاح</option>
-                <option value="قيد التنفيذ">🟡 قيد التنفيذ</option>
-                <option value="مؤجلة">🔴 مؤجلة</option>
+                <option value="تم الانتهاء بنجاح">تم الانتهاء بنجاح</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="مؤجلة">مؤجلة</option>
               </select>
             </div>
           </div>
@@ -205,9 +211,17 @@
             <input type="text" id="otherTaskDetails" placeholder="أدخل تفاصيل نوع المهمة البديلة">
           </div>
 
-          <div class="form-group">
-            <label>الجهة المراد تنفيذ المهمة بها:</label>
-            <input type="text" id="location" placeholder="اسم المركز / العيادة / المستشفى / المدينة">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>الجهة المسجلة مسبقاً (Clients):</label>
+              <select id="clientDropdownSelect" onchange="applySelectedClient()">
+                <option value="">-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الجهة المراد تنفيذ المهمة بها:</label>
+              <input type="text" id="location" placeholder="اسم المركز / العيادة / المستشفى / المدينة">
+            </div>
           </div>
 
           <div class="form-group">
@@ -249,14 +263,22 @@
             <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
           </div>
 
-          <div class="form-group">
-            <label>الرقم المسلسل (S/N):</label>
-            <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>الأرقام التسلسلية المسجلة (S/N):</label>
+              <select id="serialDropdownSelect" onchange="applySelectedSerial()">
+                <option value="">-- اختر S/N مسجل سابقاً أو اكتب جديداً --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الرقم المسلسل (S/N):</label>
+              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N">
+            </div>
           </div>
         </div>
 
         <div class="form-section">
-          <div class="section-title">👨‍⚕️ فريق العمل والمسؤولون</div>
+          <div class="section-title">فريق العمل والمسؤولون</div>
           <div class="grid-2">
             <div class="form-group">
               <label>الشخص القائم بالإبلاغ:</label>
@@ -289,26 +311,26 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">📅 المواعيد والتوقيتات</div>
+          <div class="section-title">المواعيد والتوقيتات</div>
           <div class="grid-2">
             <div class="form-group">
-              <label>تاريخ الإبلاغ:</label>
-              <input type="date" id="reportDate">
+              <label>تاريخ الإبلاغ (يُستخدم في كود JOB):</label>
+              <input type="date" id="reportDate" onchange="updateJobPreview()">
+              <span id="jobPreviewHint" class="helper-hint">كود المهمة المتوقع: JOB-YYYY-MM-DD-XXXX</span>
             </div>
             <div class="form-group">
               <label>وقت الإبلاغ:</label>
               <input type="time" id="reportTime">
             </div>
           </div>
-          
-          <!-- تواريخ الديمو -->
+
           <div class="grid-2 hidden" id="demoDatesGroup" style="margin-top: 16px; background: var(--accent-blue); padding: 12px; border-radius: 8px;">
             <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">⏳ تاريخ بداية الديمو:</label>
+              <label style="color: var(--primary-color);">تاريخ بداية الديمو:</label>
               <input type="date" id="demoStartDate">
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">⏳ تاريخ نهاية الديمو:</label>
+              <label style="color: var(--primary-color);">تاريخ نهاية الديمو:</label>
               <input type="date" id="demoEndDate">
             </div>
           </div>
@@ -320,7 +342,7 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">📝 التقارير الفنية</div>
+          <div class="section-title">التقارير الفنية</div>
           <div class="form-group">
             <label>تفاصيل ما تم تنفيذه:</label>
             <textarea id="executionNotes" placeholder="خطوات العمل..."></textarea>
@@ -337,7 +359,7 @@
       </div>
 
       <button type="submit" id="submitBtn" class="btn-submit">حفظ التقرير وتوثيقه بالمستند</button>
-      <button type="button" class="btn-reset" onclick="resetCounter()">تصفير عداد الترقيم (البدء من 1000)</button>
+      <button type="button" id="resetCounterBtn" class="btn-reset" onclick="resetCounter()">تصفير عداد الترقيم (البدء من 1000)</button>
     </form>
 
     <div id="statusMsg" class="status-msg"></div>
@@ -345,10 +367,44 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycby1DSNTzdTTP2F_0oPD2YaP6fgw8oLRyhZ2LvEjXXXh5aMJEyKzMoabIy64io6_fcumnA/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxzkjX8OoLYWWnv0S2rKt3ETitih7Pi-K6WdQaHxfONXc0HJ8uEWNOy2WPse76iUNFsgA/exec";
+
+  var currentUser = "";
+  var currentRole = "";
+  var loadedCasesData = {};
+
+  function getSavedSession() {
+    var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || "";
+    var r = sessionStorage.getItem("authRole") || localStorage.getItem("authRole") || "";
+    var logged = (sessionStorage.getItem("isLoggedIn") === "true") || (localStorage.getItem("isLoggedIn") === "true");
+    return logged ? { user: u, role: r } : null;
+  }
+
+  function saveSession(user, role) {
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("authUser", user);
+    sessionStorage.setItem("authRole", role);
+    try {
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("authUser", user);
+      localStorage.setItem("authRole", role);
+    } catch (e) {}
+  }
+
+  function clearSession() {
+    sessionStorage.clear();
+    try {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("authUser");
+      localStorage.removeItem("authRole");
+    } catch (e) {}
+  }
 
   window.addEventListener("DOMContentLoaded", function() {
-    if (sessionStorage.getItem("isLoggedIn") === "true") {
+    var saved = getSavedSession();
+    if (saved && saved.user) {
+      currentUser = saved.user;
+      currentRole = saved.role || "VIEWER";
       showMainApp();
     }
   });
@@ -373,13 +429,15 @@
 
     window.handleLoginResponse = function(res) {
       btn.disabled = false;
-      btn.innerText = "دخول للنظام 🚀";
+      btn.innerText = "دخول للنظام";
       if (res && res.status === "success") {
-        sessionStorage.setItem("isLoggedIn", "true");
+        currentUser = res.user || u;
+        currentRole = res.role || (u === "Tarek" ? "ADMIN" : "VIEWER");
+        saveSession(currentUser, currentRole);
         showMainApp();
       } else {
         msg.className = "status-msg status-error";
-        msg.innerText = "❌ اسم المستخدم أو كلمة السر غير صحيحة!";
+        msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!";
         msg.style.display = "block";
       }
     };
@@ -389,21 +447,57 @@
   function showMainApp() {
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("mainAppSection").classList.remove("hidden");
+
+    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+    document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit & Delete)" : currentRole;
+    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام (تعديل وحذف)" : "مستخدم محدود");
+
+    var actionSelect = document.getElementById("actionType");
+    var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
+    var deleteOpt = actionSelect.querySelector("option[value='DELETE']");
+    if (updateOpt) updateOpt.disabled = !isAdmin;
+    if (deleteOpt) deleteOpt.disabled = !isAdmin;
+
+    var resetBtn = document.getElementById("resetCounterBtn");
+    if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
+
     var today = new Date().toISOString().split("T")[0];
-    document.getElementById("reportDate").value = today;
-    document.getElementById("endDate").value = today;
-    document.getElementById("demoStartDate").value = today;
-    document.getElementById("demoEndDate").value = today;
-    var now = new Date();
-    document.getElementById("reportTime").value = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
+    if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
+    if (!document.getElementById("endDate").value) document.getElementById("endDate").value = today;
+    if (!document.getElementById("demoStartDate").value) document.getElementById("demoStartDate").value = today;
+    if (!document.getElementById("demoEndDate").value) document.getElementById("demoEndDate").value = today;
+    if (!document.getElementById("reportTime").value) {
+      var now = new Date();
+      document.getElementById("reportTime").value = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
+    }
+
+    updateJobPreview();
+    loadCases();
   }
 
-  function logout() { sessionStorage.removeItem("isLoggedIn"); location.reload(); }
+  function logout() {
+    clearSession();
+    location.reload();
+  }
 
-  var loadedCasesData = {};
+  function updateJobPreview() {
+    var dVal = document.getElementById("reportDate").value;
+    var hint = document.getElementById("jobPreviewHint");
+    if (hint) {
+      var datePart = dVal ? dVal : "YYYY-MM-DD";
+      hint.innerText = "كود المهمة المتوقع عند الإنشاء: JOB-" + datePart + "-XXXX";
+    }
+  }
 
   function toggleActionType() {
     var action = document.getElementById("actionType").value;
+    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+    if ((action === "UPDATE" || action === "DELETE") && !isAdmin) {
+      alert("صلاحية التعديل والحذف متاحة لـ Tarek (Admin) فقط.");
+      document.getElementById("actionType").value = "NEW";
+      action = "NEW";
+    }
+
     var taskGroup = document.getElementById("taskIdGroup");
     var detailsBody = document.getElementById("formDetailsBody");
     var submitBtn = document.getElementById("submitBtn");
@@ -413,7 +507,7 @@
       loadCases();
       if (action === "DELETE") {
         detailsBody.classList.add("hidden");
-        submitBtn.innerText = "🗑️ تأكيد حذف البلاغ المحدد";
+        submitBtn.innerText = "تأكيد حذف البلاغ المحدد";
         submitBtn.style.backgroundColor = "#da1e28";
       } else {
         detailsBody.classList.remove("hidden");
@@ -440,17 +534,33 @@
     var demoGroup = document.getElementById("demoDatesGroup");
     var otherGroup = document.getElementById("otherTaskGroup");
 
-    if (taskVal === "أخرى") {
-      otherGroup.classList.remove("hidden");
-    } else {
-      otherGroup.classList.add("hidden");
-    }
+    if (taskVal === "أخرى") otherGroup.classList.remove("hidden");
+    else otherGroup.classList.add("hidden");
 
-    if (taskVal === "تركيب جهاز ديمو") {
-      demoGroup.classList.remove("hidden");
-    } else {
-      demoGroup.classList.add("hidden");
-    }
+    if (taskVal === "تركيب جهاز ديمو") demoGroup.classList.remove("hidden");
+    else demoGroup.classList.add("hidden");
+  }
+
+  function populateDropdownList(selectId, items, placeholderText) {
+    var sel = document.getElementById(selectId);
+    if (!sel) return;
+    sel.innerHTML = "<option value=''>" + placeholderText + "</option>";
+    (items || []).forEach(function(item) {
+      var opt = document.createElement("option");
+      opt.value = item;
+      opt.text = item;
+      sel.appendChild(opt);
+    });
+  }
+
+  function applySelectedClient() {
+    var val = document.getElementById("clientDropdownSelect").value;
+    if (val) document.getElementById("location").value = val;
+  }
+
+  function applySelectedSerial() {
+    var val = document.getElementById("serialDropdownSelect").value;
+    if (val) document.getElementById("serialNumber").value = val;
   }
 
   function loadCases() {
@@ -466,6 +576,9 @@
     var dropdown = document.getElementById("caseDropdownSelect");
     if (data && data.status === "success" && data.casesMap) {
       loadedCasesData = data.casesMap;
+      populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
+      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً أو اكتب جديداً --");
+
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
         dropdown.innerHTML = "<option value=''>-- اختر كود المهمة --</option>";
@@ -550,14 +663,16 @@
     if (!selectedId || !loadedCasesData[selectedId]) return;
     var item = loadedCasesData[selectedId];
 
-    document.getElementById("location").value = (item.location && item.location !== "غير مسجلة") ? item.location : "";
+    var locVal = (item.location && item.location !== "غير مسجلة") ? item.location : "";
+    document.getElementById("location").value = locVal;
+    document.getElementById("clientDropdownSelect").value = locVal;
+
     document.getElementById("taskStatus").value = item.status || "تم الانتهاء بنجاح";
-    
+
     var taskSelect = document.getElementById("taskSelect");
     taskSelect.value = item.task && taskSelect.querySelector("option[value='" + item.task + "']") ? item.task : "أخرى";
     checkTaskType();
 
-    // اختيار الجهاز بدقة من القائمة أو تعيينه كجهاز جديد
     var deviceSelect = document.getElementById("deviceSelect");
     var deviceFound = false;
     for (var i = 0; i < deviceSelect.options.length; i++) {
@@ -576,23 +691,33 @@
       document.getElementById("newDeviceName").value = item.device;
     }
 
-    document.getElementById("serialNumber").value = item.serial === "غير مسجل" ? "" : (item.serial || "");
+    var snVal = item.serial === "غير مسجل" ? "" : (item.serial || "");
+    document.getElementById("serialNumber").value = snVal;
+    document.getElementById("serialDropdownSelect").value = snVal;
+
     document.getElementById("reportDate").value = item.reportDate || "";
     document.getElementById("reportTime").value = item.reportTime || "";
     document.getElementById("endDate").value = item.endDate || "";
     document.getElementById("executionNotes").value = item.notes === "لم تذكر" ? "" : (item.notes || "");
     document.getElementById("results").value = item.results === "لم تذكر" ? "" : (item.results || "");
     document.getElementById("errors").value = item.errors === "لا توجد أخطاء" ? "" : (item.errors || "");
+    updateJobPreview();
   }
 
   function resetCounter() {
-    if (confirm("هل أنت تأكد من تصفير عداد الترقيم؟")) {
+    if (currentRole !== "ADMIN" && currentUser !== "Tarek") {
+      alert("تصفير العداد متاح لـ Tarek (Admin) فقط.");
+      return;
+    }
+    if (confirm("هل أنت متأكد من تصفير عداد الترقيم؟")) {
       var script = document.createElement("script");
-      script.src = API_ENDPOINT + "?callback=handleResetResponse&actionType=RESET_COUNTER";
+      script.src = API_ENDPOINT + "?callback=handleResetResponse&actionType=RESET_COUNTER&actorUser=" + encodeURIComponent(currentUser) + "&t=" + new Date().getTime();
       document.body.appendChild(script);
     }
   }
-  window.handleResetResponse = function() { alert("تم تصفير العداد بنجاح."); };
+  window.handleResetResponse = function(res) {
+    alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح.");
+  };
 
   document.getElementById("medicalForm").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -600,6 +725,12 @@
     var statusMsg = document.getElementById("statusMsg");
     var actionType = document.getElementById("actionType").value;
     var taskId = document.getElementById("caseDropdownSelect").value;
+    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+
+    if ((actionType === "UPDATE" || actionType === "DELETE") && !isAdmin) {
+      alert("صلاحية التعديل والحذف مقتصرة على Tarek (Admin).");
+      return;
+    }
 
     if ((actionType === "UPDATE" || actionType === "DELETE") && !taskId) {
       alert("الرجاء اختيار كود المهمة!");
@@ -615,7 +746,12 @@
     var locationVal = document.getElementById("location").value.trim();
     var taskStatusVal = document.getElementById("taskStatus").value;
 
-    var payload = { actionType: actionType, taskId: taskId, taskStatus: taskStatusVal };
+    var payload = {
+      actionType: actionType,
+      taskId: taskId,
+      taskStatus: taskStatusVal,
+      actorUser: currentUser
+    };
 
     if (actionType !== "DELETE") {
       var taskVal = document.getElementById("taskSelect").value;
@@ -632,7 +768,7 @@
 
       var demoStart = document.getElementById("demoStartDate").value;
       var demoEnd = document.getElementById("demoEndDate").value;
-      
+
       payload.task = taskVal;
       payload.location = locationVal;
       payload.taskStatus = taskStatusVal;
@@ -644,13 +780,13 @@
       payload.reportDate = document.getElementById("reportDate").value;
       payload.reportTime = document.getElementById("reportTime").value;
       payload.endDate = document.getElementById("endDate").value;
-      
+
       var execNotes = document.getElementById("executionNotes").value.trim();
       if (taskVal.includes("تركيب جهاز ديمو")) {
         execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
       }
       payload.executionNotes = execNotes;
-      
+
       payload.results = document.getElementById("results").value.trim();
       payload.errors = document.getElementById("errors").value.trim();
     }
@@ -660,32 +796,36 @@
 
     var script = document.createElement("script");
     script.id = "submitScript";
-    script.src = API_ENDPOINT + "?callback=handleSubmitSuccess&actionType=" + encodeURIComponent(actionType) + 
-      "&taskId=" + encodeURIComponent(taskId) + 
-      "&location=" + encodeURIComponent(locationVal) + 
-      "&payload=" + encodeURIComponent(JSON.stringify(payload)) + 
+    script.src = API_ENDPOINT + "?callback=handleSubmitSuccess&actionType=" + encodeURIComponent(actionType) +
+      "&taskId=" + encodeURIComponent(taskId) +
+      "&actorUser=" + encodeURIComponent(currentUser) +
+      "&location=" + encodeURIComponent(locationVal) +
+      "&payload=" + encodeURIComponent(JSON.stringify(payload)) +
       "&t=" + new Date().getTime();
 
     window.handleSubmitSuccess = function(res) {
       statusMsg.style.display = "block";
       if (res && res.status === "error") {
         statusMsg.className = "status-msg status-error";
-        statusMsg.innerText = "❌ " + (res.message || "فشلت العملية");
+        statusMsg.innerText = res.message || "فشلت العملية";
       } else {
         statusMsg.className = "status-msg status-success";
-        statusMsg.innerText = actionType === "DELETE" ? "🗑️ تم الحذف بنجاح!" : "✅ تم حفظ التقرير وتوثيقه بالمستند بنجاح!";
+        var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
+        statusMsg.innerText = actionType === "DELETE"
+          ? "تم الحذف بنجاح!"
+          : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg;
         document.getElementById("medicalForm").reset();
         document.getElementById("actionType").value = actionType;
+        showMainApp();
         checkTaskType();
-        if (actionType === "DELETE" || actionType === "UPDATE") loadCases();
       }
       submitBtn.disabled = false;
-      submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
+      submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
     };
 
     script.onerror = function() {
       statusMsg.className = "status-msg status-error";
-      statusMsg.innerText = "❌ حدث خطأ أثناء الاتصال بالخادم.";
+      statusMsg.innerText = "حدث خطأ أثناء الاتصال بالخادم.";
       submitBtn.disabled = false;
       submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
       statusMsg.style.display = "block";
