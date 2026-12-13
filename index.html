@@ -73,11 +73,8 @@
     .analytics-title { font-size: 15px; font-weight: 800; color: #0a2540; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .analytics-content { font-size: 13px; color: #334155; }
     .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: 6px; margin-bottom: 4px; }
-    .status-done { background-color: #def8ee; color: #0e6027; }
-    .status-progress { background-color: #fff1c5; color: #8a6100; }
     .status-delayed { background-color: #ffe8e8; color: #9e1a1a; }
     .status-flag { background-color: #fee2e2; color: #991b1b; }
-    .status-demo { background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -138,7 +135,7 @@
     .helper-hint { font-size: 11.5px; color: #52606d; margin-top: 4px; display: block; }
     .autofill-badge { font-size: 11.5px; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 6px; margin-top: 6px; display: inline-block; font-weight: 700; }
 
-    select, input[type="text"], input[type="password"], input[type="date"], input[type="time"], textarea {
+    select, input[type="text"], input[type="password"], input[type="date"], input[type="time"], input[type="file"], textarea {
       width: 100%; padding: 10px 12px; font-size: 14px;
       border: 1.5px solid var(--border-color); border-radius: 8px; background-color: #fff; color: var(--text-main);
       transition: all 0.2s ease-in-out;
@@ -196,27 +193,21 @@
       <p id="activeUserLabel">System Management & Documentation</p>
     </div>
     <div class="action-btns">
-      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان و Notion</button>
+      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
       <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
 
-  <!-- لوحة إعدادات الأمان وتكامل Notion API (للمسؤول فقط) -->
+  <!-- لوحة إعدادات الأمان وملفات Google Drive (للمسؤول فقط) -->
   <div id="adminSettingsPanel" class="form-wrapper hidden" style="margin-bottom: 20px; border: 1.5px solid #93c5fd;">
     <div class="form-header" style="margin-bottom: 14px;">
-      <h2 style="font-size: 17px;">إعدادات الأمان والمزامنة المباشرة مع Notion</h2>
+      <h2 style="font-size: 17px;">إعدادات الأمان ومجلد المرفقات في Google Drive</h2>
       <button type="button" class="btn-logout" onclick="toggleAdminSettings()">إغلاق</button>
     </div>
-    <div class="grid-2">
-      <div class="form-group">
-        <label>Notion Integration Token (Secret):</label>
-        <input type="password" id="notionTokenInput" placeholder="secret_xxxxxxxxxxxx">
-      </div>
-      <div class="form-group">
-        <label>Notion Database ID:</label>
-        <input type="text" id="notionDbIdInput" placeholder="32-character database ID">
-      </div>
+    <div class="form-group">
+      <label>معرف مجلد المرفقات في Google Drive (اختياري):</label>
+      <input type="text" id="driveFolderIdInput" placeholder="اتركه فارغاً لاستخدام/إنشاء مجلد Biomedical_Service_Attachments تلقائياً">
     </div>
     <div class="grid-2" style="margin-top: 10px;">
       <div class="form-group">
@@ -281,7 +272,7 @@
           <div class="grid-2">
             <div class="form-group">
               <label>نوع المهمة:</label>
-              <select id="taskSelect" onchange="checkTaskType()">
+              <select id="taskSelect" onchange="onTaskTypeChanged()">
                 <option value="تجهيز جهاز طبي">تجهيز جهاز طبي</option>
                 <option value="تركيب جهاز طبي">تركيب جهاز طبي</option>
                 <option value="تركيب جهاز ديمو">تركيب جهاز ديمو</option>
@@ -322,7 +313,6 @@
             <span id="snAutofillText" class="autofill-badge"></span>
           </div>
 
-          <!-- بطاقة سجل الصيانة والتاريخ الفني للجهاز حسب S/N -->
           <div id="snHistoryCard" class="sn-history-card hidden">
             <h4 id="snHistoryTitle">سجل الجهاز السابق (Service History)</h4>
             <div id="snHistoryList"></div>
@@ -407,7 +397,6 @@
             <div id="engineerCheckboxesContainer" class="eng-multi-grid"></div>
           </div>
 
-          <!-- إدارة قائمة المهندسين (للمسؤول Tarek) -->
           <div id="engineerAdminBox" class="eng-manager-box hidden">
             <label style="margin-bottom: 4px;">إدارة قائمة المهندسين (إضافة / إزالة):</label>
             <div style="display: flex; gap: 8px;">
@@ -450,16 +439,19 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">قائمة الفحص القياسية والتقارير الفنية</div>
+          <div class="section-title">قائمة الفحص والمرفقات والتقارير الفنية</div>
           <div class="form-group">
-            <label>بنود التحقق قبل وبعد التنفيذ (تُضاف تلقائياً للتقرير):</label>
-            <div class="checklist-grid">
-              <label class="chk-item"><input type="checkbox" class="tech-chk" value="مراجعة الكتيب الفني FSE Manual"> مراجعة الكتيب الفني FSE Manual</label>
-              <label class="chk-item"><input type="checkbox" class="tech-chk" value="تصوير الكابلات والوصلات قبل الفك"> تصوير الكابلات والوصلات قبل الفك</label>
-              <label class="chk-item"><input type="checkbox" class="tech-chk" value="معايرة الجهاز واختبار الأداء"> معايرة الجهاز واختبار الأداء</label>
-              <label class="chk-item"><input type="checkbox" class="tech-chk" value="توقيع العميل واستلام التقرير"> توقيع العميل واستلام التقرير</label>
-            </div>
+            <label>بنود التحقق (يتم تحميلها من resources/checklists.json):</label>
+            <div id="checklistContainer" class="checklist-grid"></div>
+            <span id="checklistSourceHint" class="helper-hint">جاري تحميل قائمة الفحص...</span>
           </div>
+
+          <div class="form-group">
+            <label>إرفاق صور أو ملفات PDF (تُرفع إلى Google Drive وتربط بالمستند):</label>
+            <input type="file" id="attachmentsInput" multiple accept="image/*,.pdf,.doc,.docx" onchange="renderSelectedFilesHint()">
+            <span id="attachmentsHint" class="helper-hint">يمكن اختيار أكثر من ملف (يفضل إبقاء إجمالي الحجم أقل من 15 MB).</span>
+          </div>
+
           <div class="form-group">
             <label>تفاصيل ما تم تنفيذه:</label>
             <textarea id="executionNotes" placeholder="خطوات العمل..."></textarea>
@@ -484,16 +476,24 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycby2cuMdCEAFZl_Wm27K8slQTvCfCBR4G4X3dPq_1-eylhsTAxLQhN0l42FvvD4DNfrIIw/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxZqPrJP35VMEDINcu212tBX1ZrbueqK9DhrnP87BLpw1CgHjUbrNcgcIYoYhISFhhUJA/exec";
+  const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
+
+  const FALLBACK_CHECKLISTS = {
+    default: [
+      { id: "fse_manual", label: "مراجعة الكتيب الفني FSE Manual", required: false },
+      { id: "cables_photo", label: "تصوير الكابلات والوصلات قبل الفك", required: false },
+      { id: "calibration", label: "معايرة الجهاز واختبار الأداء", required: false },
+      { id: "client_sign", label: "توقيع العميل واستلام التقرير", required: false }
+    ]
+  };
 
   var currentUser = "";
   var currentRole = "";
   var loadedCasesData = {};
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
+  var checklistsData = FALLBACK_CHECKLISTS;
 
-  /**
-   * Secure POST helper (credentials and payloads stay in POST body, never in URL query strings)
-   */
   async function apiPost(bodyObj) {
     try {
       const response = await fetch(API_ENDPOINT, {
@@ -506,6 +506,90 @@
     } catch (err) {
       return { status: "error", message: "تعذر الاتصال بالخادم: " + err.message };
     }
+  }
+
+  async function loadGitHubChecklists() {
+    var hintEl = document.getElementById("checklistSourceHint");
+    try {
+      const res = await fetch(GITHUB_CHECKLIST_URL, { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          checklistsData = json;
+          if (hintEl) hintEl.innerText = "تم التحميل من resources/checklists.json";
+          renderChecklistForTask();
+          return;
+        }
+      }
+    } catch (e) {}
+    checklistsData = FALLBACK_CHECKLISTS;
+    if (hintEl) hintEl.innerText = "يستخدم القائمة الافتراضية (أضف resources/checklists.json في GitHub لتخصيصها)";
+    renderChecklistForTask();
+  }
+
+  function renderChecklistForTask() {
+    var container = document.getElementById("checklistContainer");
+    if (!container) return;
+    var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || "";
+    var items = (checklistsData && checklistsData[taskVal]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
+
+    container.innerHTML = "";
+    items.forEach(function(item) {
+      var lbl = document.createElement("label");
+      lbl.className = "chk-item";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "tech-chk";
+      cb.value = item.label;
+      cb.dataset.required = item.required ? "true" : "false";
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(item.label + (item.required ? " *" : "")));
+      container.appendChild(lbl);
+    });
+  }
+
+  function renderSelectedFilesHint() {
+    var input = document.getElementById("attachmentsInput");
+    var hint = document.getElementById("attachmentsHint");
+    if (!input || !hint) return;
+    if (!input.files || input.files.length === 0) {
+      hint.innerText = "يمكن اختيار أكثر من ملف (يفضل إبقاء إجمالي الحجم أقل من 15 MB).";
+      return;
+    }
+    var totalBytes = 0;
+    var names = [];
+    for (var i = 0; i < input.files.length; i++) {
+      totalBytes += input.files[i].size;
+      names.push(input.files[i].name);
+    }
+    var mb = (totalBytes / (1024 * 1024)).toFixed(2);
+    hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
+  }
+
+  function readFilesAsBase64(fileList) {
+    if (!fileList || fileList.length === 0) return Promise.resolve([]);
+    var tasks = [];
+    for (var i = 0; i < fileList.length; i++) {
+      (function(file) {
+        tasks.push(new Promise(function(resolve) {
+          var reader = new FileReader();
+          reader.onload = function() {
+            resolve({
+              name: file.name,
+              mimeType: file.type || "application/octet-stream",
+              base64: reader.result
+            });
+          };
+          reader.onerror = function() {
+            resolve(null);
+          };
+          reader.readAsDataURL(file);
+        }));
+      })(fileList[i]);
+    }
+    return Promise.all(tasks).then(function(arr) {
+      return arr.filter(Boolean);
+    });
   }
 
   function getSavedSession() {
@@ -536,6 +620,7 @@
   }
 
   window.addEventListener("DOMContentLoaded", function() {
+    loadGitHubChecklists();
     var saved = getSavedSession();
     if (saved && saved.user) {
       currentUser = saved.user;
@@ -583,13 +668,12 @@
     var res = await apiPost({
       actionType: "SAVE_INTEGRATION_CONFIG",
       actorUser: currentUser,
-      notionToken: document.getElementById("notionTokenInput").value,
-      notionDbId: document.getElementById("notionDbIdInput").value,
+      driveFolderId: document.getElementById("driveFolderIdInput").value,
       targetUser: document.getElementById("cfgTargetUser").value,
       newPassword: document.getElementById("cfgNewPass").value
     });
     alert((res && res.message) ? res.message : "تم الحفظ");
-    document.getElementById("notionTokenInput").value = "";
+    document.getElementById("driveFolderIdInput").value = "";
     document.getElementById("cfgNewPass").value = "";
   }
 
@@ -693,7 +777,7 @@
     document.getElementById("mainAppSection").classList.remove("hidden");
 
     var isAdmin = (currentRole === "ADMIN");
-    document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Sync)" : currentRole;
+    document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Drive)" : currentRole;
     document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام" : "مستخدم محدود");
 
     var settingsBtn = document.getElementById("toggleSettingsBtn");
@@ -709,6 +793,7 @@
     if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
 
     renderEngineersUI();
+    renderChecklistForTask();
 
     var today = new Date().toISOString().split("T")[0];
     if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
@@ -778,7 +863,7 @@
     else group.classList.add("hidden");
   }
 
-  function checkTaskType() {
+  function onTaskTypeChanged() {
     var taskVal = document.getElementById("taskSelect").value;
     var demoGroup = document.getElementById("demoDatesGroup");
     var otherGroup = document.getElementById("otherTaskGroup");
@@ -788,6 +873,8 @@
 
     if (taskVal === "تركيب جهاز ديمو") demoGroup.classList.remove("hidden");
     else demoGroup.classList.add("hidden");
+
+    renderChecklistForTask();
   }
 
   function setDeviceField(deviceName) {
@@ -1045,7 +1132,6 @@
       statusCounts[st]++;
       statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
 
-      // Credit each engineer in multi-engineer jobs
       var engParts = (item.engineer || "غير محدد").split(/\s*\+\s*|\s*,\s*/);
       engParts.forEach(function(ep) { incMap(byEngineer, ep); });
 
@@ -1163,7 +1249,7 @@
 
     var taskSelect = document.getElementById("taskSelect");
     taskSelect.value = item.task && taskSelect.querySelector("option[value='" + item.task + "']") ? item.task : "أخرى";
-    checkTaskType();
+    onTaskTypeChanged();
 
     setDeviceField(item.device);
     setSelectedEngineers(item.engineer);
@@ -1215,10 +1301,21 @@
       return;
     }
 
+    if (actionType !== "DELETE") {
+      var missingRequired = false;
+      document.querySelectorAll(".tech-chk").forEach(function(cb) {
+        if (cb.dataset.required === "true" && !cb.checked) missingRequired = true;
+      });
+      if (missingRequired) {
+        alert("يرجى إتمام البنود الإلزامية (*) في قائمة الفحص قبل الحفظ.");
+        return;
+      }
+    }
+
     if (actionType === "DELETE" && !confirm("هل أنت متأكد من حذف البلاغ (" + taskId + ")؟")) return;
 
     submitBtn.disabled = true;
-    submitBtn.innerText = "جاري الحفظ والمزامنة...";
+    submitBtn.innerText = "جاري الحفظ ورفع المرفقات...";
     statusMsg.style.display = "none";
 
     var locationVal = document.getElementById("location").value.trim();
@@ -1260,6 +1357,9 @@
         execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
       }
 
+      var fileInput = document.getElementById("attachmentsInput");
+      var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
+
       payload.task = taskVal;
       payload.location = locationVal;
       payload.taskStatus = taskStatusVal;
@@ -1274,6 +1374,7 @@
       payload.executionNotes = execNotes.trim();
       payload.results = document.getElementById("results").value.trim();
       payload.errors = document.getElementById("errors").value.trim();
+      payload.attachments = encodedFiles;
     }
 
     var res = await apiPost(payload);
@@ -1284,16 +1385,17 @@
     } else {
       statusMsg.className = "status-msg status-success";
       var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
-      var notionNote = (res && res.notionSync && res.notionSync.synced) ? " + تمت المزامنة مع Notion" : "";
+      var filesMsg = (res && res.uploadedCount > 0) ? " | تم رفع " + res.uploadedCount + " ملف إلى Drive" : "";
       statusMsg.innerText = actionType === "DELETE"
-        ? "تم الحذف بنجاح!" + notionNote
-        : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + notionNote;
+        ? "تم الحذف بنجاح!"
+        : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + filesMsg;
       document.getElementById("medicalForm").reset();
+      renderSelectedFilesHint();
       document.getElementById("snAutofillNotice").classList.add("hidden");
       document.getElementById("snHistoryCard").classList.add("hidden");
       document.getElementById("actionType").value = actionType;
       showMainApp();
-      checkTaskType();
+      onTaskTypeChanged();
     }
 
     submitBtn.disabled = false;
