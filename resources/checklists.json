@@ -1,0 +1,18 @@
+{
+  "default": [
+    { "id": "fse_manual", "label": "مراجعة الكتيب الفني FSE Manual", "required": false },
+    { "id": "cables_photo", "label": "تصوير الكابلات والوصلات قبل الفك", "required": false },
+    { "id": "calibration", "label": "معايرة الجهاز واختبار الأداء", "required": false },
+    { "id": "client_sign", "label": "توقيع العميل واستلام التقرير", "required": false }
+  ],
+  "تركيب جهاز ديمو": [
+    { "id": "demo_site_ready", "label": "التأكد من جاهزية الكهرباء والوصلات بموقع الديمو", "required": true },
+    { "id": "demo_handover_log", "label": "تسجيل تاريخ بداية ونهاية فترة الديمو بوضوح", "required": true },
+    { "id": "client_sign", "label": "توقيع العميل واستلام التقرير", "required": false }
+  ],
+  "صيانة طوارئ": [
+    { "id": "fault_isolation", "label": "عزل العطل وتحديد السبب الجذري بدقة", "required": true },
+    { "id": "safety_check", "label": "اختبار السلامة والأمان قبل إعادة التشغيل", "required": true },
+    { "id": "client_sign", "label": "توقيع العميل واستلام التقرير", "required": false }
+  ]
+}
