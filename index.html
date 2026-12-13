@@ -21,12 +21,14 @@
       --success-text: #0e6027;
       --error-bg: #ffe8e8;
       --error-text: #9e1a1a;
+      --warn-bg: #fff8db;
+      --warn-text: #7a5200;
       --radius: 12px;
     }
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     body { background-color: var(--bg-color); margin: 0; padding: 24px 12px; color: var(--text-main); direction: rtl; text-align: right; line-height: 1.6; }
-    .container { max-width: 720px; margin: 0 auto; }
+    .container { max-width: 760px; margin: 0 auto; }
 
     .login-wrapper {
       background: var(--card-bg); padding: 32px 28px; border-radius: var(--radius);
@@ -47,10 +49,10 @@
     .profile-info p { margin: 0; font-size: 13px; color: #d0e2ff; }
     .badge-verified { background: rgba(255, 255, 255, 0.2); font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: normal; }
 
-    .action-btns { display: flex; gap: 8px; align-items: center; }
+    .action-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .header-btn {
       background-color: #ffffff; color: #0052cc; padding: 8px 14px; border-radius: 8px; text-decoration: none;
-      font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: all 0.2s ease;
     }
     .header-btn:hover { background-color: var(--accent-blue); transform: translateY(-1px); }
@@ -75,6 +77,7 @@
     .status-progress { background-color: #fff1c5; color: #8a6100; }
     .status-delayed { background-color: #ffe8e8; color: #9e1a1a; }
     .status-flag { background-color: #fee2e2; color: #991b1b; }
+    .status-demo { background-color: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -86,15 +89,45 @@
     @media (max-width: 600px) { .breakdown-grid { grid-template-columns: 1fr; } }
     .breakdown-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; }
     .breakdown-box strong { display: block; color: #0a2540; margin-bottom: 6px; font-size: 12.5px; }
-    .breakdown-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eef2f6; }
+    .breakdown-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eef2f6; }
     .breakdown-row:last-child { border-bottom: none; }
+
+    .demo-alert-banner {
+      background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f59e0b;
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px;
+    }
+
+    .sn-history-card {
+      background: #f8fafc; border: 1px solid #93c5fd; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 12px;
+    }
+    .sn-history-card h4 { margin: 0 0 8px 0; color: #1e40af; font-size: 13px; }
+    .sn-history-item { padding: 6px 0; border-bottom: 1px dashed #cbd5e1; }
+    .sn-history-item:last-child { border-bottom: none; }
+
+    .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    @media (max-width: 560px) { .checklist-grid { grid-template-columns: 1fr; } }
+    .chk-item {
+      display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #dbe2ea;
+      border-radius: 8px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chk-item input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--primary-color); }
+
+    .eng-multi-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .eng-check-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1;
+      border-radius: 20px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .eng-check-pill input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--primary-color); }
 
     .eng-manager-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 12px; }
     .eng-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .eng-chip { background: #e8f1ff; color: #0043ce; padding: 3px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
     .eng-chip button { background: none; border: none; color: #da1e28; font-weight: 800; cursor: pointer; padding: 0 2px; font-size: 13px; }
+
     .btn-mini { background-color: #0f62fe; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
     .btn-mini:hover { background-color: #0043ce; }
+    .btn-export { background-color: #0e6027; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn-export:hover { background-color: #09441b; }
 
     .form-section { background: #fafbfc; border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 20px; }
     .section-title { font-size: 14px; color: var(--primary-color); margin-top: 0; margin-bottom: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
@@ -105,7 +138,7 @@
     .helper-hint { font-size: 11.5px; color: #52606d; margin-top: 4px; display: block; }
     .autofill-badge { font-size: 11.5px; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 6px; margin-top: 6px; display: inline-block; font-weight: 700; }
 
-    select, input, textarea {
+    select, input[type="text"], input[type="password"], input[type="date"], input[type="time"], textarea {
       width: 100%; padding: 10px 12px; font-size: 14px;
       border: 1.5px solid var(--border-color); border-radius: 8px; background-color: #fff; color: var(--text-main);
       transition: all 0.2s ease-in-out;
@@ -163,9 +196,39 @@
       <p id="activeUserLabel">System Management & Documentation</p>
     </div>
     <div class="action-btns">
+      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان و Notion</button>
       <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
+  </div>
+
+  <!-- لوحة إعدادات الأمان وتكامل Notion API (للمسؤول فقط) -->
+  <div id="adminSettingsPanel" class="form-wrapper hidden" style="margin-bottom: 20px; border: 1.5px solid #93c5fd;">
+    <div class="form-header" style="margin-bottom: 14px;">
+      <h2 style="font-size: 17px;">إعدادات الأمان والمزامنة المباشرة مع Notion</h2>
+      <button type="button" class="btn-logout" onclick="toggleAdminSettings()">إغلاق</button>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Notion Integration Token (Secret):</label>
+        <input type="password" id="notionTokenInput" placeholder="secret_xxxxxxxxxxxx">
+      </div>
+      <div class="form-group">
+        <label>Notion Database ID:</label>
+        <input type="text" id="notionDbIdInput" placeholder="32-character database ID">
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 10px;">
+      <div class="form-group">
+        <label>تحديث/إضافة حساب مستخدم:</label>
+        <input type="text" id="cfgTargetUser" placeholder="اسم المستخدم (مثل: Tarek أو EngTeam)">
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور الجديدة:</label>
+        <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
+      </div>
+    </div>
+    <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في ScriptProperties</button>
   </div>
 
   <div class="form-wrapper">
@@ -174,11 +237,14 @@
       <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
     </div>
 
-    <!-- لوحة التحليلات المتقدمة والبحث -->
+    <!-- لوحة التحليلات المتقدمة والبحث والتصدير -->
     <div class="analytics-panel">
       <div class="analytics-title">
         <span>تحليل بيانات المهام والحالات والمهندسين</span>
-        <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">تحديث وعرض التحليلات</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">تحديث وعرض التحليلات</button>
+          <button type="button" class="btn-export" onclick="exportFilteredCSV()">تصدير CSV</button>
+        </div>
       </div>
       <div class="grid-2" style="margin-bottom: 8px;">
         <input type="text" id="analyticsSearchInput" placeholder="بحث بكود JOB أو عميل أو S/N أو جهاز..." oninput="renderAnalyticsView()">
@@ -198,7 +264,7 @@
           <label>نوع الإجراء المطلوب:</label>
           <select id="actionType" onchange="toggleActionType()">
             <option value="NEW">إضافة بلاغ جديد (كود الشهر والتاريخ)</option>
-            <option value="UPDATE">تحديث بيانات بلاغ حالي (Admin: Tarek)</option>
+            <option value="UPDATE">تحديث بيانات بلاغ حالي (استبدال في نفس السجل - Admin)</option>
             <option value="DELETE">حذف بلاغ من المستند (Admin: Tarek)</option>
           </select>
         </div>
@@ -244,16 +310,22 @@
             <div class="form-group">
               <label>الأرقام التسلسلية المسجلة (S/N):</label>
               <select id="serialDropdownSelect" onchange="applySelectedSerial()">
-                <option value="">-- اختر S/N مسجل سابقاً (تعبئة تلقائية للعميل والجهاز) --</option>
+                <option value="">-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --</option>
               </select>
             </div>
             <div class="form-group">
               <label>الرقم المسلسل (S/N):</label>
-              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N">
+              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N" oninput="renderDeviceHistoryBySerial(this.value)">
             </div>
           </div>
-          <div id="snAutofillNotice" class="hidden" style="margin-bottom: 14px;">
+          <div id="snAutofillNotice" class="hidden" style="margin-bottom: 10px;">
             <span id="snAutofillText" class="autofill-badge"></span>
+          </div>
+
+          <!-- بطاقة سجل الصيانة والتاريخ الفني للجهاز حسب S/N -->
+          <div id="snHistoryCard" class="sn-history-card hidden">
+            <h4 id="snHistoryTitle">سجل الجهاز السابق (Service History)</h4>
+            <div id="snHistoryList"></div>
           </div>
 
           <div class="grid-2">
@@ -310,7 +382,7 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">فريق العمل والمسؤولون</div>
+          <div class="section-title">فريق العمل والمسؤولون (دعم التكليف المشترك)</div>
           <div class="grid-2">
             <div class="form-group">
               <label>الشخص القائم بالإبلاغ:</label>
@@ -324,17 +396,15 @@
               <input type="text" id="reporterName" placeholder="الاسم بالتفصيل">
             </div>
           </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>المهندس المسؤول:</label>
-              <select id="responsibleManager">
-                <option value="طارق علام (مدير الصيانة)">طارق علام (مدير الصيانة)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>المهندس المكلف بالتنفيذ:</label>
-              <select id="engineerSelect"></select>
-            </div>
+          <div class="form-group">
+            <label>المهندس المسؤول:</label>
+            <select id="responsibleManager">
+              <option value="طارق علام (مدير الصيانة)">طارق علام (مدير الصيانة)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المهندس / المهندسون المكلفون بالتنفيذ (اختر مهندساً أو أكثر):</label>
+            <div id="engineerCheckboxesContainer" class="eng-multi-grid"></div>
           </div>
 
           <!-- إدارة قائمة المهندسين (للمسؤول Tarek) -->
@@ -380,7 +450,16 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">التقارير الفنية</div>
+          <div class="section-title">قائمة الفحص القياسية والتقارير الفنية</div>
+          <div class="form-group">
+            <label>بنود التحقق قبل وبعد التنفيذ (تُضاف تلقائياً للتقرير):</label>
+            <div class="checklist-grid">
+              <label class="chk-item"><input type="checkbox" class="tech-chk" value="مراجعة الكتيب الفني FSE Manual"> مراجعة الكتيب الفني FSE Manual</label>
+              <label class="chk-item"><input type="checkbox" class="tech-chk" value="تصوير الكابلات والوصلات قبل الفك"> تصوير الكابلات والوصلات قبل الفك</label>
+              <label class="chk-item"><input type="checkbox" class="tech-chk" value="معايرة الجهاز واختبار الأداء"> معايرة الجهاز واختبار الأداء</label>
+              <label class="chk-item"><input type="checkbox" class="tech-chk" value="توقيع العميل واستلام التقرير"> توقيع العميل واستلام التقرير</label>
+            </div>
+          </div>
           <div class="form-group">
             <label>تفاصيل ما تم تنفيذه:</label>
             <textarea id="executionNotes" placeholder="خطوات العمل..."></textarea>
@@ -405,12 +484,29 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzCINK2weH1l8aCEsGP7Opc1_y8coxTgjeIdiT_OHLint2y_0EljOodJ-qwwrtNUe8R/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzCimtrWRtUzJu68laD_OpmXsNOckNKOi4lCg1dAPXM7eFOrI8jXmPhK9VJ69cC6Rt9GQ/exec";
 
   var currentUser = "";
   var currentRole = "";
   var loadedCasesData = {};
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
+
+  /**
+   * Secure POST helper (credentials and payloads stay in POST body, never in URL query strings)
+   */
+  async function apiPost(bodyObj) {
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bodyObj)
+      });
+      const text = await response.text();
+      return JSON.parse(text);
+    } catch (err) {
+      return { status: "error", message: "تعذر الاتصال بالخادم: " + err.message };
+    }
+  }
 
   function getSavedSession() {
     var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || "";
@@ -448,7 +544,7 @@
     }
   });
 
-  document.getElementById("loginForm").addEventListener("submit", function(e) {
+  document.getElementById("loginForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     var u = document.getElementById("usernameInput").value.trim();
     var p = document.getElementById("passwordInput").value.trim();
@@ -459,48 +555,80 @@
     btn.innerText = "جاري التحقق...";
     msg.style.display = "none";
 
-    var oldScript = document.getElementById("loginScript");
-    if (oldScript) oldScript.remove();
+    var res = await apiPost({ actionType: "LOGIN", username: u, password: p });
+    btn.disabled = false;
+    btn.innerText = "دخول للنظام";
 
-    var script = document.createElement("script");
-    script.id = "loginScript";
-    script.src = API_ENDPOINT + "?callback=handleLoginResponse&actionType=LOGIN&username=" + encodeURIComponent(u) + "&password=" + encodeURIComponent(p) + "&t=" + new Date().getTime();
-
-    window.handleLoginResponse = function(res) {
-      btn.disabled = false;
-      btn.innerText = "دخول للنظام";
-      if (res && res.status === "success") {
-        currentUser = res.user || u;
-        currentRole = res.role || (u === "Tarek" ? "ADMIN" : "VIEWER");
-        if (Array.isArray(res.engineers) && res.engineers.length > 0) {
-          engineersList = res.engineers;
-        }
-        saveSession(currentUser, currentRole);
-        showMainApp();
-      } else {
-        msg.className = "status-msg status-error";
-        msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!";
-        msg.style.display = "block";
+    if (res && res.status === "success") {
+      currentUser = res.user || u;
+      currentRole = res.role || "VIEWER";
+      if (Array.isArray(res.engineers) && res.engineers.length > 0) {
+        engineersList = res.engineers;
       }
-    };
-    document.body.appendChild(script);
+      saveSession(currentUser, currentRole);
+      showMainApp();
+    } else {
+      msg.className = "status-msg status-error";
+      msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!";
+      msg.style.display = "block";
+    }
   });
 
-  function renderEngineersUI() {
-    var sel = document.getElementById("engineerSelect");
-    var currentVal = sel.value;
-    sel.innerHTML = "";
-    engineersList.forEach(function(eng) {
-      var opt = document.createElement("option");
-      opt.value = eng;
-      opt.text = eng;
-      sel.appendChild(opt);
-    });
-    if (currentVal && engineersList.indexOf(currentVal) !== -1) {
-      sel.value = currentVal;
-    }
+  function toggleAdminSettings() {
+    var panel = document.getElementById("adminSettingsPanel");
+    panel.classList.toggle("hidden");
+  }
 
-    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+  async function saveIntegrationConfig() {
+    var res = await apiPost({
+      actionType: "SAVE_INTEGRATION_CONFIG",
+      actorUser: currentUser,
+      notionToken: document.getElementById("notionTokenInput").value,
+      notionDbId: document.getElementById("notionDbIdInput").value,
+      targetUser: document.getElementById("cfgTargetUser").value,
+      newPassword: document.getElementById("cfgNewPass").value
+    });
+    alert((res && res.message) ? res.message : "تم الحفظ");
+    document.getElementById("notionTokenInput").value = "";
+    document.getElementById("cfgNewPass").value = "";
+  }
+
+  function getSelectedEngineers() {
+    var checked = [];
+    document.querySelectorAll(".eng-multi-chk:checked").forEach(function(cb) {
+      checked.push(cb.value);
+    });
+    return checked.join(" + ");
+  }
+
+  function setSelectedEngineers(engStr) {
+    var parts = (engStr || "").split(/\s*\+\s*|\s*,\s*/).map(function(s) { return s.trim(); }).filter(Boolean);
+    document.querySelectorAll(".eng-multi-chk").forEach(function(cb) {
+      cb.checked = (parts.indexOf(cb.value) !== -1);
+    });
+  }
+
+  function renderEngineersUI() {
+    var prevSelected = getSelectedEngineers();
+    var container = document.getElementById("engineerCheckboxesContainer");
+    container.innerHTML = "";
+
+    engineersList.forEach(function(eng, idx) {
+      var lbl = document.createElement("label");
+      lbl.className = "eng-check-pill";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "eng-multi-chk";
+      cb.value = eng;
+      if (!prevSelected && idx === 0) cb.checked = true;
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(eng));
+      container.appendChild(lbl);
+    });
+
+    if (prevSelected) setSelectedEngineers(prevSelected);
+
+    var isAdmin = (currentRole === "ADMIN");
     var adminBox = document.getElementById("engineerAdminBox");
     adminBox.classList.toggle("hidden", !isAdmin);
 
@@ -520,54 +648,56 @@
     });
   }
 
-  function addEngineerAction() {
+  async function addEngineerAction() {
     var input = document.getElementById("newEngineerInput");
     var name = input.value.trim();
     if (!name) return alert("أدخل اسم المهندس أولاً.");
 
-    var oldScript = document.getElementById("engManageScript");
-    if (oldScript) oldScript.remove();
-
-    var script = document.createElement("script");
-    script.id = "engManageScript";
-    script.src = API_ENDPOINT + "?callback=handleEngineerResponse&actionType=ADD_ENGINEER&actorUser=" +
-      encodeURIComponent(currentUser) + "&engineerName=" + encodeURIComponent(name) + "&t=" + new Date().getTime();
+    var res = await apiPost({
+      actionType: "ADD_ENGINEER",
+      actorUser: currentUser,
+      engineerName: name
+    });
     input.value = "";
-    document.body.appendChild(script);
-  }
-
-  function removeEngineerAction(name) {
-    if (!confirm("هل تريد إزالة (" + name + ") من قائمة المهندسين؟")) return;
-
-    var oldScript = document.getElementById("engManageScript");
-    if (oldScript) oldScript.remove();
-
-    var script = document.createElement("script");
-    script.id = "engManageScript";
-    script.src = API_ENDPOINT + "?callback=handleEngineerResponse&actionType=REMOVE_ENGINEER&actorUser=" +
-      encodeURIComponent(currentUser) + "&engineerName=" + encodeURIComponent(name) + "&t=" + new Date().getTime();
-    document.body.appendChild(script);
-  }
-
-  window.handleEngineerResponse = function(res) {
     if (res && res.status === "success") {
       if (Array.isArray(res.engineers)) {
         engineersList = res.engineers;
         renderEngineersUI();
       }
-      alert(res.message || "تم تحديث قائمة المهندسين.");
+      alert(res.message);
     } else {
-      alert((res && res.message) ? res.message : "تعذر تحديث قائمة المهندسين.");
+      alert((res && res.message) ? res.message : "تعذر إضافة المهندس.");
     }
-  };
+  }
+
+  async function removeEngineerAction(name) {
+    if (!confirm("هل تريد إزالة (" + name + ") من قائمة المهندسين؟")) return;
+    var res = await apiPost({
+      actionType: "REMOVE_ENGINEER",
+      actorUser: currentUser,
+      engineerName: name
+    });
+    if (res && res.status === "success") {
+      if (Array.isArray(res.engineers)) {
+        engineersList = res.engineers;
+        renderEngineersUI();
+      }
+      alert(res.message);
+    } else {
+      alert((res && res.message) ? res.message : "تعذر حذف المهندس.");
+    }
+  }
 
   function showMainApp() {
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("mainAppSection").classList.remove("hidden");
 
-    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
-    document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit & Delete)" : currentRole;
-    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام (تعديل وحذف وإدارة)" : "مستخدم محدود");
+    var isAdmin = (currentRole === "ADMIN");
+    document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Sync)" : currentRole;
+    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام" : "مستخدم محدود");
+
+    var settingsBtn = document.getElementById("toggleSettingsBtn");
+    if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
 
     var actionSelect = document.getElementById("actionType");
     var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
@@ -610,7 +740,7 @@
 
   function toggleActionType() {
     var action = document.getElementById("actionType").value;
-    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+    var isAdmin = (currentRole === "ADMIN");
     if ((action === "UPDATE" || action === "DELETE") && !isAdmin) {
       alert("صلاحية التعديل والحذف متاحة لـ Tarek (Admin) فقط.");
       document.getElementById("actionType").value = "NEW";
@@ -630,7 +760,7 @@
         submitBtn.style.backgroundColor = "#da1e28";
       } else {
         detailsBody.classList.remove("hidden");
-        submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
+        submitBtn.innerText = "تحديث التقرير وتوثيقه بالمستند";
         submitBtn.style.backgroundColor = "var(--primary-color)";
       }
     } else {
@@ -698,6 +828,44 @@
     if (val) document.getElementById("location").value = val;
   }
 
+  function renderDeviceHistoryBySerial(snQuery) {
+    var card = document.getElementById("snHistoryCard");
+    var listEl = document.getElementById("snHistoryList");
+    var titleEl = document.getElementById("snHistoryTitle");
+    var cleanSn = (snQuery || "").trim().toLowerCase();
+
+    if (!cleanSn) {
+      card.classList.add("hidden");
+      return;
+    }
+
+    var matches = [];
+    Object.keys(loadedCasesData).forEach(function(id) {
+      var rec = loadedCasesData[id];
+      if (rec && rec.serial && rec.serial.trim().toLowerCase() === cleanSn) {
+        matches.push({ id: id, rec: rec });
+      }
+    });
+
+    if (matches.length === 0) {
+      card.classList.add("hidden");
+      return;
+    }
+
+    titleEl.innerText = "سجل الجهاز السابق للرقم التسلسلي (" + snQuery.trim() + ") — " + matches.length + " عملية مسجلة";
+    listEl.innerHTML = matches.map(function(m) {
+      var r = m.rec;
+      var errBadge = (r.errors && r.errors !== "لا توجد أخطاء")
+        ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + r.errors + "]</span>"
+        : "";
+      return "<div class='sn-history-item'>" +
+        "<b>" + m.id + "</b> (" + (r.reportDate || "بدون تاريخ") + ") — <b>" + (r.task || "") + "</b> [" + (r.status || "") + "]<br>" +
+        "الجهة: " + (r.location || "غير مسجلة") + " | المنفذ: " + (r.engineer || "غير محدد") + errBadge +
+        "</div>";
+    }).join("");
+    card.classList.remove("hidden");
+  }
+
   function applySelectedSerial() {
     var selectedSN = document.getElementById("serialDropdownSelect").value;
     var noticeBox = document.getElementById("snAutofillNotice");
@@ -705,10 +873,12 @@
 
     if (!selectedSN) {
       if (noticeBox) noticeBox.classList.add("hidden");
+      document.getElementById("snHistoryCard").classList.add("hidden");
       return;
     }
 
     document.getElementById("serialNumber").value = selectedSN;
+    renderDeviceHistoryBySerial(selectedSN);
 
     var matchedRecord = null;
     var matchedCaseId = "";
@@ -729,8 +899,11 @@
       if (matchedClient) {
         document.getElementById("location").value = matchedClient;
         var clientDropdown = document.getElementById("clientDropdownSelect");
-        if (clientDropdown.querySelector("option[value='" + matchedClient.replace(/'/g, "\\'") + "']")) {
-          clientDropdown.value = matchedClient;
+        for (var j = 0; j < clientDropdown.options.length; j++) {
+          if (clientDropdown.options[j].value === matchedClient) {
+            clientDropdown.selectedIndex = j;
+            break;
+          }
         }
       }
 
@@ -739,7 +912,7 @@
       }
 
       if (noticeBox && noticeText) {
-        noticeText.innerText = "تمت التعبئة التلقائية من سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة");
+        noticeText.innerText = "تمت التعبئة التلقائية من أحدث سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة");
         noticeBox.classList.remove("hidden");
       }
     } else if (noticeBox) {
@@ -768,16 +941,8 @@
     if (prev && monthsSet[prev]) monthSel.value = prev;
   }
 
-  function loadCases() {
-    var oldScript = document.getElementById("jsonpScript");
-    if (oldScript) oldScript.remove();
-    var script = document.createElement("script");
-    script.id = "jsonpScript";
-    script.src = API_ENDPOINT + "?callback=handleJSONPResponse&t=" + new Date().getTime();
-    document.body.appendChild(script);
-  }
-
-  window.handleJSONPResponse = function(data) {
+  async function loadCases() {
+    var data = await apiPost({ actionType: "FETCH_ALL" });
     var dropdown = document.getElementById("caseDropdownSelect");
     if (data && data.status === "success" && data.casesMap) {
       loadedCasesData = data.casesMap;
@@ -786,7 +951,7 @@
         renderEngineersUI();
       }
       populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
-      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية للعميل والجهاز) --");
+      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --");
       populateMonthFilter();
 
       var keys = Object.keys(loadedCasesData);
@@ -807,23 +972,14 @@
         renderAnalyticsView();
       }
     }
-  };
+  }
 
-  function loadAnalyticsData() {
+  async function loadAnalyticsData() {
     var analyticsBody = document.getElementById("analyticsBody");
     analyticsBody.classList.remove("hidden");
     analyticsBody.innerHTML = "<p>جاري سحب وتحليل البلاغات من المستند...</p>";
 
-    var oldScript = document.getElementById("analyticsScript");
-    if (oldScript) oldScript.remove();
-
-    var script = document.createElement("script");
-    script.id = "analyticsScript";
-    script.src = API_ENDPOINT + "?callback=handleAnalyticsResponse&t=" + new Date().getTime();
-    document.body.appendChild(script);
-  }
-
-  window.handleAnalyticsResponse = function(data) {
+    var data = await apiPost({ actionType: "FETCH_ALL" });
     if (data && data.status === "success" && data.casesMap) {
       loadedCasesData = data.casesMap;
       if (Array.isArray(data.engineers) && data.engineers.length > 0) {
@@ -831,30 +987,16 @@
         renderEngineersUI();
       }
       populateMonthFilter();
-      document.getElementById("analyticsBody").classList.remove("hidden");
       renderAnalyticsView();
     } else {
-      document.getElementById("analyticsBody").innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
+      analyticsBody.innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
     }
-  };
+  }
 
-  function renderAnalyticsView() {
-    var analyticsBody = document.getElementById("analyticsBody");
+  function getFilteredRecords() {
     var q = (document.getElementById("analyticsSearchInput").value || "").trim().toLowerCase();
     var mFilter = (document.getElementById("analyticsMonthFilter").value || "").trim();
-
-    var statusCounts = { "تم الانتهاء بنجاح": 0, "قيد التنفيذ": 0, "مؤجلة": 0 };
-    var statusLists = { "تم الانتهاء بنجاح": [], "قيد التنفيذ": [], "مؤجلة": [] };
-    var byEngineer = {};
-    var byClient = {};
-    var byDevice = {};
-    var flaggedCount = 0;
-    var filteredTotal = 0;
-
-    function incMap(map, key) {
-      var k = (key && key.trim()) ? key.trim() : "غير محدد";
-      map[k] = (map[k] || 0) + 1;
-    }
+    var out = [];
 
     Object.keys(loadedCasesData).forEach(function(id) {
       var item = loadedCasesData[id] || {};
@@ -866,7 +1008,35 @@
       ].join(" ").toLowerCase();
       if (q && hay.indexOf(q) === -1) return;
 
-      filteredTotal++;
+      out.push({ id: id, item: item });
+    });
+    return out;
+  }
+
+  function renderAnalyticsView() {
+    var analyticsBody = document.getElementById("analyticsBody");
+    var filtered = getFilteredRecords();
+
+    var statusCounts = { "تم الانتهاء بنجاح": 0, "قيد التنفيذ": 0, "مؤجلة": 0 };
+    var statusLists = { "تم الانتهاء بنجاح": [], "قيد التنفيذ": [], "مؤجلة": [] };
+    var byEngineer = {};
+    var byClient = {};
+    var byDevice = {};
+    var flaggedCount = 0;
+    var demoAlerts = [];
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    function incMap(map, key) {
+      var k = (key && key.trim()) ? key.trim() : "غير محدد";
+      map[k] = (map[k] || 0) + 1;
+    }
+
+    filtered.forEach(function(entry) {
+      var id = entry.id;
+      var item = entry.item;
+
       var st = item.status || "تم الانتهاء بنجاح";
       if (!statusCounts[st]) {
         statusCounts[st] = 0;
@@ -875,13 +1045,24 @@
       statusCounts[st]++;
       statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
 
-      incMap(byEngineer, item.engineer);
+      // Credit each engineer in multi-engineer jobs
+      var engParts = (item.engineer || "غير محدد").split(/\s*\+\s*|\s*,\s*/);
+      engParts.forEach(function(ep) { incMap(byEngineer, ep); });
+
       incMap(byClient, item.location);
       incMap(byDevice, item.device);
 
       var errText = (item.errors || "").trim();
       if (errText && errText !== "لا توجد أخطاء") {
         flaggedCount++;
+      }
+
+      if (item.demoEndDate && st !== "تم الانتهاء بنجاح") {
+        var endDt = new Date(item.demoEndDate + "T00:00:00");
+        var diffDays = Math.round((endDt - today) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 5) {
+          demoAlerts.push("<b>" + id + "</b> (" + (item.location || "") + " — " + (item.device || "") + ") ينتهي: " + item.demoEndDate + (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
+        }
       }
     });
 
@@ -896,8 +1077,13 @@
     }
 
     var html = "";
+    if (demoAlerts.length > 0) {
+      html += "<div class='demo-alert-banner'><strong>تنبيه أجهزة ديمو قريبة من الانتهاء أو متأخرة (" + demoAlerts.length + "):</strong><ul style='margin:4px 0 0 0; padding-right:18px;'>" +
+        demoAlerts.map(function(a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
+    }
+
     html += "<div class='kpi-grid'>";
-    html += "<div class='kpi-card'><span class='kpi-num'>" + filteredTotal + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num'>" + filtered.length + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>مكتملة</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#8a6100;'>" + (statusCounts["قيد التنفيذ"] || 0) + "</span><span class='kpi-lbl'>قيد التنفيذ</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>مهام بملاحظات/أخطاء</span></div>";
@@ -927,6 +1113,43 @@
     analyticsBody.innerHTML = html;
   }
 
+  function exportFilteredCSV() {
+    var records = getFilteredRecords();
+    if (records.length === 0) {
+      alert("لا توجد سجلات مطابقة لتصديرها.");
+      return;
+    }
+
+    var headers = [
+      "كود المهمة", "نوع المهمة", "الحالة", "الجهة / العميل", "الجهاز", "S/N",
+      "المهندس المكلف", "تاريخ الإبلاغ", "تاريخ الانتهاء", "تفاصيل التنفيذ", "النتائج والتقييم", "الأخطاء والملاحظات"
+    ];
+
+    function csvEscape(val) {
+      var s = (val === undefined || val === null) ? "" : String(val);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    var lines = [headers.map(csvEscape).join(",")];
+    records.forEach(function(r) {
+      var it = r.item;
+      lines.push([
+        r.id, it.task, it.status, it.location, it.device, it.serial,
+        it.engineer, it.reportDate, it.endDate, it.notes, it.results, it.errors
+      ].map(csvEscape).join(","));
+    });
+
+    var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "biomedical_tasks_export_" + new Date().toISOString().split("T")[0] + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   function populateFormFields() {
     var selectedId = document.getElementById("caseDropdownSelect").value;
     if (!selectedId || !loadedCasesData[selectedId]) return;
@@ -943,47 +1166,44 @@
     checkTaskType();
 
     setDeviceField(item.device);
-
-    if (item.engineer && engineersList.indexOf(item.engineer) !== -1) {
-      document.getElementById("engineerSelect").value = item.engineer;
-    }
+    setSelectedEngineers(item.engineer);
 
     var snVal = item.serial === "غير مسجل" ? "" : (item.serial || "");
     document.getElementById("serialNumber").value = snVal;
     document.getElementById("serialDropdownSelect").value = snVal;
     document.getElementById("snAutofillNotice").classList.add("hidden");
+    renderDeviceHistoryBySerial(snVal);
 
     document.getElementById("reportDate").value = item.reportDate || "";
     document.getElementById("reportTime").value = item.reportTime || "";
     document.getElementById("endDate").value = item.endDate || "";
+    if (item.demoStartDate) document.getElementById("demoStartDate").value = item.demoStartDate;
+    if (item.demoEndDate) document.getElementById("demoEndDate").value = item.demoEndDate;
+
     document.getElementById("executionNotes").value = item.notes === "لم تذكر" ? "" : (item.notes || "");
     document.getElementById("results").value = item.results === "لم تذكر" ? "" : (item.results || "");
     document.getElementById("errors").value = item.errors === "لا توجد أخطاء" ? "" : (item.errors || "");
     updateJobPreview();
   }
 
-  function resetCounter() {
-    if (currentRole !== "ADMIN" && currentUser !== "Tarek") {
+  async function resetCounter() {
+    if (currentRole !== "ADMIN") {
       alert("تصفير العداد متاح لـ Tarek (Admin) فقط.");
       return;
     }
     if (confirm("هل أنت متأكد من تصفير عداد الترقيم؟")) {
-      var script = document.createElement("script");
-      script.src = API_ENDPOINT + "?callback=handleResetResponse&actionType=RESET_COUNTER&actorUser=" + encodeURIComponent(currentUser) + "&t=" + new Date().getTime();
-      document.body.appendChild(script);
+      var res = await apiPost({ actionType: "RESET_COUNTER", actorUser: currentUser });
+      alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح.");
     }
   }
-  window.handleResetResponse = function(res) {
-    alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح.");
-  };
 
-  document.getElementById("medicalForm").addEventListener("submit", function(e) {
+  document.getElementById("medicalForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     var submitBtn = document.getElementById("submitBtn");
     var statusMsg = document.getElementById("statusMsg");
     var actionType = document.getElementById("actionType").value;
     var taskId = document.getElementById("caseDropdownSelect").value;
-    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+    var isAdmin = (currentRole === "ADMIN");
 
     if ((actionType === "UPDATE" || actionType === "DELETE") && !isAdmin) {
       alert("صلاحية التعديل والحذف مقتصرة على Tarek (Admin).");
@@ -998,7 +1218,7 @@
     if (actionType === "DELETE" && !confirm("هل أنت متأكد من حذف البلاغ (" + taskId + ")؟")) return;
 
     submitBtn.disabled = true;
-    submitBtn.innerText = "جاري الحفظ بالمستند...";
+    submitBtn.innerText = "جاري الحفظ والمزامنة...";
     statusMsg.style.display = "none";
 
     var locationVal = document.getElementById("location").value.trim();
@@ -1027,6 +1247,19 @@
       var demoStart = document.getElementById("demoStartDate").value;
       var demoEnd = document.getElementById("demoEndDate").value;
 
+      var checkedChecklist = [];
+      document.querySelectorAll(".tech-chk:checked").forEach(function(c) {
+        checkedChecklist.push(c.value);
+      });
+
+      var execNotes = document.getElementById("executionNotes").value.trim();
+      if (checkedChecklist.length > 0) {
+        execNotes = "[قائمة الفحص: " + checkedChecklist.join(" + ") + "] " + execNotes;
+      }
+      if (taskVal.includes("تركيب جهاز ديمو")) {
+        execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
+      }
+
       payload.task = taskVal;
       payload.location = locationVal;
       payload.taskStatus = taskStatusVal;
@@ -1034,63 +1267,37 @@
       payload.serial = document.getElementById("serialNumber").value.trim();
       payload.reporter = document.getElementById("reporterSelect").value;
       payload.manager = document.getElementById("responsibleManager").value;
-      payload.engineer = document.getElementById("engineerSelect").value;
+      payload.engineer = getSelectedEngineers() || engineersList[0];
       payload.reportDate = document.getElementById("reportDate").value;
       payload.reportTime = document.getElementById("reportTime").value;
       payload.endDate = document.getElementById("endDate").value;
-
-      var execNotes = document.getElementById("executionNotes").value.trim();
-      if (taskVal.includes("تركيب جهاز ديمو")) {
-        execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
-      }
-      payload.executionNotes = execNotes;
-
+      payload.executionNotes = execNotes.trim();
       payload.results = document.getElementById("results").value.trim();
       payload.errors = document.getElementById("errors").value.trim();
     }
 
-    var oldScript = document.getElementById("submitScript");
-    if (oldScript) oldScript.remove();
-
-    var script = document.createElement("script");
-    script.id = "submitScript";
-    script.src = API_ENDPOINT + "?callback=handleSubmitSuccess&actionType=" + encodeURIComponent(actionType) +
-      "&taskId=" + encodeURIComponent(taskId) +
-      "&actorUser=" + encodeURIComponent(currentUser) +
-      "&location=" + encodeURIComponent(locationVal) +
-      "&payload=" + encodeURIComponent(JSON.stringify(payload)) +
-      "&t=" + new Date().getTime();
-
-    window.handleSubmitSuccess = function(res) {
-      statusMsg.style.display = "block";
-      if (res && res.status === "error") {
-        statusMsg.className = "status-msg status-error";
-        statusMsg.innerText = res.message || "فشلت العملية";
-      } else {
-        statusMsg.className = "status-msg status-success";
-        var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
-        statusMsg.innerText = actionType === "DELETE"
-          ? "تم الحذف بنجاح!"
-          : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg;
-        document.getElementById("medicalForm").reset();
-        document.getElementById("snAutofillNotice").classList.add("hidden");
-        document.getElementById("actionType").value = actionType;
-        showMainApp();
-        checkTaskType();
-      }
-      submitBtn.disabled = false;
-      submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
-    };
-
-    script.onerror = function() {
+    var res = await apiPost(payload);
+    statusMsg.style.display = "block";
+    if (res && res.status === "error") {
       statusMsg.className = "status-msg status-error";
-      statusMsg.innerText = "حدث خطأ أثناء الاتصال بالخادم.";
-      submitBtn.disabled = false;
-      submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
-      statusMsg.style.display = "block";
-    };
+      statusMsg.innerText = res.message || "فشلت العملية";
+    } else {
+      statusMsg.className = "status-msg status-success";
+      var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
+      var notionNote = (res && res.notionSync && res.notionSync.synced) ? " + تمت المزامنة مع Notion" : "";
+      statusMsg.innerText = actionType === "DELETE"
+        ? "تم الحذف بنجاح!" + notionNote
+        : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + notionNote;
+      document.getElementById("medicalForm").reset();
+      document.getElementById("snAutofillNotice").classList.add("hidden");
+      document.getElementById("snHistoryCard").classList.add("hidden");
+      document.getElementById("actionType").value = actionType;
+      showMainApp();
+      checkTaskType();
+    }
 
-    document.body.appendChild(script);
+    submitBtn.disabled = false;
+    submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
   });
 </script>
 </body>
