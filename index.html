@@ -26,7 +26,7 @@
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     body { background-color: var(--bg-color); margin: 0; padding: 24px 12px; color: var(--text-main); direction: rtl; text-align: right; line-height: 1.6; }
-    .container { max-width: 680px; margin: 0 auto; }
+    .container { max-width: 720px; margin: 0 auto; }
 
     .login-wrapper {
       background: var(--card-bg); padding: 32px 28px; border-radius: var(--radius);
@@ -68,12 +68,33 @@
     .analytics-panel {
       background: #f0f4f8; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 20px;
     }
-    .analytics-title { font-size: 15px; font-weight: 800; color: #0a2540; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .analytics-title { font-size: 15px; font-weight: 800; color: #0a2540; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .analytics-content { font-size: 13px; color: #334155; }
-    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: 6px; margin-bottom: 4px; }
     .status-done { background-color: #def8ee; color: #0e6027; }
     .status-progress { background-color: #fff1c5; color: #8a6100; }
     .status-delayed { background-color: #ffe8e8; color: #9e1a1a; }
+    .status-flag { background-color: #fee2e2; color: #991b1b; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: #ffffff; border: 1px solid #dbe2ea; border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .kpi-num { font-size: 18px; font-weight: 800; color: #0a2540; display: block; }
+    .kpi-lbl { font-size: 11px; color: #52606d; }
+
+    .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 600px) { .breakdown-grid { grid-template-columns: 1fr; } }
+    .breakdown-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 12px; }
+    .breakdown-box strong { display: block; color: #0a2540; margin-bottom: 6px; font-size: 12.5px; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #eef2f6; }
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .eng-manager-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 12px; }
+    .eng-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .eng-chip { background: #e8f1ff; color: #0043ce; padding: 3px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .eng-chip button { background: none; border: none; color: #da1e28; font-weight: 800; cursor: pointer; padding: 0 2px; font-size: 13px; }
+    .btn-mini { background-color: #0f62fe; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+    .btn-mini:hover { background-color: #0043ce; }
 
     .form-section { background: #fafbfc; border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 20px; }
     .section-title { font-size: 14px; color: var(--primary-color); margin-top: 0; margin-bottom: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
@@ -82,6 +103,7 @@
     .form-group:last-child { margin-bottom: 0; }
     label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
     .helper-hint { font-size: 11.5px; color: #52606d; margin-top: 4px; display: block; }
+    .autofill-badge { font-size: 11.5px; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 6px; margin-top: 6px; display: inline-block; font-weight: 700; }
 
     select, input, textarea {
       width: 100%; padding: 10px 12px; font-size: 14px;
@@ -152,10 +174,17 @@
       <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
     </div>
 
+    <!-- لوحة التحليلات المتقدمة والبحث -->
     <div class="analytics-panel">
       <div class="analytics-title">
-        <span>تحليل بيانات المهام والحالات</span>
-        <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">عرض التحليلات</button>
+        <span>تحليل بيانات المهام والحالات والمهندسين</span>
+        <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">تحديث وعرض التحليلات</button>
+      </div>
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <input type="text" id="analyticsSearchInput" placeholder="بحث بكود JOB أو عميل أو S/N أو جهاز..." oninput="renderAnalyticsView()">
+        <select id="analyticsMonthFilter" onchange="renderAnalyticsView()">
+          <option value="">كل الأشهر</option>
+        </select>
       </div>
       <div id="analyticsBody" class="analytics-content hidden">
         <p>جاري تحليل البيانات...</p>
@@ -213,6 +242,22 @@
 
           <div class="grid-2">
             <div class="form-group">
+              <label>الأرقام التسلسلية المسجلة (S/N):</label>
+              <select id="serialDropdownSelect" onchange="applySelectedSerial()">
+                <option value="">-- اختر S/N مسجل سابقاً (تعبئة تلقائية للعميل والجهاز) --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>الرقم المسلسل (S/N):</label>
+              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N">
+            </div>
+          </div>
+          <div id="snAutofillNotice" class="hidden" style="margin-bottom: 14px;">
+            <span id="snAutofillText" class="autofill-badge"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
               <label>الجهة المسجلة مسبقاً (Clients):</label>
               <select id="clientDropdownSelect" onchange="applySelectedClient()">
                 <option value="">-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --</option>
@@ -262,19 +307,6 @@
             <label>اسم الجهاز الجديد:</label>
             <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
           </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label>الأرقام التسلسلية المسجلة (S/N):</label>
-              <select id="serialDropdownSelect" onchange="applySelectedSerial()">
-                <option value="">-- اختر S/N مسجل سابقاً أو اكتب جديداً --</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>الرقم المسلسل (S/N):</label>
-              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N">
-            </div>
-          </div>
         </div>
 
         <div class="form-section">
@@ -301,12 +333,18 @@
             </div>
             <div class="form-group">
               <label>المهندس المكلف بالتنفيذ:</label>
-              <select id="engineerSelect">
-                <option value="طارق علام">طارق علام</option>
-                <option value="عمرو عباس">عمرو عباس</option>
-                <option value="محمد ابراهيم">محمد ابراهيم</option>
-              </select>
+              <select id="engineerSelect"></select>
             </div>
+          </div>
+
+          <!-- إدارة قائمة المهندسين (للمسؤول Tarek) -->
+          <div id="engineerAdminBox" class="eng-manager-box hidden">
+            <label style="margin-bottom: 4px;">إدارة قائمة المهندسين (إضافة / إزالة):</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="newEngineerInput" placeholder="اسم مهندس جديد لإضافته...">
+              <button type="button" class="btn-mini" onclick="addEngineerAction()">+ إضافة</button>
+            </div>
+            <div id="engineerChipsContainer" class="eng-chips"></div>
           </div>
         </div>
 
@@ -367,11 +405,12 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxzkjX8OoLYWWnv0S2rKt3ETitih7Pi-K6WdQaHxfONXc0HJ8uEWNOy2WPse76iUNFsgA/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzCINK2weH1l8aCEsGP7Opc1_y8coxTgjeIdiT_OHLint2y_0EljOodJ-qwwrtNUe8R/exec";
 
   var currentUser = "";
   var currentRole = "";
   var loadedCasesData = {};
+  var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
 
   function getSavedSession() {
     var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || "";
@@ -433,6 +472,9 @@
       if (res && res.status === "success") {
         currentUser = res.user || u;
         currentRole = res.role || (u === "Tarek" ? "ADMIN" : "VIEWER");
+        if (Array.isArray(res.engineers) && res.engineers.length > 0) {
+          engineersList = res.engineers;
+        }
         saveSession(currentUser, currentRole);
         showMainApp();
       } else {
@@ -444,13 +486,88 @@
     document.body.appendChild(script);
   });
 
+  function renderEngineersUI() {
+    var sel = document.getElementById("engineerSelect");
+    var currentVal = sel.value;
+    sel.innerHTML = "";
+    engineersList.forEach(function(eng) {
+      var opt = document.createElement("option");
+      opt.value = eng;
+      opt.text = eng;
+      sel.appendChild(opt);
+    });
+    if (currentVal && engineersList.indexOf(currentVal) !== -1) {
+      sel.value = currentVal;
+    }
+
+    var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
+    var adminBox = document.getElementById("engineerAdminBox");
+    adminBox.classList.toggle("hidden", !isAdmin);
+
+    var chips = document.getElementById("engineerChipsContainer");
+    chips.innerHTML = "";
+    engineersList.forEach(function(eng) {
+      var chip = document.createElement("span");
+      chip.className = "eng-chip";
+      chip.appendChild(document.createTextNode(eng));
+      var remBtn = document.createElement("button");
+      remBtn.type = "button";
+      remBtn.title = "حذف " + eng;
+      remBtn.innerText = "×";
+      remBtn.onclick = function() { removeEngineerAction(eng); };
+      chip.appendChild(remBtn);
+      chips.appendChild(chip);
+    });
+  }
+
+  function addEngineerAction() {
+    var input = document.getElementById("newEngineerInput");
+    var name = input.value.trim();
+    if (!name) return alert("أدخل اسم المهندس أولاً.");
+
+    var oldScript = document.getElementById("engManageScript");
+    if (oldScript) oldScript.remove();
+
+    var script = document.createElement("script");
+    script.id = "engManageScript";
+    script.src = API_ENDPOINT + "?callback=handleEngineerResponse&actionType=ADD_ENGINEER&actorUser=" +
+      encodeURIComponent(currentUser) + "&engineerName=" + encodeURIComponent(name) + "&t=" + new Date().getTime();
+    input.value = "";
+    document.body.appendChild(script);
+  }
+
+  function removeEngineerAction(name) {
+    if (!confirm("هل تريد إزالة (" + name + ") من قائمة المهندسين؟")) return;
+
+    var oldScript = document.getElementById("engManageScript");
+    if (oldScript) oldScript.remove();
+
+    var script = document.createElement("script");
+    script.id = "engManageScript";
+    script.src = API_ENDPOINT + "?callback=handleEngineerResponse&actionType=REMOVE_ENGINEER&actorUser=" +
+      encodeURIComponent(currentUser) + "&engineerName=" + encodeURIComponent(name) + "&t=" + new Date().getTime();
+    document.body.appendChild(script);
+  }
+
+  window.handleEngineerResponse = function(res) {
+    if (res && res.status === "success") {
+      if (Array.isArray(res.engineers)) {
+        engineersList = res.engineers;
+        renderEngineersUI();
+      }
+      alert(res.message || "تم تحديث قائمة المهندسين.");
+    } else {
+      alert((res && res.message) ? res.message : "تعذر تحديث قائمة المهندسين.");
+    }
+  };
+
   function showMainApp() {
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("mainAppSection").classList.remove("hidden");
 
     var isAdmin = (currentRole === "ADMIN" || currentUser === "Tarek");
     document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit & Delete)" : currentRole;
-    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام (تعديل وحذف)" : "مستخدم محدود");
+    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام (تعديل وحذف وإدارة)" : "مستخدم محدود");
 
     var actionSelect = document.getElementById("actionType");
     var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
@@ -460,6 +577,8 @@
 
     var resetBtn = document.getElementById("resetCounterBtn");
     if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
+
+    renderEngineersUI();
 
     var today = new Date().toISOString().split("T")[0];
     if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
@@ -541,6 +660,27 @@
     else demoGroup.classList.add("hidden");
   }
 
+  function setDeviceField(deviceName) {
+    var deviceSelect = document.getElementById("deviceSelect");
+    var deviceFound = false;
+    for (var i = 0; i < deviceSelect.options.length; i++) {
+      if (deviceSelect.options[i].value === deviceName) {
+        deviceSelect.selectedIndex = i;
+        deviceFound = true;
+        break;
+      }
+    }
+
+    if (deviceFound) {
+      document.getElementById("newDeviceGroup").classList.add("hidden");
+      document.getElementById("newDeviceName").value = "";
+    } else if (deviceName && deviceName !== "غير مسجل") {
+      deviceSelect.value = "NEW_DEVICE";
+      document.getElementById("newDeviceGroup").classList.remove("hidden");
+      document.getElementById("newDeviceName").value = deviceName;
+    }
+  }
+
   function populateDropdownList(selectId, items, placeholderText) {
     var sel = document.getElementById(selectId);
     if (!sel) return;
@@ -559,8 +699,73 @@
   }
 
   function applySelectedSerial() {
-    var val = document.getElementById("serialDropdownSelect").value;
-    if (val) document.getElementById("serialNumber").value = val;
+    var selectedSN = document.getElementById("serialDropdownSelect").value;
+    var noticeBox = document.getElementById("snAutofillNotice");
+    var noticeText = document.getElementById("snAutofillText");
+
+    if (!selectedSN) {
+      if (noticeBox) noticeBox.classList.add("hidden");
+      return;
+    }
+
+    document.getElementById("serialNumber").value = selectedSN;
+
+    var matchedRecord = null;
+    var matchedCaseId = "";
+    var keys = Object.keys(loadedCasesData);
+    for (var i = 0; i < keys.length; i++) {
+      var rec = loadedCasesData[keys[i]];
+      if (rec && rec.serial && rec.serial.trim().toLowerCase() === selectedSN.trim().toLowerCase()) {
+        matchedRecord = rec;
+        matchedCaseId = keys[i];
+        break;
+      }
+    }
+
+    if (matchedRecord) {
+      var matchedClient = (matchedRecord.location && matchedRecord.location !== "غير مسجلة") ? matchedRecord.location : "";
+      var matchedDevice = (matchedRecord.device && matchedRecord.device !== "غير مسجل") ? matchedRecord.device : "";
+
+      if (matchedClient) {
+        document.getElementById("location").value = matchedClient;
+        var clientDropdown = document.getElementById("clientDropdownSelect");
+        if (clientDropdown.querySelector("option[value='" + matchedClient.replace(/'/g, "\\'") + "']")) {
+          clientDropdown.value = matchedClient;
+        }
+      }
+
+      if (matchedDevice) {
+        setDeviceField(matchedDevice);
+      }
+
+      if (noticeBox && noticeText) {
+        noticeText.innerText = "تمت التعبئة التلقائية من سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة");
+        noticeBox.classList.remove("hidden");
+      }
+    } else if (noticeBox) {
+      noticeBox.classList.add("hidden");
+    }
+  }
+
+  function populateMonthFilter() {
+    var monthSel = document.getElementById("analyticsMonthFilter");
+    if (!monthSel) return;
+    var prev = monthSel.value;
+    var monthsSet = {};
+    Object.keys(loadedCasesData).forEach(function(id) {
+      var d = (loadedCasesData[id].reportDate || "").trim();
+      var mMatch = d.match(/^(\d{4}-\d{2})/);
+      if (mMatch) monthsSet[mMatch[1]] = true;
+    });
+    var sortedMonths = Object.keys(monthsSet).sort().reverse();
+    monthSel.innerHTML = "<option value=''>كل الأشهر</option>";
+    sortedMonths.forEach(function(m) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      opt.text = m;
+      monthSel.appendChild(opt);
+    });
+    if (prev && monthsSet[prev]) monthSel.value = prev;
   }
 
   function loadCases() {
@@ -576,8 +781,13 @@
     var dropdown = document.getElementById("caseDropdownSelect");
     if (data && data.status === "success" && data.casesMap) {
       loadedCasesData = data.casesMap;
+      if (Array.isArray(data.engineers) && data.engineers.length > 0) {
+        engineersList = data.engineers;
+        renderEngineersUI();
+      }
       populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
-      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً أو اكتب جديداً --");
+      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية للعميل والجهاز) --");
+      populateMonthFilter();
 
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
@@ -591,6 +801,10 @@
         dropdown.onchange = populateFormFields;
       } else {
         dropdown.innerHTML = "<option value=''>لا توجد بلاغات مسجلة</option>";
+      }
+
+      if (!document.getElementById("analyticsBody").classList.contains("hidden")) {
+        renderAnalyticsView();
       }
     }
   };
@@ -610,53 +824,108 @@
   }
 
   window.handleAnalyticsResponse = function(data) {
-    var analyticsBody = document.getElementById("analyticsBody");
     if (data && data.status === "success" && data.casesMap) {
-      var cases = data.casesMap;
-      var total = Object.keys(cases).length;
-
-      var statusCounts = { "تم الانتهاء بنجاح": 0, "قيد التنفيذ": 0, "مؤجلة": 0 };
-      var statusLists = { "تم الانتهاء بنجاح": [], "قيد التنفيذ": [], "مؤجلة": [] };
-
-      Object.keys(cases).forEach(function(id) {
-        var item = cases[id];
-        var st = item.status || "تم الانتهاء بنجاح";
-        if (statusCounts[st] !== undefined) {
-          statusCounts[st]++;
-          statusLists[st].push({ id: id, location: item.location, device: item.device });
-        } else {
-          statusCounts["تم الانتهاء بنجاح"]++;
-          statusLists["تم الانتهاء بنجاح"].push({ id: id, location: item.location, device: item.device });
-        }
-      });
-
-      var html = `<p><b>إجمالي البلاغات بالمستند:</b> ${total} بلاغ</p>`;
-      html += `<div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">`;
-      html += `<span class="badge-status status-done">تم الانتهاء: ${statusCounts["تم الانتهاء بنجاح"]}</span>`;
-      html += `<span class="badge-status status-progress">قيد التنفيذ: ${statusCounts["قيد التنفيذ"]}</span>`;
-      html += `<span class="badge-status status-delayed">مؤجلة: ${statusCounts["مؤجلة"]}</span>`;
-      html += `</div>`;
-
-      Object.keys(statusLists).forEach(function(st) {
-        html += `<div style="margin-top:8px; border-top:1px dashed #cbd5e1; padding-top:6px;">`;
-        html += `<strong>المهام (${st}) [${statusLists[st].length}]:</strong>`;
-        if (statusLists[st].length > 0) {
-          html += `<ul style="margin:4px 0; padding-right:20px; font-size:12px;">`;
-          statusLists[st].forEach(function(task) {
-            html += `<li><b>${task.id}</b> - الجهة: ${task.location || 'غير مسجلة'} (${task.device || 'جهاز'})</li>`;
-          });
-          html += `</ul>`;
-        } else {
-          html += `<p style="margin:2px 0; font-size:12px; color:#666;">لا توجد مهام بهذه الحالة.</p>`;
-        }
-        html += `</div>`;
-      });
-
-      analyticsBody.innerHTML = html;
+      loadedCasesData = data.casesMap;
+      if (Array.isArray(data.engineers) && data.engineers.length > 0) {
+        engineersList = data.engineers;
+        renderEngineersUI();
+      }
+      populateMonthFilter();
+      document.getElementById("analyticsBody").classList.remove("hidden");
+      renderAnalyticsView();
     } else {
-      analyticsBody.innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
+      document.getElementById("analyticsBody").innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
     }
   };
+
+  function renderAnalyticsView() {
+    var analyticsBody = document.getElementById("analyticsBody");
+    var q = (document.getElementById("analyticsSearchInput").value || "").trim().toLowerCase();
+    var mFilter = (document.getElementById("analyticsMonthFilter").value || "").trim();
+
+    var statusCounts = { "تم الانتهاء بنجاح": 0, "قيد التنفيذ": 0, "مؤجلة": 0 };
+    var statusLists = { "تم الانتهاء بنجاح": [], "قيد التنفيذ": [], "مؤجلة": [] };
+    var byEngineer = {};
+    var byClient = {};
+    var byDevice = {};
+    var flaggedCount = 0;
+    var filteredTotal = 0;
+
+    function incMap(map, key) {
+      var k = (key && key.trim()) ? key.trim() : "غير محدد";
+      map[k] = (map[k] || 0) + 1;
+    }
+
+    Object.keys(loadedCasesData).forEach(function(id) {
+      var item = loadedCasesData[id] || {};
+      var rDate = (item.reportDate || "").trim();
+      if (mFilter && rDate.indexOf(mFilter) !== 0) return;
+
+      var hay = [
+        id, item.location, item.device, item.serial, item.engineer, item.task, item.errors, item.notes
+      ].join(" ").toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+
+      filteredTotal++;
+      var st = item.status || "تم الانتهاء بنجاح";
+      if (!statusCounts[st]) {
+        statusCounts[st] = 0;
+        statusLists[st] = [];
+      }
+      statusCounts[st]++;
+      statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
+
+      incMap(byEngineer, item.engineer);
+      incMap(byClient, item.location);
+      incMap(byDevice, item.device);
+
+      var errText = (item.errors || "").trim();
+      if (errText && errText !== "لا توجد أخطاء") {
+        flaggedCount++;
+      }
+    });
+
+    function topEntriesHtml(mapObj, limit) {
+      var entries = Object.keys(mapObj).map(function(k) { return [k, mapObj[k]]; });
+      entries.sort(function(a, b) { return b[1] - a[1]; });
+      var slice = entries.slice(0, limit || 6);
+      if (slice.length === 0) return "<div>لا توجد بيانات</div>";
+      return slice.map(function(pair) {
+        return "<div class='breakdown-row'><span>" + pair[0] + "</span><b>" + pair[1] + "</b></div>";
+      }).join("");
+    }
+
+    var html = "";
+    html += "<div class='kpi-grid'>";
+    html += "<div class='kpi-card'><span class='kpi-num'>" + filteredTotal + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>مكتملة</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#8a6100;'>" + (statusCounts["قيد التنفيذ"] || 0) + "</span><span class='kpi-lbl'>قيد التنفيذ</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>مهام بملاحظات/أخطاء</span></div>";
+    html += "</div>";
+
+    html += "<div style='margin-bottom:10px;'>";
+    html += "<span class='badge-status status-delayed'>مؤجلة: " + (statusCounts["مؤجلة"] || 0) + "</span>";
+    html += "<span class='badge-status status-flag'>بلاغات تستدعي مراجعة أخطاء: " + flaggedCount + "</span>";
+    html += "</div>";
+
+    html += "<div class='breakdown-grid'>";
+    html += "<div class='breakdown-box'><strong>توزيع المهام حسب المهندس</strong>" + topEntriesHtml(byEngineer, 8) + "</div>";
+    html += "<div class='breakdown-box'><strong>أكثر الجهات / العملاء</strong>" + topEntriesHtml(byClient, 6) + "</div>";
+    html += "<div class='breakdown-box'><strong>أكثر الأجهزة تكراراً</strong>" + topEntriesHtml(byDevice, 6) + "</div>";
+    html += "<div class='breakdown-box'><strong>المهام قيد التنفيذ والمؤجلة</strong>";
+    var openItems = (statusLists["قيد التنفيذ"] || []).concat(statusLists["مؤجلة"] || []);
+    if (openItems.length === 0) {
+      html += "<div>لا توجد مهام مفتوحة أو مؤجلة</div>";
+    } else {
+      html += openItems.slice(0, 8).map(function(t) {
+        return "<div class='breakdown-row'><span><b>" + t.id + "</b> — " + (t.location || "غير مسجلة") + "</span><span>" + (t.engineer || "") + "</span></div>";
+      }).join("");
+    }
+    html += "</div>";
+    html += "</div>";
+
+    analyticsBody.innerHTML = html;
+  }
 
   function populateFormFields() {
     var selectedId = document.getElementById("caseDropdownSelect").value;
@@ -673,27 +942,16 @@
     taskSelect.value = item.task && taskSelect.querySelector("option[value='" + item.task + "']") ? item.task : "أخرى";
     checkTaskType();
 
-    var deviceSelect = document.getElementById("deviceSelect");
-    var deviceFound = false;
-    for (var i = 0; i < deviceSelect.options.length; i++) {
-      if (deviceSelect.options[i].value === item.device) {
-        deviceSelect.selectedIndex = i;
-        deviceFound = true;
-        break;
-      }
-    }
+    setDeviceField(item.device);
 
-    if (deviceFound) {
-      document.getElementById("newDeviceGroup").classList.add("hidden");
-    } else if (item.device && item.device !== "غير مسجل") {
-      deviceSelect.value = "NEW_DEVICE";
-      document.getElementById("newDeviceGroup").classList.remove("hidden");
-      document.getElementById("newDeviceName").value = item.device;
+    if (item.engineer && engineersList.indexOf(item.engineer) !== -1) {
+      document.getElementById("engineerSelect").value = item.engineer;
     }
 
     var snVal = item.serial === "غير مسجل" ? "" : (item.serial || "");
     document.getElementById("serialNumber").value = snVal;
     document.getElementById("serialDropdownSelect").value = snVal;
+    document.getElementById("snAutofillNotice").classList.add("hidden");
 
     document.getElementById("reportDate").value = item.reportDate || "";
     document.getElementById("reportTime").value = item.reportTime || "";
@@ -815,6 +1073,7 @@
           ? "تم الحذف بنجاح!"
           : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg;
         document.getElementById("medicalForm").reset();
+        document.getElementById("snAutofillNotice").classList.add("hidden");
         document.getElementById("actionType").value = actionType;
         showMainApp();
         checkTaskType();
