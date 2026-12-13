@@ -351,6 +351,8 @@
                 <option value="تفكيك جهاز طبي">تفكيك جهاز طبي</option>
                 <option value="طلب صيانة">طلب صيانة</option>
                 <option value="صيانة طوارئ">صيانة طوارئ</option>
+                <option value="Optovue XR Avanti — System Data Collection & Verification">Optovue XR Avanti — System Data Collection & Verification</option>
+                <option value="Preventive Maintenance (PPM) – STERLINK FPS-15SP">Preventive Maintenance (PPM) – STERLINK FPS-15SP</option>
                 <option value="أخرى">أخرى...</option>
               </select>
             </div>
@@ -516,7 +518,10 @@
           <div class="sop-reader-box">
             <div class="sop-reader-header">
               <strong id="sopTitleText" style="color:#0a2540; font-size:14px;">إجراء التشغيل القياسي (SOP)</strong>
-              <span id="sopCodeBadge" class="sop-code-pill">SOP</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <a id="sopDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini hidden" style="text-decoration:none; padding:3px 10px; font-size:11.5px;">فتح نموذج الطباعة (SOP)</a>
+                <span id="sopCodeBadge" class="sop-code-pill">SOP</span>
+              </div>
             </div>
             <div id="sopObjectiveText" style="font-size:12.5px; color:#334155;"></div>
             <div id="sopSafetyText" class="sop-safety-alert"></div>
@@ -555,7 +560,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzMWdVgOSfTM42FXz8G5zEPb9sFB4q2HcGHv70jV7KQ1wV7oq9QDyijOshMfhzZcu00Kw/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycby2cuMdCEAFZl_Wm27K8slQTvCfCBR4G4X3dPq_1-eylhsTAxLQhN0l42FvvD4DNfrIIw/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -643,6 +648,16 @@
     document.getElementById("sopCodeBadge").innerText = sopCode;
     document.getElementById("sopTitleText").innerText = sopTitle;
     document.getElementById("sopObjectiveText").innerText = sopObjective ? ("الهدف: " + sopObjective) : "";
+
+    var docLinkEl = document.getElementById("sopDocLink");
+    if (docLinkEl) {
+      if (sopObj.docUrl) {
+        docLinkEl.href = sopObj.docUrl;
+        docLinkEl.classList.remove("hidden");
+      } else {
+        docLinkEl.classList.add("hidden");
+      }
+    }
 
     var safetyEl = document.getElementById("sopSafetyText");
     if (sopSafety) {
