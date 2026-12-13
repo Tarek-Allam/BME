@@ -101,13 +101,79 @@
     .sn-history-item { padding: 6px 0; border-bottom: 1px dashed #cbd5e1; }
     .sn-history-item:last-child { border-bottom: none; }
 
-    .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-    @media (max-width: 560px) { .checklist-grid { grid-template-columns: 1fr; } }
-    .chk-item {
-      display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #dbe2ea;
-      border-radius: 8px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    .sop-reader-box {
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-right: 5px solid #0f62fe;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .chk-item input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--primary-color); }
+    .sop-reader-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sop-code-pill {
+      background: #0f62fe;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .sop-safety-alert {
+      background: #fff8db;
+      color: #7a5200;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+    .sop-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sop-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #dbe2ea;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sop-step-card:hover {
+      border-color: #0f62fe;
+      background: #f0f6ff;
+    }
+    .sop-step-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: #0f62fe;
+      flex-shrink: 0;
+    }
+    .sop-step-body strong {
+      display: block;
+      font-size: 13px;
+      color: #0a2540;
+    }
+    .sop-step-body span {
+      display: block;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
 
     .eng-multi-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .eng-check-pill {
@@ -199,7 +265,6 @@
     </div>
   </div>
 
-  <!-- لوحة إعدادات الأمان وملفات Google Drive (للمسؤول فقط) -->
   <div id="adminSettingsPanel" class="form-wrapper hidden" style="margin-bottom: 20px; border: 1.5px solid #93c5fd;">
     <div class="form-header" style="margin-bottom: 14px;">
       <h2 style="font-size: 17px;">إعدادات الأمان ومجلد المرفقات في Google Drive</h2>
@@ -228,7 +293,6 @@
       <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
     </div>
 
-    <!-- لوحة التحليلات المتقدمة والبحث والتصدير -->
     <div class="analytics-panel">
       <div class="analytics-title">
         <span>تحليل بيانات المهام والحالات والمهندسين</span>
@@ -439,11 +503,18 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">قائمة الفحص والمرفقات والتقارير الفنية</div>
-          <div class="form-group">
-            <label>بنود التحقق (يتم تحميلها من resources/checklists.json):</label>
-            <div id="checklistContainer" class="checklist-grid"></div>
-            <span id="checklistSourceHint" class="helper-hint">جاري تحميل قائمة الفحص...</span>
+          <div class="section-title">إجراء التشغيل القياسي (SOP) والمرفقات والتقارير الفنية</div>
+
+          <div class="sop-reader-box">
+            <div class="sop-reader-header">
+              <strong id="sopTitleText" style="color:#0a2540; font-size:14px;">إجراء التشغيل القياسي (SOP)</strong>
+              <span id="sopCodeBadge" class="sop-code-pill">SOP</span>
+            </div>
+            <div id="sopObjectiveText" style="font-size:12.5px; color:#334155;"></div>
+            <div id="sopSafetyText" class="sop-safety-alert"></div>
+
+            <div id="checklistContainer" class="sop-steps-list"></div>
+            <span id="checklistSourceHint" class="helper-hint" style="margin-top:8px;">جاري تحميل خطوات SOP...</span>
           </div>
 
           <div class="form-group">
@@ -476,16 +547,22 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxZqPrJP35VMEDINcu212tBX1ZrbueqK9DhrnP87BLpw1CgHjUbrNcgcIYoYhISFhhUJA/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzTJjDqEaLeu8S-YYmM5oLbTl8O8ARrSco6nP4z6JAaIIlmRcHEF4tQ9W71Q6yPfXkZJw/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
 
   const FALLBACK_CHECKLISTS = {
-    default: [
-      { id: "fse_manual", label: "مراجعة الكتيب الفني FSE Manual", required: false },
-      { id: "cables_photo", label: "تصوير الكابلات والوصلات قبل الفك", required: false },
-      { id: "calibration", label: "معايرة الجهاز واختبار الأداء", required: false },
-      { id: "client_sign", label: "توقيع العميل واستلام التقرير", required: false }
-    ]
+    default: {
+      code: "SOP-GEN-00",
+      title: "إجراء التشغيل القياسي العام للمهام الهندسية",
+      objective: "ضمان تنفيذ المهمة الهندسية بأعلى معايير الجودة والسلامة وتوثيق كافة الملاحظات.",
+      safety: "افصل التيار الكهربائي قبل فتح أي غطاء، والتزم بمعدات الحماية الشخصية (ESD / PPE).",
+      steps: [
+        { id: "def_1", step: "01", title: "مراجعة الكتيب الفني", detail: "قراءة تعليمات الشركة المصنعة (FSE Manual) ومخطط التوصيل قبل البدء.", required: true },
+        { id: "def_2", step: "02", title: "فحص مصدر الطاقة والوصلات", detail: "التأكد من سلامة الكابلات والجهد الكهربائي والتأريض بالموقع.", required: true },
+        { id: "def_3", step: "03", title: "اختبار الأداء والمعايرة", detail: "تشغيل الجهاز والتحقق من دقة القراءات واستقرار النظام.", required: false },
+        { id: "def_4", step: "04", title: "اعتماد وتسليم التقرير", detail: "مراجعة النتيجة مع الجهة المستفيدة وأخذ التوقيع/الاعتماد.", required: false }
+      ]
+    }
   };
 
   var currentUser = "";
@@ -516,7 +593,6 @@
         const json = await res.json();
         if (json && typeof json === "object") {
           checklistsData = json;
-          if (hintEl) hintEl.innerText = "تم التحميل من resources/checklists.json";
           renderChecklistForTask();
           return;
         }
@@ -527,25 +603,77 @@
     renderChecklistForTask();
   }
 
+  function updateSopProgressHint(existingHintEl) {
+    var hintEl = existingHintEl || document.getElementById("checklistSourceHint");
+    var all = document.querySelectorAll(".tech-chk");
+    var checked = document.querySelectorAll(".tech-chk:checked");
+    if (hintEl && all.length > 0) {
+      hintEl.innerText = "تم قراءة وتنفيذ: " + checked.length + " من " + all.length + " خطوة في هذا الـ SOP";
+    }
+  }
+
   function renderChecklistForTask() {
     var container = document.getElementById("checklistContainer");
+    var hintEl = document.getElementById("checklistSourceHint");
     if (!container) return;
+
     var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || "";
-    var items = (checklistsData && checklistsData[taskVal]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
+    var sopObj = (checklistsData && checklistsData[taskVal]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
+
+    var sopCode = sopObj.code || "SOP-GEN";
+    var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (taskVal || "عام"));
+    var sopObjective = sopObj.objective || "";
+    var sopSafety = sopObj.safety || "";
+    var steps = Array.isArray(sopObj) ? sopObj : (sopObj.steps || []);
+
+    document.getElementById("sopCodeBadge").innerText = sopCode;
+    document.getElementById("sopTitleText").innerText = sopTitle;
+    document.getElementById("sopObjectiveText").innerText = sopObjective ? ("الهدف: " + sopObjective) : "";
+
+    var safetyEl = document.getElementById("sopSafetyText");
+    if (sopSafety) {
+      safetyEl.innerText = "تنبيه السلامة: " + sopSafety;
+      safetyEl.classList.remove("hidden");
+    } else {
+      safetyEl.classList.add("hidden");
+    }
 
     container.innerHTML = "";
-    items.forEach(function(item) {
+    steps.forEach(function(item, idx) {
+      var stepNum = item.step || ("0" + (idx + 1));
+      var stepTitle = item.title || item.label || "";
+      var stepDetail = item.detail || "";
+      var checkSummary = sopCode + "-" + stepNum + " (" + stepTitle + ")";
+
       var lbl = document.createElement("label");
-      lbl.className = "chk-item";
+      lbl.className = "sop-step-card";
+
       var cb = document.createElement("input");
       cb.type = "checkbox";
       cb.className = "tech-chk";
-      cb.value = item.label;
+      cb.value = checkSummary;
       cb.dataset.required = item.required ? "true" : "false";
+      cb.onchange = function() { updateSopProgressHint(); };
+
+      var bodyDiv = document.createElement("div");
+      bodyDiv.className = "sop-step-body";
+
+      var strong = document.createElement("strong");
+      strong.innerText = "خطوة " + stepNum + ": " + stepTitle + (item.required ? " * (إلزامي)" : "");
+      bodyDiv.appendChild(strong);
+
+      if (stepDetail) {
+        var desc = document.createElement("span");
+        desc.innerText = stepDetail;
+        bodyDiv.appendChild(desc);
+      }
+
       lbl.appendChild(cb);
-      lbl.appendChild(document.createTextNode(item.label + (item.required ? " *" : "")));
+      lbl.appendChild(bodyDiv);
       container.appendChild(lbl);
     });
+
+    updateSopProgressHint(hintEl);
   }
 
   function renderSelectedFilesHint() {
@@ -1307,7 +1435,7 @@
         if (cb.dataset.required === "true" && !cb.checked) missingRequired = true;
       });
       if (missingRequired) {
-        alert("يرجى إتمام البنود الإلزامية (*) في قائمة الفحص قبل الحفظ.");
+        alert("يرجى إتمام الخطوات الإلزامية (*) في إجراء التشغيل القياسي (SOP) قبل الحفظ.");
         return;
       }
     }
@@ -1351,7 +1479,7 @@
 
       var execNotes = document.getElementById("executionNotes").value.trim();
       if (checkedChecklist.length > 0) {
-        execNotes = "[قائمة الفحص: " + checkedChecklist.join(" + ") + "] " + execNotes;
+        execNotes = "[SOP المنفذ: " + checkedChecklist.join(" + ") + "] " + execNotes;
       }
       if (taskVal.includes("تركيب جهاز ديمو")) {
         execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
