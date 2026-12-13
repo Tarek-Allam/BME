@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP: Optovue XR Avanti Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: #e8ecf1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .sop-container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 50px 55px;
+            transition: all 0.2s;
+        }
+
+        /* Header */
+        .sop-header {
+            text-align: center;
+            border-bottom: 3px solid #1a4d7a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sop-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a2e44;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .sop-header .subtitle {
+            font-size: 15px;
+            color: #3d5a73;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .sop-header .doc-id {
+            font-size: 13px;
+            color: #7a8b9c;
+            margin-top: 6px;
+        }
+
+        /* Meta info */
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f4f7fa;
+            padding: 14px 22px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #2c3e50;
+            border-left: 4px solid #1a4d7a;
+        }
+
+        .meta-info span strong {
+            color: #1a2e44;
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a2e44;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #d0dce8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .badge {
+            background: #1a4d7a;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Content text */
+        p,
+        li {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #1e2b36;
+        }
+
+        ul,
+        ol {
+            padding-left: 25px;
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Special blocks */
+        .highlight-box {
+            background: #f0f6ff;
+            border: 1px solid #b8d0e8;
+            border-radius: 6px;
+            padding: 14px 20px;
+            margin: 14px 0;
+            font-size: 14.5px;
+        }
+
+        .highlight-box strong {
+            color: #0d3b66;
+        }
+
+        .path-box {
+            background: #f5f5f5;
+            border-left: 4px solid #6b8fa8;
+            padding: 10px 16px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            color: #1e2b36;
+            border-radius: 4px;
+            margin: 8px 0;
+            word-break: break-all;
+        }
+
+        .license-list {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0 6px;
+        }
+
+        .license-list li {
+            background: #eef3f9;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid #c8d8e8;
+            font-size: 14px;
+            color: #1a3a5e;
+        }
+
+        /* Step styling */
+        .step {
+            padding-left: 8px;
+            margin-bottom: 6px;
+        }
+
+        .step strong {
+            color: #1a4d7a;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                display: block;
+            }
+
+            .sop-container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 40px 45px;
+                max-width: 100%;
+                page-break-inside: avoid;
+            }
+
+            .section-title {
+                break-after: avoid;
+            }
+
+            .highlight-box,
+            .path-box {
+                break-inside: avoid;
+            }
+
+            .meta-info {
+                background: #f4f7fa !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .license-list li {
+                background: #eef3f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .sop-container {
+                padding: 30px 22px;
+            }
+
+            .sop-header h1 {
+                font-size: 19px;
+            }
+
+            .meta-info {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .license-list li {
+                font-size: 13px;
+                padding: 4px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sop-container">
+
+        <!-- HEADER -->
+        <div class="sop-header">
+            <h1>Standard Operating Procedure</h1>
+            <div class="subtitle">Optovue XR Avanti — System Data Collection &amp; Verification</div>
+            <div class="doc-id">SOP-OPT-001 &nbsp;|&nbsp; Revision 1.0</div>
+        </div>
+
+        <!-- META -->
+        <div class="meta-info">
+            <span><strong>Department:</strong> Biomedical Engineering / IT</span>
+            <span><strong>Effective Date:</strong> _______________</span>
+            <span><strong>Review Date:</strong> _______________</span>
+        </div>
+
+        <!-- PURPOSE & SCOPE -->
+        <div class="section-title">
+            <span class="badge">i</span> Purpose &amp; Scope
+        </div>
+        <p>
+            This document outlines the standard procedure for verifying software licenses, generating patient reports,
+            and collecting system logs and diagnostic data from the <strong>Optovue XR Avanti</strong> device.
+            It applies to all personnel responsible for the maintenance, troubleshooting, or data backup of the system.
+        </p>
+
+        <!-- PREREQUISITES -->
+        <div class="section-title">
+            <span class="badge">0</span> Prerequisites
+        </div>
+        <ul>
+            <li>Access to the Optovue XR Avanti system with appropriate user permissions.</li>
+            <li>A clean, formatted USB drive with sufficient storage capacity.</li>
+        </ul>
+
+        <!-- STEP 1 -->
+        <div class="section-title">
+            <span class="badge">1</span> License Verification
+        </div>
+        <ol>
+            <li class="step">Open the <strong>XR Avanti</strong> software.</li>
+            <li class="step">Navigate to the <strong>Help</strong> menu and select <strong>About RTVUE XR</strong>.</li>
+            <li class="step">In the window that appears, click the <strong>View All Licenses</strong> button.</li>
+            <li class="step">Verify that the following licenses are present and active:</li>
+        </ol>
+        <ul class="license-list">
+            <li>AngioVUE</li>
+            <li>AngioAnalytics</li>
+            <li>Epithelium Mapping</li>
+            <li>Cornea Power</li>
+        </ul>
+        <div class="highlight-box">
+            <strong>&#128247; Capture a screenshot</strong> of the license window as proof of verification and save it to the USB drive.
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="section-title">
+            <span class="badge">2</span> Generating Patient Reports
+        </div>
+        <ol>
+            <li class="step">On the main <strong>Patient Window</strong>, use the search bar to find the designated <strong>service patient</strong>.</li>
+            <li class="step">Select the service patient's name from the Patient tab.</li>
+            <li class="step">Right-click on the patient's visit and select <strong>Add Visit</strong>.</li>
+            <li class="step">In the new visit window, select the following scan types:</li>
+        </ol>
+        <ul>
+            <li><strong>OU Retina Map and ONH</strong></li>
+            <li><strong>Pachymetry Wide</strong></li>
+        </ul>
+        <ol start="5">
+            <li class="step">Once the scans are complete, <strong>print the reports</strong> for your records and save digital copies to the USB drive.</li>
+        </ol>
+
+        <!-- STEP 3 -->
+        <div class="section-title">
+            <span class="badge">3</span> Log File Collection
+        </div>
+        <ol>
+            <li class="step">Open <strong>File Explorer</strong>.</li>
+            <li class="step">Navigate to the following path:</li>
+        </ol>
+        <div class="path-box">C:\Optovue</div>
+        <ol start="3">
+            <li class="step">Locate the <strong>logs</strong> folder.</li>
+            <li class="step"><strong>Copy</strong> the entire <code>logs</code> folder to the prepared USB drive.</li>
+        </ol>
+
+        <!-- STEP 4 -->
+        <div class="section-title">
+            <span class="badge">4</span> Database Backup Verification
+        </div>
+        <ol>
+            <li class="step">Open <strong>File Explorer</strong>.</li>
+            <li class="step">Navigate to the D: drive.</li>
+            <li class="step">Go to the directory:</li>
+        </ol>
+        <div class="path-box">D:\DbBkup</div>
+        <ol start="4">
+            <li class="step">Verify that a folder exists for the current date (e.g., a folder named <code>DbYYMMDD</code> like <code>Db261205</code>).</li>
+            <li class="step"><strong>Copy</strong> the current date's backup folder to the USB drive.</li>
+        </ol>
+
+        <!-- STEP 5 -->
+        <div class="section-title">
+            <span class="badge">5</span> Disk Management Screenshot
+        </div>
+        <ol>
+            <li class="step">Press <strong>Win + R</strong> on the keyboard to open the Run dialog box.</li>
+            <li class="step">Type <code>diskmgmt.msc</code> and press <strong>Enter</strong>.</li>
+            <li class="step">Maximize the Disk Management window.</li>
+            <li class="step"><strong>Capture a screenshot</strong> of the window, ensuring it clearly shows the hard disk details (partitions, sizes, health status). Save to the USB drive.</li>
+        </ol>
+
+        <!-- STEP 6 -->
+        <div class="section-title">
+            <span class="badge">6</span> Event Log Collection
+        </div>
+        <ol>
+            <li class="step">Press <strong>Win + R</strong> to open the Run dialog, type <code>eventvwr.msc</code>, and press <strong>Enter</strong>.</li>
+            <li class="step">In the Event Viewer, navigate to <strong>Windows Logs &gt; Application</strong>.</li>
+            <li class="step">From the <strong>Actions</strong> pane on the right, select <strong>Save All Events As…</strong>.</li>
+            <li class="step">Save the file with the name <code>34519Apps</code> to the USB drive.</li>
+            <li class="step">Navigate to <strong>Windows Logs &gt; System</strong>.</li>
+            <li class="step">From the <strong>Actions</strong> pane, select <strong>Save All Events As…</strong>.</li>
+            <li class="step">Save the file with the name <code>34519Sys</code> to the USB drive.</li>
+        </ol>
+
+        <!-- STEP 7 -->
+        <div class="section-title">
+            <span class="badge">7</span> Final Data Consolidation
+        </div>
+        <ol>
+            <li class="step">Ensure all collected items are saved to the <strong>clean USB drive</strong>:</li>
+        </ol>
+        <ul>
+            <li>License verification screenshot(s)</li>
+            <li>Patient reports (printed + digital copies)</li>
+            <li><code>logs</code> folder from <code>C:\Optovue</code></li>
+            <li>Current date's database backup folder from <code>D:\DbBkup</code></li>
+            <li>Disk Management screenshot</li>
+            <li><code>34519Apps</code> event log file</li>
+            <li><code>34519Sys</code> event log file</li>
+        </ul>
+        <ol start="2">
+            <li class="step">Safely eject the USB drive from the system.</li>
+        </ol>
+
+        <!-- SIGN OFF -->
+        <div class="section-title" style="margin-top: 40px;">
+            <span class="badge">&#10003;</span> Sign-Off
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 30px; margin-top: 18px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 180px;">
+                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>Performed by:</strong></p>
+                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">Name / Signature / Date</p>
+            </div>
+            <div style="flex: 1; min-width: 180px;">
+                <p style="font-size: 14px; color: #3d5a73; margin-bottom: 30px;"><strong>Verified by:</strong></p>
+                <p style="border-top: 1px solid #7a8b9c; padding-top: 6px; font-size: 13px; color: #7a8b9c;">Name / Signature / Date</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 35px; font-size: 12px; color: #95a5b8; border-top: 1px solid #d0dce8; padding-top: 14px;">
+            — End of Procedure —
+        </div>
+
+    </div>
+
+</body>
+</html>
