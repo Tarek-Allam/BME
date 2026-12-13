@@ -280,9 +280,17 @@
         <input type="text" id="cfgTargetUser" placeholder="اسم المستخدم (مثل: Tarek أو EngTeam)">
       </div>
       <div class="form-group">
-        <label>كلمة المرور الجديدة:</label>
-        <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
+        <label>الدور وصلاحية الحساب:</label>
+        <select id="cfgTargetRole">
+          <option value="ENGINEER">ENGINEER</option>
+          <option value="VIEWER">VIEWER</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
       </div>
+    </div>
+    <div class="form-group" style="margin-top: 10px;">
+      <label>كلمة المرور الجديدة:</label>
+      <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
     </div>
     <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في ScriptProperties</button>
   </div>
@@ -520,7 +528,7 @@
           <div class="form-group">
             <label>إرفاق صور أو ملفات PDF (تُرفع إلى Google Drive وتربط بالمستند):</label>
             <input type="file" id="attachmentsInput" multiple accept="image/*,.pdf,.doc,.docx" onchange="renderSelectedFilesHint()">
-            <span id="attachmentsHint" class="helper-hint">يمكن اختيار أكثر من ملف (يفضل إبقاء إجمالي الحجم أقل من 15 MB).</span>
+            <span id="attachmentsHint" class="helper-hint">الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.</span>
           </div>
 
           <div class="form-group">
@@ -547,8 +555,9 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzTJjDqEaLeu8S-YYmM5oLbTl8O8ARrSco6nP4z6JAaIIlmRcHEF4tQ9W71Q6yPfXkZJw/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzMWdVgOSfTM42FXz8G5zEPb9sFB4q2HcGHv70jV7KQ1wV7oq9QDyijOshMfhzZcu00Kw/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
+  const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
   const FALLBACK_CHECKLISTS = {
     default: {
@@ -567,16 +576,21 @@
 
   var currentUser = "";
   var currentRole = "";
+  var currentSessionToken = "";
   var loadedCasesData = {};
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
   var checklistsData = FALLBACK_CHECKLISTS;
 
   async function apiPost(bodyObj) {
     try {
+      var payloadWithAuth = Object.assign({}, bodyObj);
+      if (currentUser && !payloadWithAuth.actorUser) payloadWithAuth.actorUser = currentUser;
+      if (currentSessionToken && !payloadWithAuth.sessionToken) payloadWithAuth.sessionToken = currentSessionToken;
+
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(bodyObj)
+        body: JSON.stringify(payloadWithAuth)
       });
       const text = await response.text();
       return JSON.parse(text);
@@ -681,7 +695,7 @@
     var hint = document.getElementById("attachmentsHint");
     if (!input || !hint) return;
     if (!input.files || input.files.length === 0) {
-      hint.innerText = "يمكن اختيار أكثر من ملف (يفضل إبقاء إجمالي الحجم أقل من 15 MB).";
+      hint.innerText = "الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.";
       return;
     }
     var totalBytes = 0;
@@ -691,7 +705,11 @@
       names.push(input.files[i].name);
     }
     var mb = (totalBytes / (1024 * 1024)).toFixed(2);
-    hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+      hint.innerHTML = "<span style='color:#9e1a1a; font-weight:700;'>تحذير: إجمالي الحجم (" + mb + " MB) يتجاوز الحد المسموح (15 MB). يرجى تقليل الملفات.</span>";
+    } else {
+      hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
+    }
   }
 
   function readFilesAsBase64(fileList) {
@@ -723,18 +741,21 @@
   function getSavedSession() {
     var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || "";
     var r = sessionStorage.getItem("authRole") || localStorage.getItem("authRole") || "";
+    var tok = sessionStorage.getItem("authToken") || localStorage.getItem("authToken") || "";
     var logged = (sessionStorage.getItem("isLoggedIn") === "true") || (localStorage.getItem("isLoggedIn") === "true");
-    return logged ? { user: u, role: r } : null;
+    return (logged && u && tok) ? { user: u, role: r, token: tok } : null;
   }
 
-  function saveSession(user, role) {
+  function saveSession(user, role, token) {
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("authUser", user);
     sessionStorage.setItem("authRole", role);
+    sessionStorage.setItem("authToken", token);
     try {
       localStorage.setItem("isLoggedIn", "true");
       localStorage.setItem("authUser", user);
       localStorage.setItem("authRole", role);
+      localStorage.setItem("authToken", token);
     } catch (e) {}
   }
 
@@ -744,15 +765,17 @@
       localStorage.removeItem("isLoggedIn");
       localStorage.removeItem("authUser");
       localStorage.removeItem("authRole");
+      localStorage.removeItem("authToken");
     } catch (e) {}
   }
 
   window.addEventListener("DOMContentLoaded", function() {
     loadGitHubChecklists();
     var saved = getSavedSession();
-    if (saved && saved.user) {
+    if (saved && saved.user && saved.token) {
       currentUser = saved.user;
       currentRole = saved.role || "VIEWER";
+      currentSessionToken = saved.token;
       showMainApp();
     }
   });
@@ -772,13 +795,14 @@
     btn.disabled = false;
     btn.innerText = "دخول للنظام";
 
-    if (res && res.status === "success") {
+    if (res && res.status === "success" && res.token) {
       currentUser = res.user || u;
       currentRole = res.role || "VIEWER";
+      currentSessionToken = res.token;
       if (Array.isArray(res.engineers) && res.engineers.length > 0) {
         engineersList = res.engineers;
       }
-      saveSession(currentUser, currentRole);
+      saveSession(currentUser, currentRole, currentSessionToken);
       showMainApp();
     } else {
       msg.className = "status-msg status-error";
@@ -796,8 +820,10 @@
     var res = await apiPost({
       actionType: "SAVE_INTEGRATION_CONFIG",
       actorUser: currentUser,
+      sessionToken: currentSessionToken,
       driveFolderId: document.getElementById("driveFolderIdInput").value,
       targetUser: document.getElementById("cfgTargetUser").value,
+      targetRole: document.getElementById("cfgTargetRole").value,
       newPassword: document.getElementById("cfgNewPass").value
     });
     alert((res && res.message) ? res.message : "تم الحفظ");
@@ -868,6 +894,7 @@
     var res = await apiPost({
       actionType: "ADD_ENGINEER",
       actorUser: currentUser,
+      sessionToken: currentSessionToken,
       engineerName: name
     });
     input.value = "";
@@ -887,6 +914,7 @@
     var res = await apiPost({
       actionType: "REMOVE_ENGINEER",
       actorUser: currentUser,
+      sessionToken: currentSessionToken,
       engineerName: name
     });
     if (res && res.status === "success") {
@@ -1429,6 +1457,16 @@
       return;
     }
 
+    var fileInput = document.getElementById("attachmentsInput");
+    if (actionType !== "DELETE" && fileInput && fileInput.files && fileInput.files.length > 0) {
+      var totalBytes = 0;
+      for (var i = 0; i < fileInput.files.length; i++) totalBytes += fileInput.files[i].size;
+      if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+        alert("إجمالي حجم المرفقات يتجاوز 15 MB. يرجى تقليل حجم أو عدد الملفات.");
+        return;
+      }
+    }
+
     if (actionType !== "DELETE") {
       var missingRequired = false;
       document.querySelectorAll(".tech-chk").forEach(function(cb) {
@@ -1485,7 +1523,6 @@
         execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
       }
 
-      var fileInput = document.getElementById("attachmentsInput");
       var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
 
       payload.task = taskVal;
