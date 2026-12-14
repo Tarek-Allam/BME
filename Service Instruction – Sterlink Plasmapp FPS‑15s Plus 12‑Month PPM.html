@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Instruction – Sterlink Plasmapp FPS‑15s Plus 12‑Month PPM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #fff;
+            color: #1e2f3e;
+            padding: 0.75in;
+            line-height: 1.5;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 {
+            font-size: 22pt;
+            color: #0a2f44;
+            border-bottom: 3px solid #2e8b6c;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+        .subtitle { font-size: 12pt; color: #1a6e5c; margin-bottom: 6px; }
+        .author-line {
+            font-size: 11pt;
+            color: #0a2f44;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: #f9fbfd;
+            padding: 10px 14px;
+            border: 1px solid #e2edf2;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 10pt;
+        }
+        .meta-grid strong { color: #0a2f44; }
+        h2 {
+            font-size: 14pt;
+            color: #0a2f44;
+            border-left: 4px solid #2e8b6c;
+            padding-left: 8px;
+            margin: 20px 0 10px 0;
+        }
+        h3 { font-size: 12pt; color: #1a6e5c; margin: 14px 0 6px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5pt;
+            margin: 8px 0 16px 0;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background: #eef3f7; font-weight: 600; color: #0a2f44; }
+        .note-box {
+            background: #fef4e8;
+            border-left: 4px solid #f4a261;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 10pt;
+            border-radius: 0 6px 6px 0;
+        }
+        .warning-box {
+            background: #ffe6e5;
+            border-left: 4px solid #c0392b;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 10pt;
+            border-radius: 0 6px 6px 0;
+        }
+        .success-box {
+            background: #e0f2e9;
+            border-left: 4px solid #2e8b6c;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 10pt;
+            border-radius: 0 6px 6px 0;
+        }
+        .sig-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            font-size: 10pt;
+        }
+        .sig-box {
+            border-top: 1px solid #333;
+            padding-top: 4px;
+            min-width: 150px;
+        }
+        .footer {
+            margin-top: 24px;
+            font-size: 8.5pt;
+            text-align: center;
+            color: #5a7a8a;
+            border-top: 1px solid #e2edf2;
+            padding-top: 10px;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            margin: 4px 0;
+        }
+        .checkbox-group label {
+            font-size: 9.5pt;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        .step-list li {
+            counter-increment: step;
+            padding-left: 2.5rem;
+            position: relative;
+            margin-bottom: 0.8rem;
+            font-size: 10pt;
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #2e8b6c;
+            color: #fff;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        @media print {
+            body { padding: 0.4in; font-size: 10pt; }
+            .meta-grid, th {
+                background: #f9fbfd !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .sig-box { border-top-color: #000; }
+            .success-box, .warning-box, .note-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        @page { size: A4; margin: 1.2cm; }
+        .page-break { page-break-before: always; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>SERVICE INSTRUCTION</h1>
+    <div class="subtitle">Sterlink Plasmapp FPS‑15s Plus – 12‑Month Preventive Maintenance</div>
+    <div class="author-line">Prepared by: Tarek Allam – Biomedical Service Lead</div>
+
+    <div class="meta-grid">
+        <div><strong>Document No.:</strong> SI‑FPS‑PPM‑12M‑001</div>
+        <div><strong>Revision:</strong> 01</div>
+        <div><strong>Print Date:</strong> <span id="printDate"></span></div>
+        <div><strong>Deadline:</strong> End of Thursday (today)</div>
+        <div><strong>Machine:</strong> FPS‑15s Plus</div>
+        <div><strong>Engineer:</strong> ___________________________</div>
+    </div>
+
+    <div class="note-box">
+        <strong>📌 Dear Service Team,</strong><br>
+        As discussed earlier yesterday regarding the Sterlink Plasmapp, you will find the following service kits and a fully working machine for performing the explained tests and 12‑month service. Please read this instruction carefully, execute all steps, and submit all required deliverables by the end of today (Thursday).
+    </div>
+
+    <h2>1. SERVICE KIT CONTENTS (Shared Test Kit)</h2>
+    <p>This is a <strong>shared test kit</strong>. The following items are <strong>marked with a red marker</strong> for easy identification: <strong>Vent Filter, OZON Filter, Deodorizing Filter, and Operating Fluid (Oil)</strong>.</p>
+    <div class="note-box">
+        <strong>📌 Note – Cyclic Replacement Sequence (per engineer):</strong>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li><strong>1st engineer:</strong> Use the labeled filters as <strong>new ones</strong>.</li>
+            <li><strong>2nd engineer:</strong> Use the labeled items as <strong>old ones</strong>.</li>
+            <li><strong>3rd engineer:</strong> Use the labeled items as <strong>new ones</strong> again (marked with red marker – used, to be replaced).</li>
+        </ul>
+        The replaced items then become the kit for the next engineer, continuing the cycle. This approach saves time and ensures all engineers gain hands‑on experience with the replacement procedure.
+    </div>
+    <table>
+        <thead>
+            <tr><th>Item</th><th>Quantity</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Vent Filter</td><td>1</td><td>External</td></tr>
+            <tr><td>OZON Filter</td><td>1</td><td>External</td></tr>
+            <tr><td>Deodorizing Filter (internal)</td><td>1</td><td>Internal</td></tr>
+            <tr><td>Plasmapp Oil (Operating Fluid)</td><td>280 ml</td><td>For vacuum pump</td></tr>
+            <tr><td>Vacuum Cartridges (VC)</td><td>8</td><td>For vacuum calibration cycles</td></tr>
+            <tr><td>SterLoad Cassettes</td><td>4</td><td>For sterilization cycle validation</td></tr>
+            <tr><td>Chemical Indicators</td><td>1 dozen</td><td>Type 4 – violet to green</td></tr>
+            <tr><td>CR1220 Battery</td><td>1</td><td>RTC battery replacement</td></tr>
+            <tr><td>Thermal Paper Roll</td><td>1</td><td>For printer – in case paper runs out</td></tr>
+            <tr><td>Syringe with Tube + Chemical Indicator</td><td>1 set</td><td>Unused – for each SterLoad cycle validation</td></tr>
+            <tr><td>Measuring Jigs & Tools</td><td>Complete set</td><td>For needle height, pressure checks</td></tr>
+            <tr><td>Screws Bag</td><td>1 bag</td><td>To complete any missing screws</td></tr>
+        </tbody>
+    </table>
+
+    <div class="warning-box">
+        <strong>⚠️ Important:</strong> You will insert a <strong>new chemical indicator</strong> with pictures (pre‑ and post‑sterilization) for each SterLoad cycle validation. Do not reuse indicators.
+    </div>
+
+    <h2>2. REQUIRED DELIVERABLES</h2>
+
+    <h3>2.1 Google Drive Shared Folder</h3>
+    <p>Create a Google Drive shared folder and ensure <strong>sharing is turned on for anyone with the link</strong>. The folder must contain two sub‑folders:</p>
+    <table>
+        <thead>
+            <tr><th>Folder</th><th>Naming Format</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Pre‑Captures & Records</strong></td>
+                <td><code>20260924_Service_PlasmaFPS15splus_SN_Pre_PPM12month_YourName</code></td>
+            </tr>
+            <tr>
+                <td><strong>Post‑Captures & Records</strong></td>
+                <td><code>20260924_Service_PlasmaFPS15splus_SN_Post_PPM12month_YourName</code></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="note-box">
+        <strong>📌 Note:</strong> Replace <code>SN</code> with the machine serial number and <code>YourName</code> with your full name. Submit this link with your weekly report.
+    </div>
+
+    <h3>2.2 Operation Eligibility Assessment</h3>
+    <ul>
+        <li>Complete the <strong>Operation Eligibility Assessment test records</strong>.</li>
+        <li>Record <strong>videos during execution</strong>, following the old version from <strong>page 7 to page 9</strong>.</li>
+        <li>Include both <strong>pre‑ and post‑replacement records</strong>.</li>
+    </ul>
+
+    <h3>2.3 Service Report</h3>
+    <ul>
+        <li>Prepare your service report using the <strong>same template</strong> we filled.</li>
+        <li>Submit in <strong>Word format (not handwritten)</strong>.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>3. EXECUTION PROCEDURE – 12‑MONTH SERVICE</h2>
+
+    <h3>3.1 Pre‑Service Tasks</h3>
+    <ol class="step-list">
+        <li><strong>Create the Google Drive folder</strong> with the correct naming format (Pre and Post).</li>
+        <li><strong>Capture pre‑service screenshots</strong> (Main Settings Menu, Manual Test Screen, History Screen).</li>
+        <li><strong>Complete the pre‑service Operation Eligibility Assessment</strong> and record video evidence.</li>
+        <li><strong>Measure and record RTC battery voltage</strong> (pre‑replacement).</li>
+        <li><strong>Record the pre‑service oil colour and water existence</strong> via sight glass.</li>
+        <li><strong>Record the Oil Mist Eliminator (OME) status</strong> – inspect without removing or unlocking the clamp.</li>
+    </ol>
+
+    <h3>3.2 Service Tasks</h3>
+    <ol class="step-list">
+        <li>
+            <strong>RTC Battery Replacement:</strong>
+            <ul>
+                <li>Measure and record voltage <strong>pre‑replacement</strong>.</li>
+                <li>Replace with new CR1220 battery.</li>
+                <li>Measure and record voltage <strong>post‑replacement</strong>.</li>
+                <li>Adjust the date to <strong>24th September 2000</strong> and set the current time when performing the service.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Oil Mist Eliminator (OME):</strong>
+            <ul>
+                <li><strong>Do not remove or unlock the clamp.</strong></li>
+                <li>Remove only the top cover and clean its filter.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Operating Fluid (Oil) Replacement:</strong>
+            <ul>
+                <li>Extract used oil using the dual‑pump extractor.</li>
+                <li>Inject new Plasmapp oil (280 ml) until it reaches the accepted level.</li>
+                <li>Record oil colour post‑service.</li>
+            </ul>
+        </li>
+        <li><strong>Deodorizing Filter (Internal):</strong> Replace with the new labeled filter.</li>
+        <li><strong>Assemble covers:</strong> Reattach the left and right covers, and tighten the lower screws.</li>
+        <li>
+            <strong>Pre‑heating and Vacuum Calibration:</strong>
+            <ul>
+                <li>Wait until pre‑heating is completed.</li>
+                <li>Run the <strong>first vacuum test</strong> using a VC cartridge – record screen, result, and printout via thermal printer.</li>
+                <li>Run the <strong>second vacuum calibration</strong> with the same steps – record screen, result, and printout.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Operation Eligibility Assessment (Post‑Service):</strong>
+            <ul>
+                <li>Run the full assessment procedure.</li>
+                <li>Record and fill the sheet again.</li>
+                <li>Compare pre‑ and post‑service results.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>First Chamber Cycle (Sterilization Validation):</strong>
+            <ul>
+                <li>Prepare a <strong>new chemical indicator</strong> inside the syringe as instructed.</li>
+                <li>Insert the <strong>SterLoad cartridge</strong> into the loading block.</li>
+                <li>Lock the cassette.</li>
+                <li>Press the <strong>Sterilize</strong> icon on the main screen.</li>
+                <li>Take <strong>pre‑ and post‑sterilization pictures</strong> of the chemical indicator for cycle validation.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Record Device History:</strong>
+            <ul>
+                <li>Verify the history contains <strong>two calibration cycles</strong> and <strong>one sterilization cycle</strong>.</li>
+                <li>Capture 5 screen photos of the history page. <strong>If photos of the history are available, attach them as well.</strong></li>
+            </ul>
+        </li>
+        <li>
+            <strong>Prepare Service Report:</strong>
+            <ul>
+                <li>Use the same template previously filled.</li>
+                <li>Submit in <strong>Word format</strong> (not handwritten).</li>
+            </ul>
+        </li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h2>4. DELIVERABLES CHECKLIST</h2>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Deliverable</th><th>Format</th><th>Completed?</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>Google Drive shared folder (Pre & Post)</td><td>Link (shared with anyone)</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>2</td><td>Pre‑service captures & records</td><td>Screenshots, videos</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>3</td><td>Post‑service captures & records</td><td>Screenshots, videos</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>4</td><td>Operation Eligibility Assessment (Pre)</td><td>Completed sheet + video</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>5</td><td>Operation Eligibility Assessment (Post)</td><td>Completed sheet + video</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>6</td><td>RTC Battery Voltage (Pre/Post)</td><td>Measurements recorded</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>7</td><td>Vacuum Calibration #1</td><td>Screen + printout</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>8</td><td>Vacuum Calibration #2</td><td>Screen + printout</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>9</td><td>Chemical Indicator (Pre/Post pictures)</td><td>Photos</td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>10</td><td>Device History (2 calibration + 1 sterilization)</td><td>5 screen photos <strong>(if available)</strong></td><td>☐ Yes ☐ No</td></tr>
+            <tr><td>11</td><td>Service Report</td><td>Word document</td><td>☐ Yes ☐ No</td></tr>
+        </tbody>
+    </table>
+
+    <h2>5. SIGN‑OFF</h2>
+    <div class="sig-section">
+        <div><strong>Service Engineer:</strong><br><div class="sig-box">Name &amp; Signature</div></div>
+        <div><strong>Date:</strong><br><div class="sig-box">________/________/________</div></div>
+        <div><strong>Service Manager:</strong><br><div class="sig-box">Name &amp; Signature</div></div>
+        <div><strong>Date:</strong><br><div class="sig-box">________/________/________</div></div>
+    </div>
+
+    <div class="note-box" style="margin-top: 20px;">
+        <strong>⏰ Deadline:</strong> This task must be completed by the <strong>end of this Thursday (today)</strong>. Submit your Google Drive link with your weekly report.
+    </div>
+
+    <div class="footer">
+        SI‑FPS‑PPM‑12M‑001 | Prepared by Tarek Allam – Biomedical Service Lead | Print Date: <span id="footerPrintDate"></span>
+    </div>
+</div>
+
+<script>
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('printDate').textContent = formattedDate;
+    document.getElementById('footerPrintDate').textContent = formattedDate;
+</script>
+</body>
+</html>
