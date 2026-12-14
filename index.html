@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نظام توثيق المهام الهندسية الطبية | Eng. Tarek Allam</title>
+  <title>Biomedical Engineering Task Documentation System | Eng. Tarek Allam</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     }
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-    body { background-color: var(--bg-color); margin: 0; padding: 24px 12px; color: var(--text-main); direction: rtl; text-align: right; line-height: 1.6; }
+    body { background-color: var(--bg-color); margin: 0; padding: 24px 12px; color: var(--text-main); direction: ltr; text-align: left; line-height: 1.6; }
     .container { max-width: 760px; margin: 0 auto; }
 
     .login-wrapper {
@@ -72,7 +72,7 @@
     }
     .analytics-title { font-size: 15px; font-weight: 800; color: #0a2540; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .analytics-content { font-size: 13px; color: #334155; }
-    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: 6px; margin-bottom: 4px; }
+    .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-right: 6px; margin-bottom: 4px; }
     .status-delayed { background-color: #ffe8e8; color: #9e1a1a; }
     .status-flag { background-color: #fee2e2; color: #991b1b; }
 
@@ -104,7 +104,7 @@
     .sop-reader-box {
       background: #ffffff;
       border: 1.5px solid #93c5fd;
-      border-right: 5px solid #0f62fe;
+      border-left: 5px solid #0f62fe;
       border-radius: 10px;
       padding: 14px;
       margin-bottom: 14px;
@@ -234,19 +234,19 @@
 
 <div id="loginSection" class="login-wrapper">
   <div class="login-header">
-    <h2>تسجيل الدخول للنظام</h2>
-    <p>أدخل بيانات الاعتماد للوصول إلى لوحة التوثيق</p>
+    <h2>System Login</h2>
+    <p>Enter your credentials to access the documentation dashboard</p>
   </div>
   <form id="loginForm">
     <div class="form-group">
-      <label>اسم المستخدم:</label>
-      <input type="text" id="usernameInput" required placeholder="أدخل اسم المستخدم">
+      <label>Username:</label>
+      <input type="text" id="usernameInput" required placeholder="Enter username">
     </div>
     <div class="form-group">
-      <label>كلمة السر:</label>
-      <input type="password" id="passwordInput" required placeholder="أدخل كلمة السر">
+      <label>Password:</label>
+      <input type="password" id="passwordInput" required placeholder="Enter password">
     </div>
-    <button type="submit" id="loginBtn" class="btn-submit">دخول للنظام</button>
+    <button type="submit" id="loginBtn" class="btn-submit">Login</button>
   </form>
   <div id="loginStatusMsg" class="status-msg"></div>
 </div>
@@ -256,32 +256,32 @@
   <div class="profile-card">
     <div class="profile-info">
       <h3>Eng. Tarek Allam <span id="roleBadge" class="badge-verified">Biomedical Service Lead</span></h3>
-      <p id="activeUserLabel">System Management & Documentation</p>
+      <p id="activeUserLabel">System Management &amp; Documentation</p>
     </div>
     <div class="action-btns">
-      <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
-      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
-      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
+      <a href="device_sops_hub.html" class="header-btn">Device SOPs Hub</a>
+      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">Security &amp; Integration Settings</button>
+      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">Open Document</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
 
   <div id="adminSettingsPanel" class="form-wrapper hidden" style="margin-bottom: 20px; border: 1.5px solid #93c5fd;">
     <div class="form-header" style="margin-bottom: 14px;">
-      <h2 style="font-size: 17px;">إعدادات الأمان ومجلد المرفقات في Google Drive</h2>
-      <button type="button" class="btn-logout" onclick="toggleAdminSettings()">إغلاق</button>
+      <h2 style="font-size: 17px;">Security &amp; Google Drive Attachments Settings</h2>
+      <button type="button" class="btn-logout" onclick="toggleAdminSettings()">Close</button>
     </div>
     <div class="form-group">
-      <label>معرف مجلد المرفقات في Google Drive (اختياري):</label>
-      <input type="text" id="driveFolderIdInput" placeholder="اتركه فارغاً لاستخدام/إنشاء مجلد Biomedical_Service_Attachments تلقائياً">
+      <label>Google Drive Attachments Folder ID (optional):</label>
+      <input type="text" id="driveFolderIdInput" placeholder="Leave blank to automatically use/create the Biomedical_Service_Attachments folder">
     </div>
     <div class="grid-2" style="margin-top: 10px;">
       <div class="form-group">
-        <label>تحديث/إضافة حساب مستخدم:</label>
-        <input type="text" id="cfgTargetUser" placeholder="اسم المستخدم (مثل: Tarek أو EngTeam)">
+        <label>Update/Add User Account:</label>
+        <input type="text" id="cfgTargetUser" placeholder="Username (e.g., Tarek or EngTeam)">
       </div>
       <div class="form-group">
-        <label>الدور وصلاحية الحساب:</label>
+        <label>Account Role &amp; Permission:</label>
         <select id="cfgTargetRole">
           <option value="ENGINEER">ENGINEER</option>
           <option value="VIEWER">VIEWER</option>
@@ -290,34 +290,34 @@
       </div>
     </div>
     <div class="form-group" style="margin-top: 10px;">
-      <label>كلمة المرور الجديدة:</label>
-      <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
+      <label>New Password:</label>
+      <input type="password" id="cfgNewPass" placeholder="New password">
     </div>
-    <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في ScriptProperties</button>
+    <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">Save Settings to ScriptProperties</button>
   </div>
 
   <div class="form-wrapper">
     <div class="form-header">
-      <h2>نظام توثيق المهام الهندسية</h2>
-      <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
+      <h2>Engineering Task Documentation System</h2>
+      <button type="button" class="btn-logout" onclick="logout()">Logout</button>
     </div>
 
     <div class="analytics-panel">
       <div class="analytics-title">
-        <span>تحليل بيانات المهام والحالات والمهندسين</span>
+        <span>Task, Status &amp; Engineers Analytics</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">تحديث وعرض التحليلات</button>
-          <button type="button" class="btn-export" onclick="exportFilteredCSV()">تصدير CSV</button>
+          <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">Refresh &amp; View Analytics</button>
+          <button type="button" class="btn-export" onclick="exportFilteredCSV()">Export CSV</button>
         </div>
       </div>
       <div class="grid-2" style="margin-bottom: 8px;">
-        <input type="text" id="analyticsSearchInput" placeholder="بحث بكود JOB أو عميل أو S/N أو جهاز..." oninput="renderAnalyticsView()">
+        <input type="text" id="analyticsSearchInput" placeholder="Search by JOB code, client, S/N, or device..." oninput="renderAnalyticsView()">
         <select id="analyticsMonthFilter" onchange="renderAnalyticsView()">
-          <option value="">كل الأشهر</option>
+          <option value="">All Months</option>
         </select>
       </div>
       <div id="analyticsBody" class="analytics-content hidden">
-        <p>جاري تحليل البيانات...</p>
+        <p>Analyzing data...</p>
       </div>
     </div>
 
@@ -325,61 +325,61 @@
 
       <div class="form-section" style="background-color: var(--accent-blue); border-color: #b8d5ff;">
         <div class="form-group" style="margin-bottom:0;">
-          <label>نوع الإجراء المطلوب:</label>
+          <label>Action Type:</label>
           <select id="actionType" onchange="toggleActionType()">
-            <option value="NEW">إضافة بلاغ جديد (كود الشهر والتاريخ)</option>
-            <option value="UPDATE">تحديث بيانات بلاغ حالي (استبدال في نفس السجل - Admin)</option>
-            <option value="DELETE">حذف بلاغ من المستند (Admin: Tarek)</option>
+            <option value="NEW">Add New Task (Month &amp; Date Code)</option>
+            <option value="UPDATE">Update Existing Task (Replace in Same Record - Admin)</option>
+            <option value="DELETE">Delete Task from Document (Admin: Tarek)</option>
           </select>
         </div>
         <div class="form-group hidden" id="taskIdGroup" style="margin-top:12px; margin-bottom:0;">
-          <label>اختر رقم البلاغ المراد تحديثه/حذفه:</label>
-          <select id="caseDropdownSelect"><option value="">جاري تحميل البلاغات...</option></select>
+          <label>Select Task ID to update/delete:</label>
+          <select id="caseDropdownSelect"><option value="">Loading records...</option></select>
         </div>
       </div>
 
       <div id="formDetailsBody">
         <div class="form-section">
-          <div class="section-title">تفاصيل الجهاز والمهمة وحالتها</div>
+          <div class="section-title">Device, Task &amp; Status Details</div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label>نوع المهمة:</label>
+              <label>Task Type:</label>
               <select id="taskSelect" onchange="onTaskTypeChanged()">
-                <option value="تجهيز جهاز طبي">تجهيز جهاز طبي</option>
-                <option value="تركيب جهاز طبي">تركيب جهاز طبي</option>
-                <option value="تركيب جهاز ديمو">تركيب جهاز ديمو</option>
-                <option value="تفكيك جهاز طبي">تفكيك جهاز طبي</option>
-                <option value="طلب صيانة">طلب صيانة</option>
-                <option value="صيانة طوارئ">صيانة طوارئ</option>
-                <option value="أخرى">أخرى...</option>
+                <option value="تجهيز جهاز طبي">Medical Device Preparation</option>
+                <option value="تركيب جهاز طبي">Medical Device Installation</option>
+                <option value="تركيب جهاز ديمو">Demo Device Installation</option>
+                <option value="تفكيك جهاز طبي">Medical Device De-installation</option>
+                <option value="طلب صيانة">Maintenance Request</option>
+                <option value="صيانة طوارئ">Emergency Maintenance</option>
+                <option value="أخرى">Other...</option>
               </select>
             </div>
             <div class="form-group">
-              <label>حالة المهمة:</label>
+              <label>Task Status:</label>
               <select id="taskStatus">
-                <option value="تم الانتهاء بنجاح">تم الانتهاء بنجاح</option>
-                <option value="قيد التنفيذ">قيد التنفيذ</option>
-                <option value="مؤجلة">مؤجلة</option>
+                <option value="تم الانتهاء بنجاح">Completed Successfully</option>
+                <option value="قيد التنفيذ">In Progress</option>
+                <option value="مؤجلة">Deferred</option>
               </select>
             </div>
           </div>
 
           <div class="form-group hidden" id="otherTaskGroup">
-            <label>تفاصيل المهمة البديلة:</label>
-            <input type="text" id="otherTaskDetails" placeholder="أدخل تفاصيل نوع المهمة البديلة">
+            <label>Alternative Task Details:</label>
+            <input type="text" id="otherTaskDetails" placeholder="Enter alternative task details">
           </div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label>الأرقام التسلسلية المسجلة (S/N):</label>
+              <label>Registered Serial Numbers (S/N):</label>
               <select id="serialDropdownSelect" onchange="applySelectedSerial()">
-                <option value="">-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --</option>
+                <option value="">-- Select registered S/N (auto-fill + service history) --</option>
               </select>
             </div>
             <div class="form-group">
-              <label>الرقم المسلسل (S/N):</label>
-              <input type="text" id="serialNumber" placeholder="أدخل الرقم التسلسلي S/N" oninput="renderDeviceHistoryBySerial(this.value)">
+              <label>Serial Number (S/N):</label>
+              <input type="text" id="serialNumber" placeholder="Enter Serial Number S/N" oninput="renderDeviceHistoryBySerial(this.value)">
             </div>
           </div>
           <div id="snAutofillNotice" class="hidden" style="margin-bottom: 10px;">
@@ -387,25 +387,25 @@
           </div>
 
           <div id="snHistoryCard" class="sn-history-card hidden">
-            <h4 id="snHistoryTitle">سجل الجهاز السابق (Service History)</h4>
+            <h4 id="snHistoryTitle">Previous Device Service History</h4>
             <div id="snHistoryList"></div>
           </div>
 
           <div class="grid-2">
             <div class="form-group">
-              <label>الجهة المسجلة مسبقاً (Clients):</label>
+              <label>Registered Clients:</label>
               <select id="clientDropdownSelect" onchange="applySelectedClient()">
-                <option value="">-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --</option>
+                <option value="">-- Select registered client or enter a new one --</option>
               </select>
             </div>
             <div class="form-group">
-              <label>الجهة المراد تنفيذ المهمة بها:</label>
-              <input type="text" id="location" placeholder="اسم المركز / العيادة / المستشفى / المدينة">
+              <label>Facility / Client Location:</label>
+              <input type="text" id="location" placeholder="Center / Clinic / Hospital / City name">
             </div>
           </div>
 
           <div class="form-group">
-            <label>نوع الجهاز:</label>
+            <label>Device Model:</label>
             <select id="deviceSelect" onchange="onDeviceChanged()">
               <option value="INTALIGHT DREAM OCTA VG100D">INTALIGHT DREAM OCTA VG100D</option>
               <option value="INTALIGHT DREAM OCTA VG200D">INTALIGHT DREAM OCTA VG200D</option>
@@ -434,134 +434,134 @@
               <option value="Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer">Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer</option>
               <option value="ENBIO Autoclave">ENBIO Autoclave</option>
               <option value="W&H Autoclave">W&H Autoclave</option>
-              <option value="NEW_DEVICE">إضافة جهاز جديد...</option>
+              <option value="NEW_DEVICE">Add New Device...</option>
             </select>
           </div>
 
           <div class="form-group hidden" id="newDeviceGroup">
-            <label>اسم الجهاز الجديد:</label>
-            <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
+            <label>New Device Name:</label>
+            <input type="text" id="newDeviceName" placeholder="Enter new device model">
           </div>
         </div>
 
         <div class="form-section">
-          <div class="section-title">فريق العمل والمسؤولون (دعم التكليف المشترك)</div>
+          <div class="section-title">Team &amp; Assignees (Joint Assignment Supported)</div>
           <div class="grid-2">
             <div class="form-group">
-              <label>الشخص القائم بالإبلاغ:</label>
+              <label>Reported By:</label>
               <select id="reporterSelect">
-                <option value="مدير القسم">مدير القسم</option>
-                <option value="مدير الشركة">مدير الشركة</option>
+                <option value="مدير القسم">Department Manager</option>
+                <option value="مدير الشركة">Company Manager</option>
               </select>
             </div>
             <div class="form-group">
-              <label>اسم القائم بالإبلاغ (اختياري):</label>
-              <input type="text" id="reporterName" placeholder="الاسم بالتفصيل">
+              <label>Reporter Name (Optional):</label>
+              <input type="text" id="reporterName" placeholder="Full name">
             </div>
           </div>
           <div class="form-group">
-            <label>المهندس المسؤول:</label>
+            <label>Responsible Manager:</label>
             <select id="responsibleManager">
-              <option value="طارق علام (مدير الصيانة)">طارق علام (مدير الصيانة)</option>
+              <option value="طارق علام (مدير الصيانة)">Tarek Allam (Service Manager)</option>
             </select>
           </div>
           <div class="form-group">
-            <label>المهندس / المهندسون المكلفون بالتنفيذ (اختر مهندساً أو أكثر):</label>
+            <label>Assigned Engineer(s) (Select one or more):</label>
             <div id="engineerCheckboxesContainer" class="eng-multi-grid"></div>
           </div>
 
           <div id="engineerAdminBox" class="eng-manager-box hidden">
-            <label style="margin-bottom: 4px;">إدارة قائمة المهندسين (إضافة / إزالة):</label>
+            <label style="margin-bottom: 4px;">Manage Engineers List (Add / Remove):</label>
             <div style="display: flex; gap: 8px;">
-              <input type="text" id="newEngineerInput" placeholder="اسم مهندس جديد لإضافته...">
-              <button type="button" class="btn-mini" onclick="addEngineerAction()">+ إضافة</button>
+              <input type="text" id="newEngineerInput" placeholder="New engineer name to add...">
+              <button type="button" class="btn-mini" onclick="addEngineerAction()">+ Add</button>
             </div>
             <div id="engineerChipsContainer" class="eng-chips"></div>
           </div>
         </div>
 
         <div class="form-section">
-          <div class="section-title">المواعيد والتوقيتات</div>
+          <div class="section-title">Dates &amp; Timestamps</div>
           <div class="grid-2">
             <div class="form-group">
-              <label>تاريخ الإبلاغ (يُستخدم في كود JOB):</label>
+              <label>Report Date (used in JOB code):</label>
               <input type="date" id="reportDate" onchange="updateJobPreview()">
-              <span id="jobPreviewHint" class="helper-hint">كود المهمة المتوقع: JOB-YYYY-MM-DD-XXXX</span>
+              <span id="jobPreviewHint" class="helper-hint">Expected Task Code: JOB-YYYY-MM-DD-XXXX</span>
             </div>
             <div class="form-group">
-              <label>وقت الإبلاغ:</label>
+              <label>Report Time:</label>
               <input type="time" id="reportTime">
             </div>
           </div>
 
           <div class="grid-2 hidden" id="demoDatesGroup" style="margin-top: 16px; background: var(--accent-blue); padding: 12px; border-radius: 8px;">
             <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">تاريخ بداية الديمو:</label>
+              <label style="color: var(--primary-color);">Demo Start Date:</label>
               <input type="date" id="demoStartDate">
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">تاريخ نهاية الديمو:</label>
+              <label style="color: var(--primary-color);">Demo End Date:</label>
               <input type="date" id="demoEndDate">
             </div>
           </div>
 
           <div class="form-group" style="margin-top: 16px;">
-            <label>تاريخ الانتهاء العام / التسليم:</label>
+            <label>Completion / Handover Date:</label>
             <input type="date" id="endDate">
           </div>
         </div>
 
         <div class="form-section">
           <div class="section-title" style="justify-content: space-between; flex-wrap: wrap;">
-            <span>إجراء التشغيل القياسي (SOP) والمرفقات والتقارير الفنية</span>
+            <span>Standard Operating Procedure (SOP), Attachments &amp; Technical Reports</span>
             <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 20px; cursor: pointer;">
               <input type="checkbox" id="bypassSopRequiredChk" checked onchange="toggleSopRequiredMode()" style="width: 15px; height: 15px; margin: 0; accent-color: #0e6027;">
-              <span>جعل SOP غير إلزامي مؤقتاً (لحين استكمال جميع الـ SOPs)</span>
+              <span>Make SOP temporarily optional (until all SOPs are completed)</span>
             </label>
           </div>
 
           <div class="sop-reader-box">
             <div class="sop-reader-header">
-              <strong id="sopTitleText" style="color:#0a2540; font-size:14px;">إجراء التشغيل القياسي (SOP)</strong>
+              <strong id="sopTitleText" style="color:#0a2540; font-size:14px;">Standard Operating Procedure (SOP)</strong>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <a id="sopDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini hidden" style="text-decoration:none; padding:3px 10px; font-size:11.5px;">فتح نموذج الطباعة (SOP)</a>
+                <a id="sopDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-mini hidden" style="text-decoration:none; padding:3px 10px; font-size:11.5px;">Open Printable SOP</a>
                 <span id="sopCodeBadge" class="sop-code-pill">SOP</span>
               </div>
             </div>
             <div id="deviceSopsBar" class="hidden" style="background:#f8fafc; border:1px dashed #93c5fd; border-radius:8px; padding:8px 10px; margin-bottom:8px;">
-              <strong id="deviceSopsBarTitle" style="font-size:12px; color:#1e40af; display:block;">إجراءات التشغيل القياسية (SOPs) الخاصة بالجهاز:</strong>
+              <strong id="deviceSopsBarTitle" style="font-size:12px; color:#1e40af; display:block;">Device Standard Operating Procedures (SOPs):</strong>
               <div id="deviceSopsList"></div>
             </div>
             <div id="sopObjectiveText" style="font-size:12.5px; color:#334155;"></div>
             <div id="sopSafetyText" class="sop-safety-alert"></div>
 
             <div id="checklistContainer" class="sop-steps-list"></div>
-            <span id="checklistSourceHint" class="helper-hint" style="margin-top:8px;">جاري تحميل خطوات SOP...</span>
+            <span id="checklistSourceHint" class="helper-hint" style="margin-top:8px;">Loading SOP steps...</span>
           </div>
 
           <div class="form-group">
-            <label>إرفاق صور أو ملفات PDF (تُرفع إلى Google Drive وتربط بالمستند):</label>
+            <label>Attach Images or PDF Files (uploaded to Google Drive and linked to document):</label>
             <input type="file" id="attachmentsInput" multiple accept="image/*,.pdf,.doc,.docx" onchange="renderSelectedFilesHint()">
-            <span id="attachmentsHint" class="helper-hint">الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.</span>
+            <span id="attachmentsHint" class="helper-hint">Recommended maximum total attachment size per submission is 15 MB.</span>
           </div>
 
           <div class="form-group">
-            <label>تفاصيل ما تم تنفيذه:</label>
-            <textarea id="executionNotes" placeholder="خطوات العمل..."></textarea>
+            <label>Execution Details:</label>
+            <textarea id="executionNotes" placeholder="Work steps..."></textarea>
           </div>
           <div class="form-group">
-            <label>النتائج والتقييم:</label>
-            <textarea id="results" placeholder="حالة الجهاز..."></textarea>
+            <label>Results &amp; Evaluation:</label>
+            <textarea id="results" placeholder="Device status..."></textarea>
           </div>
           <div class="form-group">
-            <label>الأخطاء والملاحظات:</label>
-            <textarea id="errors" placeholder="أي عقبات..."></textarea>
+            <label>Errors &amp; Notes:</label>
+            <textarea id="errors" placeholder="Any issues or notes..."></textarea>
           </div>
         </div>
       </div>
 
-      <button type="submit" id="submitBtn" class="btn-submit">حفظ التقرير وتوثيقه بالمستند</button>
-      <button type="button" id="resetCounterBtn" class="btn-reset" onclick="resetCounter()">تصفير عداد الترقيم (البدء من 1000)</button>
+      <button type="submit" id="submitBtn" class="btn-submit">Save &amp; Document Report</button>
+      <button type="button" id="resetCounterBtn" class="btn-reset" onclick="resetCounter()">Reset Sequence Counter (Start from 1000)</button>
     </form>
 
     <div id="statusMsg" class="status-msg"></div>
@@ -576,14 +576,14 @@
   const FALLBACK_CHECKLISTS = {
     default: {
       code: "SOP-GEN-00",
-      title: "إجراء التشغيل القياسي العام للمهام الهندسية",
-      objective: "ضمان تنفيذ المهمة الهندسية بأعلى معايير الجودة والسلامة وتوثيق كافة الملاحظات.",
-      safety: "افصل التيار الكهربائي قبل فتح أي غطاء، والتزم بمعدات الحماية الشخصية (ESD / PPE).",
+      title: "General Standard Operating Procedure for Engineering Tasks",
+      objective: "Ensure engineering tasks are executed to the highest quality and safety standards with full documentation.",
+      safety: "Disconnect power before opening any cover, and follow ESD / PPE precautions.",
       steps: [
-        { id: "def_1", step: "01", title: "مراجعة الكتيب الفني", detail: "قراءة تعليمات الشركة المصنعة (FSE Manual) ومخطط التوصيل قبل البدء.", required: true },
-        { id: "def_2", step: "02", title: "فحص مصدر الطاقة والوصلات", detail: "التأكد من سلامة الكابلات والجهد الكهربائي والتأريض بالموقع.", required: true },
-        { id: "def_3", step: "03", title: "اختبار الأداء والمعايرة", detail: "تشغيل الجهاز والتحقق من دقة القراءات واستقرار النظام.", required: false },
-        { id: "def_4", step: "04", title: "اعتماد وتسليم التقرير", detail: "مراجعة النتيجة مع الجهة المستفيدة وأخذ التوقيع/الاعتماد.", required: false }
+        { id: "def_1", step: "01", title: "Review Technical Manual", detail: "Read manufacturer FSE manual and wiring/connection diagram before starting.", required: true },
+        { id: "def_2", step: "02", title: "Inspect Power Source & Connections", detail: "Verify cable integrity, mains voltage, and site grounding.", required: true },
+        { id: "def_3", step: "03", title: "Performance & Calibration Test", detail: "Power on the unit and verify reading accuracy and system stability.", required: false },
+        { id: "def_4", step: "04", title: "Report Approval & Handover", detail: "Review results with the facility and obtain sign-off/approval.", required: false }
       ]
     }
   };
@@ -609,7 +609,7 @@
       const text = await response.text();
       return JSON.parse(text);
     } catch (err) {
-      return { status: "error", message: "تعذر الاتصال بالخادم: " + err.message };
+      return { status: "error", message: "Server connection failed: " + err.message };
     }
   }
 
@@ -629,7 +629,7 @@
       }
     } catch (e) {}
     checklistsData = FALLBACK_CHECKLISTS;
-    if (hintEl) hintEl.innerText = "يستخدم القائمة الافتراضية (أضف resources/checklists.json في GitHub لتخصيصها)";
+    if (hintEl) hintEl.innerText = "Using default checklist (add resources/checklists.json in GitHub to customize)";
     renderChecklistForTask();
   }
 
@@ -647,7 +647,7 @@
     var all = document.querySelectorAll(".tech-chk");
     var checked = document.querySelectorAll(".tech-chk:checked");
     if (hintEl && all.length > 0) {
-      hintEl.innerText = "تم قراءة وتنفيذ: " + checked.length + " من " + all.length + " خطوة في هذا الـ SOP";
+      hintEl.innerText = "Completed: " + checked.length + " of " + all.length + " steps in this SOP";
     }
   }
 
@@ -664,14 +664,14 @@
     var sopObj = (checklistsData && checklistsData[sopKey]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
 
     var sopCode = sopObj.code || "SOP-GEN";
-    var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (taskVal || "عام"));
+    var sopTitle = sopObj.title || ("Standard Operating Procedure: " + (sopKey || "General"));
     var sopObjective = sopObj.objective || "";
     var sopSafety = sopObj.safety || "";
     var steps = Array.isArray(sopObj) ? sopObj : (sopObj.steps || []);
 
     document.getElementById("sopCodeBadge").innerText = sopCode;
     document.getElementById("sopTitleText").innerText = sopTitle;
-    document.getElementById("sopObjectiveText").innerText = sopObjective ? ("الهدف: " + sopObjective) : "";
+    document.getElementById("sopObjectiveText").innerText = sopObjective ? ("Objective: " + sopObjective) : "";
 
     var docLinkEl = document.getElementById("sopDocLink");
     if (docLinkEl) {
@@ -685,7 +685,7 @@
 
     var safetyEl = document.getElementById("sopSafetyText");
     if (sopSafety) {
-      safetyEl.innerText = "تنبيه السلامة: " + sopSafety;
+      safetyEl.innerText = "Safety Alert: " + sopSafety;
       safetyEl.classList.remove("hidden");
     } else {
       safetyEl.classList.add("hidden");
@@ -714,7 +714,7 @@
       var bypassReq = isSopTemporarilyOptional();
       var isStepReq = Boolean(item.required) && !bypassReq;
       var strong = document.createElement("strong");
-      strong.innerText = "خطوة " + stepNum + ": " + stepTitle + (isStepReq ? " * (إلزامي)" : (item.required ? " (إلزامي عند التفعيل)" : ""));
+      strong.innerText = "Step " + stepNum + ": " + stepTitle + (isStepReq ? " * (Required)" : (item.required ? " (Required when enforced)" : ""));
       bodyDiv.appendChild(strong);
 
       if (stepDetail) {
@@ -736,7 +736,7 @@
     var hint = document.getElementById("attachmentsHint");
     if (!input || !hint) return;
     if (!input.files || input.files.length === 0) {
-      hint.innerText = "الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.";
+      hint.innerText = "Recommended maximum total attachment size per submission is 15 MB.";
       return;
     }
     var totalBytes = 0;
@@ -747,9 +747,9 @@
     }
     var mb = (totalBytes / (1024 * 1024)).toFixed(2);
     if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-      hint.innerHTML = "<span style='color:#9e1a1a; font-weight:700;'>تحذير: إجمالي الحجم (" + mb + " MB) يتجاوز الحد المسموح (15 MB). يرجى تقليل الملفات.</span>";
+      hint.innerHTML = "<span style='color:#9e1a1a; font-weight:700;'>Warning: Total size (" + mb + " MB) exceeds the 15 MB limit. Please reduce files.</span>";
     } else {
-      hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
+      hint.innerText = "Selected files (" + input.files.length + ", " + mb + " MB): " + names.join(", ");
     }
   }
 
@@ -829,12 +829,12 @@
     var msg = document.getElementById("loginStatusMsg");
 
     btn.disabled = true;
-    btn.innerText = "جاري التحقق...";
+    btn.innerText = "Verifying...";
     msg.style.display = "none";
 
     var res = await apiPost({ actionType: "LOGIN", username: u, password: p });
     btn.disabled = false;
-    btn.innerText = "دخول للنظام";
+    btn.innerText = "Login";
 
     if (res && res.status === "success" && res.token) {
       currentUser = res.user || u;
@@ -847,7 +847,7 @@
       showMainApp();
     } else {
       msg.className = "status-msg status-error";
-      msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!";
+      msg.innerText = (res && res.message) ? res.message : "Invalid username or password!";
       msg.style.display = "block";
     }
   });
@@ -867,7 +867,7 @@
       targetRole: document.getElementById("cfgTargetRole").value,
       newPassword: document.getElementById("cfgNewPass").value
     });
-    alert((res && res.message) ? res.message : "تم الحفظ");
+    alert((res && res.message) ? res.message : "Saved");
     document.getElementById("driveFolderIdInput").value = "";
     document.getElementById("cfgNewPass").value = "";
   }
@@ -919,7 +919,7 @@
       chip.appendChild(document.createTextNode(eng));
       var remBtn = document.createElement("button");
       remBtn.type = "button";
-      remBtn.title = "حذف " + eng;
+      remBtn.title = "Remove " + eng;
       remBtn.innerText = "×";
       remBtn.onclick = function() { removeEngineerAction(eng); };
       chip.appendChild(remBtn);
@@ -930,7 +930,7 @@
   async function addEngineerAction() {
     var input = document.getElementById("newEngineerInput");
     var name = input.value.trim();
-    if (!name) return alert("أدخل اسم المهندس أولاً.");
+    if (!name) return alert("Enter engineer name first.");
 
     var res = await apiPost({
       actionType: "ADD_ENGINEER",
@@ -946,12 +946,12 @@
       }
       alert(res.message);
     } else {
-      alert((res && res.message) ? res.message : "تعذر إضافة المهندس.");
+      alert((res && res.message) ? res.message : "Failed to add engineer.");
     }
   }
 
   async function removeEngineerAction(name) {
-    if (!confirm("هل تريد إزالة (" + name + ") من قائمة المهندسين؟")) return;
+    if (!confirm("Remove (" + name + ") from the engineers list?")) return;
     var res = await apiPost({
       actionType: "REMOVE_ENGINEER",
       actorUser: currentUser,
@@ -965,7 +965,7 @@
       }
       alert(res.message);
     } else {
-      alert((res && res.message) ? res.message : "تعذر حذف المهندس.");
+      alert((res && res.message) ? res.message : "Failed to remove engineer.");
     }
   }
 
@@ -975,7 +975,7 @@
 
     var isAdmin = (currentRole === "ADMIN");
     document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Drive)" : currentRole;
-    document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام" : "مستخدم محدود");
+    document.getElementById("activeUserLabel").innerText = "Current User: " + currentUser + " | Role: " + (isAdmin ? "System Administrator" : "Restricted User");
 
     var settingsBtn = document.getElementById("toggleSettingsBtn");
     if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
@@ -1017,7 +1017,7 @@
     var hint = document.getElementById("jobPreviewHint");
     if (hint) {
       var datePart = dVal ? dVal : "YYYY-MM-DD";
-      hint.innerText = "كود المهمة المتوقع عند الإنشاء: JOB-" + datePart + "-XXXX";
+      hint.innerText = "Expected Task Code on creation: JOB-" + datePart + "-XXXX";
     }
   }
 
@@ -1025,7 +1025,7 @@
     var action = document.getElementById("actionType").value;
     var isAdmin = (currentRole === "ADMIN");
     if ((action === "UPDATE" || action === "DELETE") && !isAdmin) {
-      alert("صلاحية التعديل والحذف متاحة لـ Tarek (Admin) فقط.");
+      alert("Edit and delete permissions are restricted to Tarek (Admin).");
       document.getElementById("actionType").value = "NEW";
       action = "NEW";
     }
@@ -1039,17 +1039,17 @@
       loadCases();
       if (action === "DELETE") {
         detailsBody.classList.add("hidden");
-        submitBtn.innerText = "تأكيد حذف البلاغ المحدد";
+        submitBtn.innerText = "Confirm Delete Selected Task";
         submitBtn.style.backgroundColor = "#da1e28";
       } else {
         detailsBody.classList.remove("hidden");
-        submitBtn.innerText = "تحديث التقرير وتوثيقه بالمستند";
+        submitBtn.innerText = "Update & Document Report";
         submitBtn.style.backgroundColor = "var(--primary-color)";
       }
     } else {
       taskGroup.classList.add("hidden");
       detailsBody.classList.remove("hidden");
-      submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
+      submitBtn.innerText = "Save & Document Report";
       submitBtn.style.backgroundColor = "var(--primary-color)";
     }
   }
@@ -1123,7 +1123,7 @@
       return;
     }
 
-    titleEl.innerText = "إجراءات التشغيل القياسية (SOPs) الخاصة بالجهاز (" + sops.length + "):";
+    titleEl.innerText = "Device Standard Operating Procedures (SOPs) (" + sops.length + "):";
     listContainer.innerHTML = "";
 
     sops.forEach(function(sop) {
@@ -1143,7 +1143,7 @@
         applyBtn.type = "button";
         applyBtn.className = "btn-mini";
         applyBtn.style.cssText = "padding:3px 9px; font-size:11px; background-color:#0f62fe;";
-        applyBtn.innerText = "تطبيق خطواته هنا";
+        applyBtn.innerText = "Apply Steps Here";
         applyBtn.onclick = function() {
           renderChecklistByKey(sop.checklistKey);
         };
@@ -1157,7 +1157,7 @@
         openLink.rel = "noopener noreferrer";
         openLink.className = "btn-mini";
         openLink.style.cssText = "text-decoration:none; padding:3px 9px; font-size:11px; background-color:#0e6027;";
-        openLink.innerText = "فتح ملف SOP";
+        openLink.innerText = "Open SOP File";
         btns.appendChild(openLink);
       }
 
@@ -1206,7 +1206,7 @@
     if (deviceFound) {
       document.getElementById("newDeviceGroup").classList.add("hidden");
       document.getElementById("newDeviceName").value = "";
-    } else if (deviceName && deviceName !== "غير مسجل") {
+    } else if (deviceName && deviceName !== "Not Recorded") {
       deviceSelect.value = "NEW_DEVICE";
       document.getElementById("newDeviceGroup").classList.remove("hidden");
       document.getElementById("newDeviceName").value = deviceName;
@@ -1255,15 +1255,15 @@
       return;
     }
 
-    titleEl.innerText = "سجل الجهاز السابق للرقم التسلسلي (" + snQuery.trim() + ") — " + matches.length + " عملية مسجلة";
+    titleEl.innerText = "Previous Service History for Serial (" + snQuery.trim() + ") — " + matches.length + " recorded task(s)";
     listEl.innerHTML = matches.map(function(m) {
       var r = m.rec;
-      var errBadge = (r.errors && r.errors !== "لا توجد أخطاء")
-        ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + r.errors + "]</span>"
+      var errBadge = (r.errors && r.errors !== "No errors")
+        ? " <span style='color:#9e1a1a; font-weight:700;'>[Note: " + r.errors + "]</span>"
         : "";
       return "<div class='sn-history-item'>" +
-        "<b>" + m.id + "</b> (" + (r.reportDate || "بدون تاريخ") + ") — <b>" + (r.task || "") + "</b> [" + (r.status || "") + "]<br>" +
-        "الجهة: " + (r.location || "غير مسجلة") + " | المنفذ: " + (r.engineer || "غير محدد") + errBadge +
+        "<b>" + m.id + "</b> (" + (r.reportDate || "No date") + ") — <b>" + (r.task || "") + "</b> [" + (r.status || "") + "]<br>" +
+        "Facility: " + (r.location || "Unspecified facility") + " | Engineer: " + (r.engineer || "Unspecified") + errBadge +
         "</div>";
     }).join("");
     card.classList.remove("hidden");
@@ -1296,8 +1296,8 @@
     }
 
     if (matchedRecord) {
-      var matchedClient = (matchedRecord.location && matchedRecord.location !== "غير مسجلة") ? matchedRecord.location : "";
-      var matchedDevice = (matchedRecord.device && matchedRecord.device !== "غير مسجل") ? matchedRecord.device : "";
+      var matchedClient = (matchedRecord.location && matchedRecord.location !== "Unspecified facility") ? matchedRecord.location : "";
+      var matchedDevice = (matchedRecord.device && matchedRecord.device !== "Not Recorded") ? matchedRecord.device : "";
 
       if (matchedClient) {
         document.getElementById("location").value = matchedClient;
@@ -1315,7 +1315,7 @@
       }
 
       if (noticeBox && noticeText) {
-        noticeText.innerText = "تمت التعبئة التلقائية من أحدث سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة");
+        noticeText.innerText = "Auto-filled from latest record (" + matchedCaseId + "): " + (matchedDevice || "Unspecified device") + " — " + (matchedClient || "Unspecified facility");
         noticeBox.classList.remove("hidden");
       }
     } else if (noticeBox) {
@@ -1334,7 +1334,7 @@
       if (mMatch) monthsSet[mMatch[1]] = true;
     });
     var sortedMonths = Object.keys(monthsSet).sort().reverse();
-    monthSel.innerHTML = "<option value=''>كل الأشهر</option>";
+    monthSel.innerHTML = "<option value=''>All Months</option>";
     sortedMonths.forEach(function(m) {
       var opt = document.createElement("option");
       opt.value = m;
@@ -1353,22 +1353,22 @@
         engineersList = data.engineers;
         renderEngineersUI();
       }
-      populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
-      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --");
+      populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- Select registered client or enter a new one --");
+      populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- Select registered S/N (auto-fill + service history) --");
       populateMonthFilter();
 
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
-        dropdown.innerHTML = "<option value=''>-- اختر كود المهمة --</option>";
+        dropdown.innerHTML = "<option value=''>-- Select Task ID --</option>";
         keys.forEach(function(caseId) {
           var option = document.createElement("option");
           option.value = caseId;
-          option.text = caseId + " (" + (loadedCasesData[caseId].location || "غير مسجلة") + ")";
+          option.text = caseId + " (" + (loadedCasesData[caseId].location || "Unspecified facility") + ")";
           dropdown.appendChild(option);
         });
         dropdown.onchange = populateFormFields;
       } else {
-        dropdown.innerHTML = "<option value=''>لا توجد بلاغات مسجلة</option>";
+        dropdown.innerHTML = "<option value=''>No recorded tasks</option>";
       }
 
       if (!document.getElementById("analyticsBody").classList.contains("hidden")) {
@@ -1380,7 +1380,7 @@
   async function loadAnalyticsData() {
     var analyticsBody = document.getElementById("analyticsBody");
     analyticsBody.classList.remove("hidden");
-    analyticsBody.innerHTML = "<p>جاري سحب وتحليل البلاغات من المستند...</p>";
+    analyticsBody.innerHTML = "<p>Fetching and analyzing records from the document...</p>";
 
     var data = await apiPost({ actionType: "FETCH_ALL" });
     if (data && data.status === "success" && data.casesMap) {
@@ -1392,7 +1392,7 @@
       populateMonthFilter();
       renderAnalyticsView();
     } else {
-      analyticsBody.innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
+      analyticsBody.innerHTML = "<p style='color:red;'>Failed to fetch analytics data.</p>";
     }
   }
 
@@ -1432,7 +1432,7 @@
     today.setHours(0, 0, 0, 0);
 
     function incMap(map, key) {
-      var k = (key && key.trim()) ? key.trim() : "غير محدد";
+      var k = (key && key.trim()) ? key.trim() : "Unspecified";
       map[k] = (map[k] || 0) + 1;
     }
 
@@ -1448,14 +1448,14 @@
       statusCounts[st]++;
       statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
 
-      var engParts = (item.engineer || "غير محدد").split(/\s*\+\s*|\s*,\s*/);
+      var engParts = (item.engineer || "Unspecified").split(/\s*\+\s*|\s*,\s*/);
       engParts.forEach(function(ep) { incMap(byEngineer, ep); });
 
       incMap(byClient, item.location);
       incMap(byDevice, item.device);
 
       var errText = (item.errors || "").trim();
-      if (errText && errText !== "لا توجد أخطاء") {
+      if (errText && errText !== "No errors") {
         flaggedCount++;
       }
 
@@ -1463,7 +1463,7 @@
         var endDt = new Date(item.demoEndDate + "T00:00:00");
         var diffDays = Math.round((endDt - today) / (1000 * 60 * 60 * 24));
         if (diffDays <= 5) {
-          demoAlerts.push("<b>" + id + "</b> (" + (item.location || "") + " — " + (item.device || "") + ") ينتهي: " + item.demoEndDate + (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
+          demoAlerts.push("<b>" + id + "</b> (" + (item.location || "") + " — " + (item.device || "") + ") due: " + item.demoEndDate + (diffDays < 0 ? " [Overdue by " + Math.abs(diffDays) + " day(s)]" : " [Remaining: " + diffDays + " day(s)]"));
         }
       }
     });
@@ -1472,7 +1472,7 @@
       var entries = Object.keys(mapObj).map(function(k) { return [k, mapObj[k]]; });
       entries.sort(function(a, b) { return b[1] - a[1]; });
       var slice = entries.slice(0, limit || 6);
-      if (slice.length === 0) return "<div>لا توجد بيانات</div>";
+      if (slice.length === 0) return "<div>No data</div>";
       return slice.map(function(pair) {
         return "<div class='breakdown-row'><span>" + pair[0] + "</span><b>" + pair[1] + "</b></div>";
       }).join("");
@@ -1480,33 +1480,33 @@
 
     var html = "";
     if (demoAlerts.length > 0) {
-      html += "<div class='demo-alert-banner'><strong>تنبيه أجهزة ديمو قريبة من الانتهاء أو متأخرة (" + demoAlerts.length + "):</strong><ul style='margin:4px 0 0 0; padding-right:18px;'>" +
+      html += "<div class='demo-alert-banner'><strong>Demo units nearing expiration or overdue (" + demoAlerts.length + "):</strong><ul style='margin:4px 0 0 0; padding-left:18px;'>" +
         demoAlerts.map(function(a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
     }
 
     html += "<div class='kpi-grid'>";
-    html += "<div class='kpi-card'><span class='kpi-num'>" + filtered.length + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
-    html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>مكتملة</span></div>";
-    html += "<div class='kpi-card'><span class='kpi-num' style='color:#8a6100;'>" + (statusCounts["قيد التنفيذ"] || 0) + "</span><span class='kpi-lbl'>قيد التنفيذ</span></div>";
-    html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>مهام بملاحظات/أخطاء</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num'>" + filtered.length + "</span><span class='kpi-lbl'>Total Tasks</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>Completed</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#8a6100;'>" + (statusCounts["قيد التنفيذ"] || 0) + "</span><span class='kpi-lbl'>In Progress</span></div>";
+    html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>Tasks with Notes/Errors</span></div>";
     html += "</div>";
 
     html += "<div style='margin-bottom:10px;'>";
-    html += "<span class='badge-status status-delayed'>مؤجلة: " + (statusCounts["مؤجلة"] || 0) + "</span>";
-    html += "<span class='badge-status status-flag'>بلاغات تستدعي مراجعة أخطاء: " + flaggedCount + "</span>";
+    html += "<span class='badge-status status-delayed'>Deferred: " + (statusCounts["مؤجلة"] || 0) + "</span>";
+    html += "<span class='badge-status status-flag'>Records requiring error review: " + flaggedCount + "</span>";
     html += "</div>";
 
     html += "<div class='breakdown-grid'>";
-    html += "<div class='breakdown-box'><strong>توزيع المهام حسب المهندس</strong>" + topEntriesHtml(byEngineer, 8) + "</div>";
-    html += "<div class='breakdown-box'><strong>أكثر الجهات / العملاء</strong>" + topEntriesHtml(byClient, 6) + "</div>";
-    html += "<div class='breakdown-box'><strong>أكثر الأجهزة تكراراً</strong>" + topEntriesHtml(byDevice, 6) + "</div>";
-    html += "<div class='breakdown-box'><strong>المهام قيد التنفيذ والمؤجلة</strong>";
+    html += "<div class='breakdown-box'><strong>Tasks by Engineer</strong>" + topEntriesHtml(byEngineer, 8) + "</div>";
+    html += "<div class='breakdown-box'><strong>Top Facilities / Clients</strong>" + topEntriesHtml(byClient, 6) + "</div>";
+    html += "<div class='breakdown-box'><strong>Most Frequent Devices</strong>" + topEntriesHtml(byDevice, 6) + "</div>";
+    html += "<div class='breakdown-box'><strong>In-Progress &amp; Deferred Tasks</strong>";
     var openItems = (statusLists["قيد التنفيذ"] || []).concat(statusLists["مؤجلة"] || []);
     if (openItems.length === 0) {
-      html += "<div>لا توجد مهام مفتوحة أو مؤجلة</div>";
+      html += "<div>No in-progress or deferred tasks</div>";
     } else {
       html += openItems.slice(0, 8).map(function(t) {
-        return "<div class='breakdown-row'><span><b>" + t.id + "</b> — " + (t.location || "غير مسجلة") + "</span><span>" + (t.engineer || "") + "</span></div>";
+        return "<div class='breakdown-row'><span><b>" + t.id + "</b> — " + (t.location || "Unspecified facility") + "</span><span>" + (t.engineer || "") + "</span></div>";
       }).join("");
     }
     html += "</div>";
@@ -1518,13 +1518,13 @@
   function exportFilteredCSV() {
     var records = getFilteredRecords();
     if (records.length === 0) {
-      alert("لا توجد سجلات مطابقة لتصديرها.");
+      alert("No matching records to export.");
       return;
     }
 
     var headers = [
-      "كود المهمة", "نوع المهمة", "الحالة", "الجهة / العميل", "الجهاز", "S/N",
-      "المهندس المكلف", "تاريخ الإبلاغ", "تاريخ الانتهاء", "تفاصيل التنفيذ", "النتائج والتقييم", "الأخطاء والملاحظات"
+      "Task ID", "Task Type", "Status", "Facility / Client", "Device", "S/N",
+      "Assigned Engineer", "Report Date", "Completion Date", "Execution Details", "Results & Evaluation", "Errors & Notes"
     ];
 
     function csvEscape(val) {
@@ -1557,7 +1557,7 @@
     if (!selectedId || !loadedCasesData[selectedId]) return;
     var item = loadedCasesData[selectedId];
 
-    var locVal = (item.location && item.location !== "غير مسجلة") ? item.location : "";
+    var locVal = (item.location && item.location !== "Unspecified facility") ? item.location : "";
     document.getElementById("location").value = locVal;
     document.getElementById("clientDropdownSelect").value = locVal;
 
@@ -1570,7 +1570,7 @@
     setDeviceField(item.device);
     setSelectedEngineers(item.engineer);
 
-    var snVal = item.serial === "غير مسجل" ? "" : (item.serial || "");
+    var snVal = item.serial === "Not Recorded" ? "" : (item.serial || "");
     document.getElementById("serialNumber").value = snVal;
     document.getElementById("serialDropdownSelect").value = snVal;
     document.getElementById("snAutofillNotice").classList.add("hidden");
@@ -1582,20 +1582,20 @@
     if (item.demoStartDate) document.getElementById("demoStartDate").value = item.demoStartDate;
     if (item.demoEndDate) document.getElementById("demoEndDate").value = item.demoEndDate;
 
-    document.getElementById("executionNotes").value = item.notes === "لم تذكر" ? "" : (item.notes || "");
-    document.getElementById("results").value = item.results === "لم تذكر" ? "" : (item.results || "");
-    document.getElementById("errors").value = item.errors === "لا توجد أخطاء" ? "" : (item.errors || "");
+    document.getElementById("executionNotes").value = item.notes === "Not mentioned" ? "" : (item.notes || "");
+    document.getElementById("results").value = item.results === "Not mentioned" ? "" : (item.results || "");
+    document.getElementById("errors").value = item.errors === "No errors" ? "" : (item.errors || "");
     updateJobPreview();
   }
 
   async function resetCounter() {
     if (currentRole !== "ADMIN") {
-      alert("تصفير العداد متاح لـ Tarek (Admin) فقط.");
+      alert("Counter reset is available to Tarek (Admin) only.");
       return;
     }
-    if (confirm("هل أنت متأكد من تصفير عداد الترقيم؟")) {
+    if (confirm("Are you sure you want to reset the numbering counter?")) {
       var res = await apiPost({ actionType: "RESET_COUNTER", actorUser: currentUser });
-      alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح.");
+      alert((res && res.message) ? res.message : "Counter reset successfully.");
     }
   }
 
@@ -1608,12 +1608,12 @@
     var isAdmin = (currentRole === "ADMIN");
 
     if ((actionType === "UPDATE" || actionType === "DELETE") && !isAdmin) {
-      alert("صلاحية التعديل والحذف مقتصرة على Tarek (Admin).");
+      alert("Edit and delete permissions are restricted to Tarek (Admin).");
       return;
     }
 
     if ((actionType === "UPDATE" || actionType === "DELETE") && !taskId) {
-      alert("الرجاء اختيار كود المهمة!");
+      alert("Please select a Task ID!");
       return;
     }
 
@@ -1622,7 +1622,7 @@
       var totalBytes = 0;
       for (var i = 0; i < fileInput.files.length; i++) totalBytes += fileInput.files[i].size;
       if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-        alert("إجمالي حجم المرفقات يتجاوز 15 MB. يرجى تقليل حجم أو عدد الملفات.");
+        alert("Total attachment size exceeds 15 MB. Please reduce file size or count.");
         return;
       }
     }
@@ -1633,15 +1633,15 @@
         if (cb.dataset.required === "true" && !cb.checked) missingRequired = true;
       });
       if (missingRequired) {
-        alert("يرجى إتمام الخطوات الإلزامية (*) في إجراء التشغيل القياسي (SOP) قبل الحفظ.");
+        alert("Please complete all required (*) steps in the Standard Operating Procedure (SOP) before saving.");
         return;
       }
     }
 
-    if (actionType === "DELETE" && !confirm("هل أنت متأكد من حذف البلاغ (" + taskId + ")؟")) return;
+    if (actionType === "DELETE" && !confirm("Are you sure you want to delete task (" + taskId + ")?")) return;
 
     submitBtn.disabled = true;
-    submitBtn.innerText = "جاري الحفظ ورفع المرفقات...";
+    submitBtn.innerText = "Saving and uploading attachments...";
     statusMsg.style.display = "none";
 
     var locationVal = document.getElementById("location").value.trim();
@@ -1658,13 +1658,13 @@
       var taskVal = document.getElementById("taskSelect").value;
       if (taskVal === "أخرى") {
         var od = document.getElementById("otherTaskDetails").value.trim();
-        taskVal = od ? "أخرى (" + od + ")" : "أخرى";
+        taskVal = od ? "Other (" + od + ")" : "Other";
       }
 
       var deviceVal = document.getElementById("deviceSelect").value;
       if (deviceVal === "NEW_DEVICE") {
         var nd = document.getElementById("newDeviceName").value.trim();
-        deviceVal = nd ? nd : "جهاز جديد غير معرف";
+        deviceVal = nd ? nd : "Unidentified new device";
       }
 
       var demoStart = document.getElementById("demoStartDate").value;
@@ -1677,10 +1677,10 @@
 
       var execNotes = document.getElementById("executionNotes").value.trim();
       if (checkedChecklist.length > 0) {
-        execNotes = "[SOP المنفذ: " + checkedChecklist.join(" + ") + "] " + execNotes;
+        execNotes = "[Executed SOP: " + checkedChecklist.join(" + ") + "] " + execNotes;
       }
-      if (taskVal.includes("تركيب جهاز ديمو")) {
-        execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
+      if (taskVal.includes("Demo Device Installation") || taskVal.includes("تركيب جهاز ديمو")) {
+        execNotes = "[Demo period from " + demoStart + " to " + demoEnd + "] - " + execNotes;
       }
 
       var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
@@ -1706,14 +1706,14 @@
     statusMsg.style.display = "block";
     if (res && res.status === "error") {
       statusMsg.className = "status-msg status-error";
-      statusMsg.innerText = res.message || "فشلت العملية";
+      statusMsg.innerText = res.message || "Operation failed";
     } else {
       statusMsg.className = "status-msg status-success";
       var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
-      var filesMsg = (res && res.uploadedCount > 0) ? " | تم رفع " + res.uploadedCount + " ملف إلى Drive" : "";
+      var filesMsg = (res && res.uploadedCount > 0) ? " | Uploaded " + res.uploadedCount + " file(s) to Drive" : "";
       statusMsg.innerText = actionType === "DELETE"
-        ? "تم الحذف بنجاح!"
-        : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + filesMsg;
+        ? "Deleted successfully!"
+        : "Report saved and documented successfully!" + createdIdMsg + filesMsg;
       document.getElementById("medicalForm").reset();
       var bypassEl = document.getElementById("bypassSopRequiredChk");
       if (bypassEl) bypassEl.checked = true;
@@ -1726,7 +1726,7 @@
     }
 
     submitBtn.disabled = false;
-    submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
+    submitBtn.innerText = (actionType === "DELETE") ? "Confirm Delete Selected Task" : "Save & Document Report";
   });
 </script>
 </body>

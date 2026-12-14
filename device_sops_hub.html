@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>فهرس إجراءات التشغيل القياسية للأجهزة (Device SOPs Hub)</title>
+  <title>Device SOPs Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-    body { margin: 0; padding: 24px 14px; background: #f4f7fb; color: #161616; direction: rtl; text-align: right; }
-    .wrap { max-width: 880px; margin: 0 auto; }
+    body { margin: 0; padding: 24px 14px; background: #f4f7fb; color: #161616; direction: ltr; text-align: left; }
+    .wrap { max-width: 920px; margin: 0 auto; }
     .top-bar { background: linear-gradient(135deg, #0a2540, #0052cc); color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
     .top-bar h1 { margin: 0; font-size: 20px; font-weight: 800; }
     .top-bar p { margin: 4px 0 0; font-size: 13px; color: #dbeafe; }
     .btn { background: #fff; color: #0052cc; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block; }
+    .summary-bar { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13.5px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px; }
     .device-name { font-size: 15px; font-weight: 800; color: #0a2540; }
@@ -27,67 +28,103 @@
   <div class="wrap">
     <div class="top-bar">
       <div>
-        <h1>فهرس إجراءات التشغيل القياسية للأجهزة</h1>
-        <p>صفحة مجهزة لربط وعرض جميع SOPs الخاصة بكل جهاز دون تعديل نصوص SOP</p>
+        <h1>Device SOPs Hub</h1>
+        <p>Central index linking and displaying Standard Operating Procedures per device</p>
       </div>
-      <a href="index.html" class="btn">العودة إلى نموذج التوثيق</a>
+      <a href="index.html" class="btn">Back to Documentation Form</a>
     </div>
-    <div id="cardsContainer">جاري تحميل البيانات من resources/checklists.json...</div>
+    <div id="summaryBar" class="summary-bar">Loading summary...</div>
+    <div id="cardsContainer">Loading data from resources/checklists.json...</div>
   </div>
 
   <script>
     const KNOWN_DEVICES = [
-      "OPTOVUE XRAVANTI OCTA",
-      "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer",
       "INTALIGHT DREAM OCTA VG100D",
       "INTALIGHT DREAM OCTA VG200D",
       "INTALIGHT DREAM OCTA VG200C",
       "OPTOVUE SOLIX OCTA",
+      "OPTOVUE XRAVANTI OCTA",
       "OPTOVUE IVUE80 OCT",
       "OPTOVUE ISCAN OCT",
       "OPTOVUE RTVUE100 OCT",
       "MOVU Argos AS OCT",
+      "DGH Ocular UltraSound A/B Scan",
+      "DGH Ocular UltraSound A/B Scan and UBM",
+      "MicroClear Apollo Laser Retinal Fundus Camera RB",
+      "MicroClear Apollo Laser Retinal Fundus Camera RGB v1.0",
+      "MicroClear ApolloLaser Retinal Fundus Camera RGB v2.0",
+      "RODENSTOCK Perimat Visual Field",
+      "RODENSTOCK Perimat2 Visual Field",
+      "RODENSTOCK Refraction Unit 500",
+      "RODENSTOCK Refraction Unit 1000",
+      "RODENSTOCK Tonometer Topascope",
+      "Visionix Tulip Screen Portable Autorefractor autokeratometer",
+      "Visionix Tulip sidetube Portable Autorefractor autokeratometer",
+      "REXONE EYE Resono Dry Eye Treatment",
+      "SBM Dry Eye Diagnostics OS-1000",
+      "Peschke PXL Corneal Cross linking SAPPHIRE 318",
+      "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer",
       "ENBIO Autoclave",
       "W&H Autoclave"
     ];
+
+    function norm(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
 
     fetch("./resources/checklists.json", { cache: "no-store" })
       .then(r => r.json())
       .then(data => {
         const container = document.getElementById("cardsContainer");
+        const summaryBar = document.getElementById("summaryBar");
         container.innerHTML = "";
+
+        let totalLinked = 0;
+        let devicesWithSop = 0;
+
         KNOWN_DEVICES.forEach(dev => {
           const matched = [];
+          const seenCodes = {};
           Object.keys(data || {}).forEach(key => {
             const entry = data[key];
-            if (entry && Array.isArray(entry.devices) && entry.devices.indexOf(dev) !== -1) {
-              matched.push({
-                code: entry.code || key,
-                title: entry.title || key,
-                docUrl: entry.docUrl || ""
-              });
+            if (entry && Array.isArray(entry.devices)) {
+              const found = entry.devices.some(d => norm(d) === norm(dev));
+              if (found) {
+                const code = entry.code || key;
+                if (!seenCodes[code]) {
+                  seenCodes[code] = true;
+                  matched.push({
+                    code: code,
+                    title: entry.title || key,
+                    docUrl: entry.docUrl || ""
+                  });
+                }
+              }
             }
           });
+
+          totalLinked += matched.length;
+          if (matched.length > 0) devicesWithSop++;
 
           const card = document.createElement("div");
           card.className = "card";
           const head = document.createElement("div");
           head.className = "card-head";
-          head.innerHTML = `<span class="device-name">${dev}</span><span>عدد الـ SOPs: <b>${matched.length}</b></span>`;
+          head.innerHTML = `<span class="device-name">${dev}</span><span>Linked SOPs: <b>${matched.length}</b></span>`;
           card.appendChild(head);
 
           if (matched.length === 0) {
             const p = document.createElement("div");
             p.className = "empty-note";
-            p.innerText = "لم تُضف SOPs لهذا الجهاز بعد في resources/checklists.json";
+            p.innerText = "No SOPs linked to this device yet in resources/checklists.json";
             card.appendChild(p);
           } else {
             matched.forEach(s => {
               const row = document.createElement("div");
               row.className = "sop-row";
-              let actions = `<a class="link-blue" href="index.html">توثيق في النموذج</a>`;
+              let actions = `<a class="link-blue" href="index.html">Document in Form</a>`;
               if (s.docUrl) {
-                actions = `<a class="link-green" href="${s.docUrl}" target="_blank" rel="noopener noreferrer">فتح صفحة SOP</a> ` + actions;
+                actions = `<a class="link-green" href="${s.docUrl}" target="_blank" rel="noopener noreferrer">Open SOP Page</a> ` + actions;
               }
               row.innerHTML = `<span class="sop-meta">${s.code} — ${s.title}</span><div>${actions}</div>`;
               card.appendChild(row);
@@ -95,9 +132,11 @@
           }
           container.appendChild(card);
         });
+
+        summaryBar.innerHTML = `<span>Devices with Linked SOPs: <b>${devicesWithSop}</b> / ${KNOWN_DEVICES.length}</span><span>Total Linked SOP Entries: <b>${totalLinked}</b></span>`;
       })
       .catch(() => {
-        document.getElementById("cardsContainer").innerHTML = "<div class='card'>تعذر قراءة ملف resources/checklists.json</div>";
+        document.getElementById("cardsContainer").innerHTML = "<div class='card'>Failed to read resources/checklists.json</div>";
       });
   </script>
 </body>
