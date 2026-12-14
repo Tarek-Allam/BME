@@ -256,7 +256,7 @@
     "title": "Optovue XR Avanti — System Data Collection & Verification",
     "objective": "Verify software licenses, generate patient reports, and collect system logs and diagnostic data on a USB drive.",
     "safety": "Use a clean, formatted USB drive with sufficient storage space; safely eject after completion.",
-    "docUrl": "SOP-OPT-001_AR.html",
+    "docUrl": "SOP-OPT-001.html",
     "steps": [
       {
         "id": "opt_1",
