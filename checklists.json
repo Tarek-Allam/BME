@@ -393,7 +393,7 @@
     "title": "STERLOAD™ Cassette Receiving Inspection & Sterilization Verification — STERLINK™ FPS-15s Plus",
     "objective": "Standardize acceptance testing of newly received STERLOAD sterilization cassettes (LOT, production/expiry dates, barcode verification) and verify sterilization efficacy using Chemdye® CD40 Type 4 CIs and AXIS AX91 BIs before clinical release.",
     "safety": "STERLOAD cassettes are single-use; wear protective gloves (H2O2 residue may remain after cancelled cycles); CD40 is for VH2O2/plasma only; dispose of positive AX91 immediately as infectious waste.",
-    "docUrl": "SOP-FPS-PPM-001 — STERLOAD Cassette Receiving Inspection & Sterilization Verification.html",
+    "docUrl": "SOP-FPS-STR-001 — STERLOAD Cassette Receiving Inspection & Sterilization Verification.html",
     "steps": [
       {
         "id": "str_1",
