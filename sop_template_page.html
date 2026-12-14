@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOP Page Template</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f7fb; color: #161616; margin: 0; padding: 24px; line-height: 1.6; }
+    .sheet { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0a2540; padding-bottom: 12px; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+    .code { background: #0f62fe; color: #fff; padding: 4px 12px; border-radius: 16px; font-weight: bold; font-size: 13px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 18px; font-size: 13px; }
+    .step { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fcfcfd; }
+    .step-title { font-weight: bold; color: #0a2540; margin-bottom: 4px; }
+    @media print { .no-print { display: none; } body { background: #fff; padding: 0; } .sheet { border: none; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="no-print" style="margin-bottom: 14px; text-align: right;">
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <div class="header">
+      <div>
+        <h2 style="margin: 0;">[SOP Title — Paste Original Title Here]</h2>
+        <div style="color: #475569; font-size: 13px; margin-top: 4px;">[Device / Model Name]</div>
+      </div>
+      <span class="code">[SOP-CODE]</span>
+    </div>
+    <div class="meta-grid">
+      <div><strong>Objective:</strong> [Paste original objective]</div>
+      <div><strong>Safety / Escalation:</strong> [Paste original safety note]</div>
+    </div>
+    <div class="step">
+      <div class="step-title">Step 01 — [Step Title]</div>
+      <div>[Paste original step instructions without translation]</div>
+    </div>
+  </div>
+</body>
+</html>

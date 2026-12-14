@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فهرس إجراءات التشغيل القياسية للأجهزة (Device SOPs Hub)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; padding: 24px 14px; background: #f4f7fb; color: #161616; direction: rtl; text-align: right; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .top-bar { background: linear-gradient(135deg, #0a2540, #0052cc); color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .top-bar h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .top-bar p { margin: 4px 0 0; font-size: 13px; color: #dbeafe; }
+    .btn { background: #fff; color: #0052cc; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px; }
+    .device-name { font-size: 15px; font-weight: 800; color: #0a2540; }
+    .sop-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+    .sop-meta { font-size: 13px; font-weight: 700; color: #0f172a; }
+    .link-green { background: #0e6027; color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .link-blue { background: #0f62fe; color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .empty-note { font-size: 12.5px; color: #64748b; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <h1>فهرس إجراءات التشغيل القياسية للأجهزة</h1>
+        <p>صفحة مجهزة لربط وعرض جميع SOPs الخاصة بكل جهاز دون تعديل نصوص SOP</p>
+      </div>
+      <a href="index.html" class="btn">العودة إلى نموذج التوثيق</a>
+    </div>
+    <div id="cardsContainer">جاري تحميل البيانات من resources/checklists.json...</div>
+  </div>
+
+  <script>
+    const KNOWN_DEVICES = [
+      "OPTOVUE XRAVANTI OCTA",
+      "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer",
+      "INTALIGHT DREAM OCTA VG100D",
+      "INTALIGHT DREAM OCTA VG200D",
+      "INTALIGHT DREAM OCTA VG200C",
+      "OPTOVUE SOLIX OCTA",
+      "OPTOVUE IVUE80 OCT",
+      "OPTOVUE ISCAN OCT",
+      "OPTOVUE RTVUE100 OCT",
+      "MOVU Argos AS OCT",
+      "ENBIO Autoclave",
+      "W&H Autoclave"
+    ];
+
+    fetch("./resources/checklists.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        const container = document.getElementById("cardsContainer");
+        container.innerHTML = "";
+        KNOWN_DEVICES.forEach(dev => {
+          const matched = [];
+          Object.keys(data || {}).forEach(key => {
+            const entry = data[key];
+            if (entry && Array.isArray(entry.devices) && entry.devices.indexOf(dev) !== -1) {
+              matched.push({
+                code: entry.code || key,
+                title: entry.title || key,
+                docUrl: entry.docUrl || ""
+              });
+            }
+          });
+
+          const card = document.createElement("div");
+          card.className = "card";
+          const head = document.createElement("div");
+          head.className = "card-head";
+          head.innerHTML = `<span class="device-name">${dev}</span><span>عدد الـ SOPs: <b>${matched.length}</b></span>`;
+          card.appendChild(head);
+
+          if (matched.length === 0) {
+            const p = document.createElement("div");
+            p.className = "empty-note";
+            p.innerText = "لم تُضف SOPs لهذا الجهاز بعد في resources/checklists.json";
+            card.appendChild(p);
+          } else {
+            matched.forEach(s => {
+              const row = document.createElement("div");
+              row.className = "sop-row";
+              let actions = `<a class="link-blue" href="index.html">توثيق في النموذج</a>`;
+              if (s.docUrl) {
+                actions = `<a class="link-green" href="${s.docUrl}" target="_blank" rel="noopener noreferrer">فتح صفحة SOP</a> ` + actions;
+              }
+              row.innerHTML = `<span class="sop-meta">${s.code} — ${s.title}</span><div>${actions}</div>`;
+              card.appendChild(row);
+            });
+          }
+          container.appendChild(card);
+        });
+      })
+      .catch(() => {
+        document.getElementById("cardsContainer").innerHTML = "<div class='card'>تعذر قراءة ملف resources/checklists.json</div>";
+      });
+  </script>
+</body>
+</html>

@@ -259,6 +259,7 @@
       <p id="activeUserLabel">System Management & Documentation</p>
     </div>
     <div class="action-btns">
+      <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
       <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
       <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
@@ -351,8 +352,6 @@
                 <option value="تفكيك جهاز طبي">تفكيك جهاز طبي</option>
                 <option value="طلب صيانة">طلب صيانة</option>
                 <option value="صيانة طوارئ">صيانة طوارئ</option>
-                <option value="Optovue XR Avanti — System Data Collection & Verification">Optovue XR Avanti — System Data Collection & Verification</option>
-                <option value="Preventive Maintenance (PPM) – STERLINK FPS-15SP">Preventive Maintenance (PPM) – STERLINK FPS-15SP</option>
                 <option value="أخرى">أخرى...</option>
               </select>
             </div>
@@ -513,7 +512,13 @@
         </div>
 
         <div class="form-section">
-          <div class="section-title">إجراء التشغيل القياسي (SOP) والمرفقات والتقارير الفنية</div>
+          <div class="section-title" style="justify-content: space-between; flex-wrap: wrap;">
+            <span>إجراء التشغيل القياسي (SOP) والمرفقات والتقارير الفنية</span>
+            <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 20px; cursor: pointer;">
+              <input type="checkbox" id="bypassSopRequiredChk" checked onchange="toggleSopRequiredMode()" style="width: 15px; height: 15px; margin: 0; accent-color: #0e6027;">
+              <span>جعل SOP غير إلزامي مؤقتاً (لحين استكمال جميع الـ SOPs)</span>
+            </label>
+          </div>
 
           <div class="sop-reader-box">
             <div class="sop-reader-header">
@@ -628,6 +633,15 @@
     renderChecklistForTask();
   }
 
+  function isSopTemporarilyOptional() {
+    var chk = document.getElementById("bypassSopRequiredChk");
+    return chk ? Boolean(chk.checked) : true;
+  }
+
+  function toggleSopRequiredMode() {
+    renderChecklistForTask();
+  }
+
   function updateSopProgressHint(existingHintEl) {
     var hintEl = existingHintEl || document.getElementById("checklistSourceHint");
     var all = document.querySelectorAll(".tech-chk");
@@ -697,8 +711,10 @@
       var bodyDiv = document.createElement("div");
       bodyDiv.className = "sop-step-body";
 
+      var bypassReq = isSopTemporarilyOptional();
+      var isStepReq = Boolean(item.required) && !bypassReq;
       var strong = document.createElement("strong");
-      strong.innerText = "خطوة " + stepNum + ": " + stepTitle + (item.required ? " * (إلزامي)" : "");
+      strong.innerText = "خطوة " + stepNum + ": " + stepTitle + (isStepReq ? " * (إلزامي)" : (item.required ? " (إلزامي عند التفعيل)" : ""));
       bodyDiv.appendChild(strong);
 
       if (stepDetail) {
@@ -1611,7 +1627,7 @@
       }
     }
 
-    if (actionType !== "DELETE") {
+    if (actionType !== "DELETE" && !isSopTemporarilyOptional()) {
       var missingRequired = false;
       document.querySelectorAll(".tech-chk").forEach(function(cb) {
         if (cb.dataset.required === "true" && !cb.checked) missingRequired = true;
@@ -1699,6 +1715,8 @@
         ? "تم الحذف بنجاح!"
         : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + filesMsg;
       document.getElementById("medicalForm").reset();
+      var bypassEl = document.getElementById("bypassSopRequiredChk");
+      if (bypassEl) bypassEl.checked = true;
       renderSelectedFilesHint();
       document.getElementById("snAutofillNotice").classList.add("hidden");
       document.getElementById("snHistoryCard").classList.add("hidden");
