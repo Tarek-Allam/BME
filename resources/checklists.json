@@ -307,6 +307,9 @@
         "detail": "Verify all 7 items are saved on the clean USB drive, then safely eject the USB drive.",
         "required": true
       }
+    ],
+    "devices": [
+      "OPTOVUE XRAVANTI OCTA"
     ]
   },
   "Preventive Maintenance (PPM) – STERLINK FPS-15SP": {
@@ -351,6 +354,9 @@
         "detail": "Run vacuum calibration (VC) and two post-service calibration runs (P_chamber, P_vapor, PCT, Cartridge Barcode), attach/record calibration printouts, and record Final State for incoming service.",
         "required": true
       }
+    ],
+    "devices": [
+      "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer"
     ]
   },
   "أخرى": {
