@@ -442,6 +442,57 @@
             <label>اسم الجهاز الجديد:</label>
             <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
           </div>
+
+          <div id="deviceAccessoriesGroup" style="margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+              <strong style="color: #0a2540; font-size: 14px;">ملحقات الجهاز (الطابعة ومصدر التيار UPS والملحقات الإضافية)</strong>
+              <span style="font-size: 11.5px; color: #475569;">متاح لجميع أنواع المهام (اختياري)</span>
+            </div>
+
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+              <div style="font-weight: 700; font-size: 13px; color: #0052cc; margin-bottom: 8px;">1. الطابعة (Printer)</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>النوع (Type):</label>
+                  <input type="text" id="printerType" placeholder="مثال: Laser / Inkjet / Thermal">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>الموديل (Model):</label>
+                  <input type="text" id="printerModel" placeholder="مثال: HP LaserJet M404dn">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>الرقم المسلسل (S/N):</label>
+                  <input type="text" id="printerSerial" placeholder="أدخل S/N الطابعة">
+                </div>
+              </div>
+            </div>
+
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
+              <div style="font-weight: 700; font-size: 13px; color: #0052cc; margin-bottom: 8px;">2. مصدر التيار غير المنقطع (UPS)</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>النوع (Type / Capacity):</label>
+                  <input type="text" id="upsType" placeholder="مثال: Online / Line-Interactive 2kVA">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>الموديل (Model):</label>
+                  <input type="text" id="upsModel" placeholder="مثال: APC Smart-UPS 2200">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label>الرقم المسلسل (S/N):</label>
+                  <input type="text" id="upsSerial" placeholder="أدخل S/N وحدة UPS">
+                </div>
+              </div>
+            </div>
+
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: 700; font-size: 13px; color: #0052cc;">3. ملحقات إضافية (Additional Accessories)</span>
+                <button type="button" class="btn-mini" style="padding: 4px 10px; font-size: 12px;" onclick="addExtraAccessoryRow()">+ إضافة ملحق</button>
+              </div>
+              <div id="extraAccessoriesList"></div>
+            </div>
+          </div>
         </div>
 
         <div class="form-section">
@@ -990,6 +1041,8 @@
     if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
 
     renderEngineersUI();
+    resetAccessoriesFields();
+    toggleAccessoriesVisibility(document.getElementById("taskSelect").value);
     renderChecklistForTask();
     updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
 
@@ -1190,6 +1243,79 @@
     renderDeviceSopsPanel(deviceVal);
   }
 
+  function addExtraAccessoryRow(typeVal, modelVal, serialVal) {
+    var list = document.getElementById("extraAccessoriesList");
+    if (!list) return;
+    var row = document.createElement("div");
+    row.className = "extra-acc-row";
+    row.style.cssText = "display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:8px; align-items:end; margin-bottom:8px;";
+    row.innerHTML =
+      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">النوع (Type):</label><input type="text" class="acc-extra-type" placeholder="نوع الملحق (شاشة/حامل/كابل...)"></div>' +
+      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الموديل (Model):</label><input type="text" class="acc-extra-model" placeholder="الموديل"></div>' +
+      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الرقم المسلسل (S/N):</label><input type="text" class="acc-extra-serial" placeholder="الرقم المسلسل"></div>' +
+      '<button type="button" class="btn-mini" style="background:#da1e28; padding:8px 10px;" onclick="this.parentElement.remove()">حذف</button>';
+    if (typeVal) row.querySelector(".acc-extra-type").value = typeVal;
+    if (modelVal) row.querySelector(".acc-extra-model").value = modelVal;
+    if (serialVal) row.querySelector(".acc-extra-serial").value = serialVal;
+    list.appendChild(row);
+  }
+
+  function resetAccessoriesFields() {
+    ["printerType", "printerModel", "printerSerial", "upsType", "upsModel", "upsSerial"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    var list = document.getElementById("extraAccessoriesList");
+    if (list) {
+      list.innerHTML = "";
+      addExtraAccessoryRow();
+    }
+  }
+
+  function toggleAccessoriesVisibility(taskVal) {
+    var accGroup = document.getElementById("deviceAccessoriesGroup");
+    if (!accGroup) return;
+    accGroup.classList.remove("hidden");
+  }
+
+  function collectAccessoriesData() {
+    var printer = {
+      type: (document.getElementById("printerType")?.value || "").trim(),
+      model: (document.getElementById("printerModel")?.value || "").trim(),
+      serial: (document.getElementById("printerSerial")?.value || "").trim()
+    };
+    var ups = {
+      type: (document.getElementById("upsType")?.value || "").trim(),
+      model: (document.getElementById("upsModel")?.value || "").trim(),
+      serial: (document.getElementById("upsSerial")?.value || "").trim()
+    };
+    var extras = [];
+    document.querySelectorAll("#extraAccessoriesList .extra-acc-row").forEach(function(row) {
+      var t = (row.querySelector(".acc-extra-type")?.value || "").trim();
+      var m = (row.querySelector(".acc-extra-model")?.value || "").trim();
+      var s = (row.querySelector(".acc-extra-serial")?.value || "").trim();
+      if (t || m || s) extras.push({ type: t, model: m, serial: s });
+    });
+
+    var parts = [];
+    if (printer.type || printer.model || printer.serial) {
+      parts.push("الطابعة: النوع=" + (printer.type || "-") + " | الموديل=" + (printer.model || "-") + " | S/N=" + (printer.serial || "-"));
+    }
+    if (ups.type || ups.model || ups.serial) {
+      parts.push("UPS: النوع=" + (ups.type || "-") + " | الموديل=" + (ups.model || "-") + " | S/N=" + (ups.serial || "-"));
+    }
+    extras.forEach(function(ex, i) {
+      parts.push("ملحق إضافي (" + (i + 1) + "): النوع=" + (ex.type || "-") + " | الموديل=" + (ex.model || "-") + " | S/N=" + (ex.serial || "-"));
+    });
+
+    return {
+      printer: printer,
+      ups: ups,
+      additionalAccessories: extras,
+      summaryText: parts.length > 0 ? "[ملحقات الجهاز: " + parts.join(" ؛ ") + "]" : ""
+    };
+  }
+
   function onTaskTypeChanged() {
     var taskVal = document.getElementById("taskSelect").value;
     var demoGroup = document.getElementById("demoDatesGroup");
@@ -1201,6 +1327,7 @@
     if (taskVal === "تركيب جهاز ديمو") demoGroup.classList.remove("hidden");
     else demoGroup.classList.add("hidden");
 
+    toggleAccessoriesVisibility(taskVal);
     renderChecklistForTask();
   }
 
@@ -1694,6 +1821,11 @@
       if (taskVal.includes("تركيب جهاز ديمو")) {
         execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
       }
+      var accData = collectAccessoriesData();
+      if (accData.summaryText) {
+        execNotes = accData.summaryText + " " + execNotes;
+      }
+      payload.accessories = accData;
 
       var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
 
@@ -1727,6 +1859,8 @@
         ? "تم الحذف بنجاح!"
         : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + filesMsg;
       document.getElementById("medicalForm").reset();
+      resetAccessoriesFields();
+      toggleAccessoriesVisibility(document.getElementById("taskSelect").value);
       var bypassEl = document.getElementById("bypassSopRequiredChk");
       if (bypassEl) bypassEl.checked = true;
       renderSelectedFilesHint();

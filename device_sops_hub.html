@@ -70,34 +70,6 @@
       "W&H Autoclave"
     ];
 
-
-    const DEFAULT_DEVICE_SOPS = {
-      "OPTOVUE XRAVANTI OCTA": [
-        {
-          code: "SOP-OPT-001",
-          title: "Optovue XR Avanti — System Data Collection & Verification",
-          docUrl: "SOP-OPT-001.html"
-        }
-      ],
-      "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer": [
-        {
-          code: "SOP-FPS-PPM-001",
-          title: "Preventive Maintenance (PPM) – STERLINK FPS-15SP Low-Temperature Plasma Sterilizer",
-          docUrl: "PLASMA.html"
-        },
-        {
-          code: "SOP-FPS-STR-001",
-          title: "STERLOAD™ Cassette Receiving Inspection & Sterilization Verification — STERLINK™ FPS-15s Plus",
-          docUrl: "SOP-FPS-STR-001 — STERLOAD Cassette Receiving Inspection & Sterilization Verification.html"
-        },
-        {
-          code: "SI-FPS-PPM-12M-001",
-          title: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month Preventive Maintenance",
-          docUrl: "Service Instruction – Sterlink Plasmapp FPS‑15s Plus 12‑Month PPM.html"
-        }
-      ]
-    };
-
     function norm(s) {
       return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
@@ -128,18 +100,6 @@
                 });
               }
             }
-          }
-        });
-
-        const defaults = DEFAULT_DEVICE_SOPS[dev] || [];
-        defaults.forEach(item => {
-          if (!seenCodes[item.code]) {
-            seenCodes[item.code] = true;
-            matched.push({
-              code: item.code,
-              title: item.title,
-              docUrl: item.docUrl || ""
-            });
           }
         });
 
