@@ -633,7 +633,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzKbiN6aGhcVX10VgVprRB2ncst3_akNENO8x01oewnNHe-YHiHbgWESl_5prKG2qt-Tw/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz15AMoqyHJVRevRN_eqLu95pcID8-dwQU9Se2m42Kpggzc1b9-8BCL1PXckCs2xWdeUg/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -685,8 +685,6 @@
 
       const response = await fetch(API_ENDPOINT, {
         method: "POST",
-        redirect: "follow",
-        credentials: "omit",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payloadWithAuth)
       });
