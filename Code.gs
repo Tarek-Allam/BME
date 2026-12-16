@@ -42,11 +42,13 @@ function getUsersDatabase_() {
   cleanupLegacyNotionProps_();
   let stored = {};
   try {
+    const rawMedV2 = SCRIPT_PROPS.getProperty('MEDICAL_USERS_AUTH_V2');
     const rawAuth = SCRIPT_PROPS.getProperty('AUTH_USERS_JSON');
     const rawUsers = SCRIPT_PROPS.getProperty('USERS_DB_JSON');
+    const parsedMedV2 = rawMedV2 ? JSON.parse(rawMedV2) : {};
     const parsedAuth = rawAuth ? JSON.parse(rawAuth) : {};
     const parsedUsers = rawUsers ? JSON.parse(rawUsers) : {};
-    stored = Object.assign({}, parsedUsers || {}, parsedAuth || {});
+    stored = Object.assign({}, parsedUsers || {}, parsedAuth || {}, parsedMedV2 || {});
   } catch (_) {
     stored = {};
   }
@@ -65,6 +67,7 @@ function saveUsersDatabase_(db) {
   const serialized = JSON.stringify(db || {});
   SCRIPT_PROPS.setProperty('USERS_DB_JSON', serialized);
   SCRIPT_PROPS.setProperty('AUTH_USERS_JSON', serialized);
+  SCRIPT_PROPS.setProperty('MEDICAL_USERS_AUTH_V2', serialized);
 }
 
 function getEngineersList_() {
