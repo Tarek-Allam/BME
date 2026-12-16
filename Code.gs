@@ -87,7 +87,7 @@ function saveEngineersList_(list) {
  */
 function handleLogin_(req) {
   const usernameInput = String(req.username || req.user || '').trim();
-  const passwordInput = String(req.password || '').trim();
+  const passwordInput = String(req.password || req.pass || '').trim();
   const lookupKey = usernameInput.toLowerCase();
 
   if (!lookupKey) {
@@ -110,8 +110,8 @@ function handleLogin_(req) {
     };
   }
 
-  const expectedPass = String(record.password || '').trim();
-  if (expectedPass && passwordInput !== expectedPass) {
+  const expectedPass = String(record.password || record.pass || '').trim();
+  if (!expectedPass || passwordInput !== expectedPass) {
     return {
       ok: false,
       status: 'error',
@@ -120,7 +120,7 @@ function handleLogin_(req) {
   }
 
   const role = String(record.role || 'VIEWER').toUpperCase();
-  const displayName = record.displayName || usernameInput;
+  const displayName = record.displayName || record.label || usernameInput;
   const token = Utilities.base64EncodeWebSafe(lookupKey + '|' + role + '|' + Date.now());
   SCRIPT_PROPS.setProperty('TOKEN_' + lookupKey, token);
 
@@ -151,7 +151,8 @@ function resolveActorContext_(req) {
     let matchedKey = actorKey;
     if (!matched) {
       Object.keys(db).forEach(function(k) {
-        if (String(db[k].displayName || '').trim().toLowerCase() === actorKey) {
+        const lbl = String(db[k].displayName || db[k].label || '').trim().toLowerCase();
+        if (lbl === actorKey) {
           matched = db[k];
           matchedKey = k;
         }
@@ -162,7 +163,7 @@ function resolveActorContext_(req) {
       if (!token || !savedTok || savedTok === token) {
         return {
           email: matched.email || matchedKey,
-          name: matched.displayName || actorRaw,
+          name: matched.displayName || matched.label || actorRaw,
           role: String(matched.role || 'VIEWER').toUpperCase()
         };
       }
@@ -348,11 +349,13 @@ function handleSaveIntegrationConfig_(req) {
     const db = getUsersDatabase_();
     const existing = db[targetUser] || {
       displayName: req.targetUser.trim(),
+      label: req.targetUser.trim(),
       email: targetUser.indexOf('@') !== -1 ? targetUser : ''
     };
     existing.role = targetRole || existing.role || 'VIEWER';
     if (newPassword) {
       existing.password = newPassword;
+      if ('pass' in existing) existing.pass = newPassword;
     }
     db[targetUser] = existing;
     saveUsersDatabase_(db);
@@ -428,7 +431,7 @@ function handleFetchAll_() {
 
   try {
     const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText();
+    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
     const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(function(b) {
       return b.trim().startsWith('=== [ كود المهمة:');
     });
@@ -755,11 +758,17 @@ function syncDailyLogToSystem(req) {
       const parsed = parseLogEntry_(text, currentDate, serialMap, settings);
       if (!parsed) continue;
 
+      const targetSyncDate = String(req.syncDate || '').trim();
+      if (targetSyncDate && parsed.reportDate !== targetSyncDate) {
+        continue;
+      }
+
       const jobCode = `JOB-${parsed.reportDate}-${getNextJobSequence_()}`;
       const createdAt = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd HH:mm:ss');
 
       const formattedRecord = formatForArchiveSystem_(jobCode, createdAt, ctx.name, parsed);
-      archiveBody.appendParagraph(formattedRecord);
+      const addedPara = archiveBody.appendParagraph(formattedRecord);
+      addedPara.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
 
       item.appendText(` [تم الترحيل: ${jobCode}]`);
       syncedCount++;
@@ -793,7 +802,7 @@ function getRecentJobs_(limit) {
 
   try {
     const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText();
+    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
     const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(b => b.trim().startsWith('=== [ كود المهمة:'));
 
     return blocks.slice(-(limit || 30)).reverse().map(function(block) {
@@ -827,8 +836,15 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
   const bracketMatch = text.match(/^\[([^\]]+)\]\s*(.*)$/);
   if (!bracketMatch) return null;
 
-  const metaParts = bracketMatch[1].split('|').map(s => s.trim());
+  const rawMeta = bracketMatch[1].trim();
   let narrative = bracketMatch[2].trim();
+
+  if (!rawMeta || !narrative) {
+    return null;
+  }
+
+  const metaParts = rawMeta.split('|').map(s => s.trim()).filter(Boolean);
+  if (metaParts.length === 0) return null;
 
   let status = 'قيد التنفيذ';
   if (narrative.includes('✅')) {
@@ -842,7 +858,11 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
     narrative = narrative.replace(/⚠️/g, '').trim();
   }
 
-  const rawTaskType = metaParts[0] || 'مهمة فنية';
+  if (!narrative || narrative.length < 2) {
+    return null;
+  }
+
+  const rawTaskType = metaParts[0];
   const taskTypeMap = {
     'فحص': 'فحص جهاز طبي',
     'تجهيز': 'تجهيز جهاز طبي',
@@ -854,6 +874,11 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
     'مالية وعقود': 'إجراءات مالية وعقود',
     'تقييم أداء': 'متابعة وتقييم أداء'
   };
+
+  if (!taskTypeMap[rawTaskType] && metaParts.length < 2) {
+    return null;
+  }
+
   const taskType = taskTypeMap[rawTaskType] || rawTaskType;
 
   let serial = '-';

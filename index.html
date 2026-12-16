@@ -633,7 +633,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwhceljpanAGAS1Lwv5htebvBvXvpNF1Vw7QvrE99AwouPnVAIvskM46GwLoqVy34XffA/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbyV_5gVOv1Wf9w253KRQnqZxaEsARB6XlATbr2oM7IafTR2sjQq7f0u0T-Kt_BS9SYHvA/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -1026,8 +1026,8 @@
     var syncedAt = new Date().toLocaleString("ar-EG");
     var summaryMsg = (res && res.message) ? res.message : "تمت مزامنة السجل اليومي بنجاح.";
 
-    var boxHtml = "<div class='sn-history-card' style='border-color:#0e6027; background:#f2fbf6; margin-bottom:12px;'>" +
-      "<h4 style='color:#0e6027;'>نتيجة مزامنة السجل اليومي (" + syncedAt + ")</h4>" +
+    var boxHtml = "<div class='sn-history-card' dir='rtl' style='direction:rtl; text-align:right; border-color:#0e6027; background:#f2fbf6; margin-bottom:12px;'>" +
+      "<h4 style='color:#0e6027;'>نتيجة مزامنة السجل اليومي (<bdi dir='ltr'>" + syncedAt + "</bdi>)</h4>" +
       "<div style='margin-bottom:6px; font-weight:700; color:#0a2540;'>" + summaryMsg + "</div>";
 
     if (entries.length > 0) {
@@ -1042,12 +1042,12 @@
         var eng = row.engineer || row["المهندس / المسؤول"] || "";
         var st = row.status || row["الحالة"] || "";
         var note = row.notes || row.details || row["السجل السردي التفصيلي"] || "";
-        return "<div class='sn-history-item'>" +
-          "<b>" + (dt || "بدون تاريخ") + "</b> — <b>" + (cat || "سجل يومي") + "</b>" +
-          (st ? " [" + st + "]" : "") + "<br>" +
-          (loc ? "الجهة: " + loc + " | " : "") +
-          (eng ? "المهندس: " + eng : "") +
-          (note ? "<div style='color:#475569; margin-top:2px;'>" + note + "</div>" : "") +
+        return "<div class='sn-history-item' dir='rtl' style='direction:rtl; text-align:right; unicode-bidi:isolate;'>" +
+          "<bdi dir='auto'><b>" + (dt || "بدون تاريخ") + "</b></bdi> — <b>" + (cat || "سجل يومي") + "</b>" +
+          (st ? " [<bdi dir='auto'>" + st + "</bdi>]" : "") + "<br>" +
+          (loc ? "الجهة: <bdi dir='auto'>" + loc + "</bdi> | " : "") +
+          (eng ? "المهندس: <bdi dir='auto'>" + eng + "</bdi>" : "") +
+          (note ? "<div dir='auto' style='color:#475569; margin-top:2px; text-align:right;'>" + note + "</div>" : "") +
           "</div>";
       }).join("");
     } else {
