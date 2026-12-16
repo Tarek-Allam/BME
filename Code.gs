@@ -2,7 +2,7 @@ const SCRIPT_PROPS = PropertiesService.getScriptProperties();
 
 // المعرّفات الافتراضية للمستندات والمجلدات (يمكن تعديلها من واجهة الإعدادات بواسطة ADMIN)
 const DEFAULT_DAILY_LOG_DOC_ID = 'ضع_هنا_معرف_مستند_اليوميات';
-const DEFAULT_ARCHIVE_DOC_ID   = 'ضع_هنا_معرف_مستند_التوثيق';
+const DEFAULT_ARCHIVE_DOC_ID   = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
 const DEFAULT_DRIVE_FOLDER_ID  = '';
 
 // بيانات المستخدمين وكلمات المرور تُخزَّن وتُدار من ScriptProperties الخاصة بالملف (AUTH_USERS_JSON / USERS_DB_JSON)
@@ -335,7 +335,7 @@ function handleSaveIntegrationConfig_(req) {
 
   const currentSettings = getSanitizedSettings_();
   const dailyId = extractDocId_(req.dailyLogDocId || req.dailyLogSource || '') || currentSettings.dailyLogDocId;
-  const archiveId = extractDocId_(req.archiveDocId || '') || currentSettings.archiveDocId;
+  const archiveId = extractDocId_(req.archiveDocId || '') || currentSettings.archiveDocId || DEFAULT_ARCHIVE_DOC_ID;
   const folderId = extractDocId_(req.driveFolderId || '') || currentSettings.driveFolderId;
 
   if (dailyId) SCRIPT_PROPS.setProperty('DAILY_LOG_DOC_ID', dailyId);

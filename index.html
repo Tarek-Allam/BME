@@ -274,6 +274,10 @@
       <button type="button" class="btn-logout" onclick="toggleAdminSettings()">إغلاق</button>
     </div>
     <div class="form-group">
+      <label>رابط أو معرّف مستند التوثيق / البلاغات (Google Doc):</label>
+      <input type="text" id="archiveDocIdInput" value="1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk" placeholder="أدخل رابط مستند البلاغات أو معرّفه">
+    </div>
+    <div class="form-group">
       <label>معرف مجلد المرفقات في Google Drive (اختياري):</label>
       <input type="text" id="driveFolderIdInput" placeholder="اتركه فارغاً لاستخدام/إنشاء مجلد Biomedical_Service_Attachments تلقائياً">
     </div>
@@ -633,7 +637,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycby_egzWrRZYqs41TKbfSlt_1yY-qMpxb9yQHunJOo9ZxcrkCTLW9z0l0g_YAkA_RaxXTQ/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwx5EjA76crGHIo8Bkuy2T68BNFUiM6O_W_eqmW_vAEV2RdsqFDp7jbeIj0dIIevGM_rg/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -954,6 +958,7 @@
       alert("هذا الإجراء متاح لصلاحية ADMIN فقط.");
       return;
     }
+    var archiveDocVal = (document.getElementById("archiveDocIdInput")?.value || "").trim();
     var folderVal = (document.getElementById("driveFolderIdInput").value);
     var userVal = (document.getElementById("cfgTargetUser").value);
     var roleVal = (document.getElementById("cfgTargetRole").value);
@@ -965,6 +970,7 @@
       actionType: "SAVE_INTEGRATION_CONFIG",
       actorUser: currentUser,
       sessionToken: currentSessionToken,
+      archiveDocId: archiveDocVal,
       driveFolderId: folderVal,
       targetUser: userVal,
       targetRole: roleVal,
