@@ -1,998 +1,726 @@
-const SCRIPT_PROPS = PropertiesService.getScriptProperties();
+/**
+ * Biomedical Field Service Documentation Backend (Google Docs + Google Drive)
+ * v3.0 — Consolidated & Hardened
+ *
+ * Deployment: Bound to the archive Google Doc
+ *   Deploy as Web App: Execute as "Me", Who has access: "Anyone"
+ *
+ * ⚠️ SECURITY: No credentials are stored in source. Seed users once via
+ *    SETUP_SEED_USERS_ONCE_() in the Apps Script editor, then delete it.
+ */
 
-// المعرّفات الافتراضية للمستندات والمجلدات (يمكن تعديلها من واجهة الإعدادات بواسطة ADMIN)
-const DEFAULT_DAILY_LOG_DOC_ID = 'ضع_هنا_معرف_مستند_اليوميات';
-const DEFAULT_ARCHIVE_DOC_ID   = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
-const DEFAULT_DRIVE_FOLDER_ID  = '';
+// ─── Property keys ───────────────────────────────────────────────────────────
+var PROP_USERS         = "MEDICAL_USERS_AUTH_V2";
+var PROP_ENGINEERS     = "MEDICAL_ENGINEERS_LIST_V1";
+var PROP_COUNTER       = "MEDICAL_COUNTER_STABLE_PRO";
+var PROP_ATTACH_FOLDER = "MEDICAL_ATTACHMENTS_FOLDER_ID";
+var PROP_SESSIONS      = "MEDICAL_ACTIVE_SESSIONS_V1";
+var PROP_ALERT_RCpt    = "MEDICAL_ALERT_RECIPIENTS";
 
-// بيانات المستخدمين وكلمات المرور تُخزَّن وتُدار من ScriptProperties الخاصة بالملف (AUTH_USERS_JSON / USERS_DB_JSON)
-// ولا يتم تضمين أسماء مستخدمين أو كلمات مرور صريحة داخل الكود المصدري.
+// ─── Constants ───────────────────────────────────────────────────────────────
+var DEFAULT_ENGINEERS = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
+var ALLOWED_ROLES     = ["ADMIN", "ENGINEER", "VIEWER"];
+var SESSION_TTL_MS    = 24 * 60 * 60 * 1000; // 24h
+var PASSWORD_SALT     = "::BIOMED_SALT_2026::"; // change per deployment
+var BLOCK_DELIMITER   = "--------------------------------------------------";
 
-const DEFAULT_ENGINEERS = ['طارق علام', 'عمرو عباس', 'محمد ابراهيم', 'حسام طلعت'];
+// ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function createJsonResponse_(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
+function escapeRegex_(str) {
+  return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hashPassword_(plain) {
+  var raw = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    String(plain || "") + PASSWORD_SALT
+  );
+  return raw.map(function (b) {
+    return ("0" + (b & 0xFF).toString(16)).slice(-2);
+  }).join("");
+}
+
+function buildResponse(obj, callback) {
+  var json = JSON.stringify(obj);
+  if (callback) {
+    return ContentService.createTextOutput(callback + "(" + json + ")")
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function parseIncomingPayload_(e) {
-  if (!e) return {};
-  const params = e.parameter || {};
-  if (e.postData && e.postData.contents) {
-    const raw = String(e.postData.contents).trim();
-    if (raw) {
-      try {
-        return JSON.parse(raw);
-      } catch (_) {
-        if (params.payload) return JSON.parse(params.payload);
-        if (params.data) return JSON.parse(params.data);
-      }
-    }
-  }
-  if (params.payload) return JSON.parse(params.payload);
-  if (params.data) return JSON.parse(params.data);
-  return Object.assign({}, params);
+function getScriptProps_() { return PropertiesService.getScriptProperties(); }
+function getDocProps_()    { return PropertiesService.getDocumentProperties(); }
+
+// ─── User & session storage ──────────────────────────────────────────────────
+
+function getUsersMap() {
+  var raw = getScriptProps_().getProperty(PROP_USERS);
+  try { return JSON.parse(raw) || {}; } catch (e) { return {}; }
 }
 
-/**
- * تحميل قاعدة المستخدمين من ScriptProperties مع دمج المستخدمين الافتراضيين
- */
-function getUsersDatabase_() {
-  cleanupLegacyNotionProps_();
-  let stored = {};
-  try {
-    const rawMedV2 = SCRIPT_PROPS.getProperty('MEDICAL_USERS_AUTH_V2');
-    const rawAuth = SCRIPT_PROPS.getProperty('AUTH_USERS_JSON');
-    const rawUsers = SCRIPT_PROPS.getProperty('USERS_DB_JSON');
-    const parsedMedV2 = rawMedV2 ? JSON.parse(rawMedV2) : {};
-    const parsedAuth = rawAuth ? JSON.parse(rawAuth) : {};
-    const parsedUsers = rawUsers ? JSON.parse(rawUsers) : {};
-    stored = Object.assign({}, parsedUsers || {}, parsedAuth || {}, parsedMedV2 || {});
-  } catch (_) {
-    stored = {};
-  }
+function saveUsersMap(map) {
+  getScriptProps_().setProperty(PROP_USERS, JSON.stringify(map));
+}
 
-  const db = {};
-  Object.keys(stored || {}).forEach(function(k) {
-    const key = String(k || '').trim().toLowerCase();
-    if (key && stored[k]) {
-      db[key] = Object.assign({}, stored[k]);
+function getSessionsMap() {
+  var raw = getScriptProps_().getProperty(PROP_SESSIONS);
+  try { return JSON.parse(raw) || {}; } catch (e) { return {}; }
+}
+
+function saveSessionsMap(map) {
+  getScriptProps_().setProperty(PROP_SESSIONS, JSON.stringify(map));
+}
+
+function issueSessionToken(username) {
+  var sessions = getSessionsMap();
+  var nowMs = new Date().getTime();
+  Object.keys(sessions).forEach(function (tok) {
+    if (!sessions[tok] || (nowMs - (sessions[tok].createdAt || 0)) > SESSION_TTL_MS) {
+      delete sessions[tok];
     }
   });
-  return db;
+  var token = Utilities.getUuid();
+  sessions[token] = { user: username, createdAt: nowMs };
+  saveSessionsMap(sessions);
+  return token;
 }
 
-function saveUsersDatabase_(db) {
-  const serialized = JSON.stringify(db || {});
-  SCRIPT_PROPS.setProperty('USERS_DB_JSON', serialized);
-  SCRIPT_PROPS.setProperty('AUTH_USERS_JSON', serialized);
-  SCRIPT_PROPS.setProperty('MEDICAL_USERS_AUTH_V2', serialized);
+function verifySession(username, token) {
+  if (!username || !token) return false;
+  var sessions = getSessionsMap();
+  var rec = sessions[token];
+  if (!rec || rec.user !== username) return false;
+  var nowMs = new Date().getTime();
+  if ((nowMs - (rec.createdAt || 0)) > SESSION_TTL_MS) {
+    delete sessions[token];
+    saveSessionsMap(sessions);
+    return false;
+  }
+  return true;
 }
 
-function getEngineersList_() {
+function revokeSession(token) {
+  var sessions = getSessionsMap();
+  if (sessions[token]) {
+    delete sessions[token];
+    saveSessionsMap(sessions);
+  }
+}
+
+// ─── Engineer list storage ───────────────────────────────────────────────────
+
+function getEngineersList() {
+  var raw = getDocProps_().getProperty(PROP_ENGINEERS);
   try {
-    const raw = SCRIPT_PROPS.getProperty('ENGINEERS_LIST_JSON');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch (_) {}
+    var parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch (e) {}
   return DEFAULT_ENGINEERS.slice();
 }
 
-function saveEngineersList_(list) {
-  SCRIPT_PROPS.setProperty('ENGINEERS_LIST_JSON', JSON.stringify(list));
+function saveEngineersList(list) {
+  var clean = [];
+  var seen = {};
+  (list || []).forEach(function (name) {
+    var trimmed = (name || "").toString().trim();
+    if (trimmed && !seen[trimmed.toLowerCase()]) {
+      seen[trimmed.toLowerCase()] = true;
+      clean.push(trimmed);
+    }
+  });
+  getDocProps_().setProperty(PROP_ENGINEERS, JSON.stringify(clean));
+  return clean;
 }
 
+// ─── One-time seeding (run from editor, then delete) ─────────────────────────
+
 /**
- * التحقق من تسجيل الدخول وإرجاع البنية المتوافقة مع index.html (status: 'success', token, user, role, engineers)
+ * RUN ONCE from the Apps Script editor to seed users.
+ * Replace the plaintext passwords below BEFORE running, then delete this function.
  */
-function handleLogin_(req) {
-  const usernameInput = String(req.username || req.user || '').trim();
-  const passwordInput = String(req.password || req.pass || '').trim();
-  const lookupKey = usernameInput.toLowerCase();
-
-  if (!lookupKey) {
-    return {
-      ok: false,
-      status: 'error',
-      message: 'يرجى إدخال اسم المستخدم وكلمة المرور.'
-    };
+function SETUP_SEED_USERS_ONCE_() {
+  var props = getScriptProps_();
+  if (props.getProperty(PROP_USERS)) {
+    Logger.log("Users already seeded — aborting.");
+    return;
   }
+  var seeded = {
+    "Tarek":   { passHash: hashPassword_("CHANGE_ME_ADMIN"),    role: "ADMIN",    label: "Eng. Tarek Allam (Admin)" },
+    "EngTeam": { passHash: hashPassword_("CHANGE_ME_ENGINEER"), role: "ENGINEER", label: "Field Engineering Team" },
+    "Viewer":  { passHash: hashPassword_("CHANGE_ME_VIEWER"),   role: "VIEWER",   label: "Read-Only Viewer" }
+  };
+  props.setProperty(PROP_USERS, JSON.stringify(seeded));
+  Logger.log("Users seeded. Delete SETUP_SEED_USERS_ONCE_() now.");
+}
 
-  const db = getUsersDatabase_();
-  const record = db[lookupKey];
-
-  // إذا كان المستخدم غير مسجل نهائياً في قاعدة البيانات
-  if (!record) {
-    return {
-      ok: false,
-      status: 'error',
-      message: 'اسم المستخدم أو كلمة السر غير صحيحة!'
-    };
+function ensureEngineersSeeded_() {
+  if (!getDocProps_().getProperty(PROP_ENGINEERS)) {
+    getDocProps_().setProperty(PROP_ENGINEERS, JSON.stringify(DEFAULT_ENGINEERS));
   }
+}
 
-  const expectedPass = String(record.password || record.pass || '').trim();
-  if (!expectedPass || passwordInput !== expectedPass) {
-    return {
-      ok: false,
-      status: 'error',
-      message: 'اسم المستخدم أو كلمة السر غير صحيحة!'
-    };
+// ─── Document parsing ────────────────────────────────────────────────────────
+
+function applyRtlToBody(body) {
+  var numChildren = body.getNumChildren();
+  for (var i = 0; i < numChildren; i++) {
+    var child = body.getChild(i);
+    if (child.getType() === DocumentApp.ElementType.PARAGRAPH) {
+      child.asParagraph().setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+    }
   }
+}
 
-  const role = String(record.role || 'VIEWER').toUpperCase();
-  const displayName = record.displayName || record.label || usernameInput;
-  const token = Utilities.base64EncodeWebSafe(lookupKey + '|' + role + '|' + Date.now());
-  SCRIPT_PROPS.setProperty('TOKEN_' + lookupKey, token);
+function extractLineField_(blockText, regex) {
+  // Match a single line (stops at newline) — avoids greedy multi-line capture.
+  var match = blockText.match(regex);
+  return (match && match[1]) ? match[1].trim() : "";
+}
+
+function parseAllBlocksFromDoc(body) {
+  var text = body.getText();
+  var blocks = text.split(BLOCK_DELIMITER);
+  var casesMap = {};
+  var clientsSet = {};
+  var serialsSet = {};
+
+  blocks.forEach(function (block) {
+    var idMatch = block.match(/(?:JOB|M)-[\d-]+/);
+    if (!idMatch) return;
+    var id = idMatch[0];
+    if (casesMap[id]) return;
+
+    var deviceRaw = extractLineField_(block, /(?:•|-)\s*نوع الجهاز:\s*([^\n|]*)/);
+    var clientVal = extractLineField_(block, /(?:•|-)\s*الجهة(?:\s*المراد\s*تنفيذ\s*المهمة\s*بها)?:\s*([^\n]*)/);
+    var serialVal = extractLineField_(block, /S\/N:\s*([^\n|]*)/);
+    var notesVal  = extractLineField_(block, /(?:•|-)\s*تفاصيل التنفيذ:\s*([^\n]*)/);
+    var attachVal = extractLineField_(block, /(?:•|-)\s*المرفقات والملفات:\s*([^\n]*)/);
+    var auditVal  = extractLineField_(block, /(?:•|-)\s*سجل التعديلات:\s*([^\n]*)/);
+
+    var demoMatch = notesVal.match(/\[فترة الديمو من\s*(\d{4}-\d{2}-\d{2})\s*إلى\s*(\d{4}-\d{2}-\d{2})\]/);
+
+    if (clientVal && clientVal !== "غير مسجلة") clientsSet[clientVal] = true;
+    if (serialVal && serialVal !== "غير مسجل")  serialsSet[serialVal] = true;
+
+    casesMap[id] = {
+      task:         extractLineField_(block, /(?:•|-)\s*نوع المهمة:\s*([^\n]*)/),
+      status:       extractLineField_(block, /(?:•|-)\s*حالة المهمة:\s*([^\n]*)/) || "تم الانتهاء بنجاح",
+      location:     clientVal,
+      device:       deviceRaw,
+      serial:       serialVal,
+      reporter:     extractLineField_(block, /(?:•|-)\s*القائم بالإبلاغ:\s*([^\n]*)/),
+      manager:      extractLineField_(block, /(?:•|-)\s*المهندس المسؤول:\s*([^\n]*)/),
+      engineer:     extractLineField_(block, /(?:•|-)\s*المهندس المكلف:\s*([^\n]*)/),
+      reportDate:   extractLineField_(block, /(?:•|-)\s*توقيت الإبلاغ:\s*([^\n(]*)/),
+      reportTime:   extractLineField_(block, /\(الساعة\s*([^)]*)\)/),
+      endDate:      extractLineField_(block, /تاريخ الانتهاء:\s*([^\n]*)/),
+      demoStartDate: demoMatch ? demoMatch[1] : "",
+      demoEndDate:   demoMatch ? demoMatch[2] : "",
+      notes:        notesVal,
+      results:      extractLineField_(block, /(?:•|-)\s*النتائج والتقييم:\s*([^\n]*)/),
+      errors:       extractLineField_(block, /(?:•|-)\s*الأخطاء والملاحظات:\s*([^\n]*)/),
+      attachments:  attachVal,
+      auditLog:     auditVal
+    };
+  });
 
   return {
-    ok: true,
-    status: 'success',
-    user: displayName,
-    username: lookupKey,
-    role: role,
-    token: token,
-    engineers: getEngineersList_(),
-    message: 'تم تسجيل الدخول بنجاح.'
+    casesMap:   casesMap,
+    clientsList: Object.keys(clientsSet).sort(),
+    serialsList: Object.keys(serialsSet).sort()
   };
 }
 
-/**
- * التحقق من صلاحية الجلسة المرسلة من الواجهة أو من جلسة Google النشطة
- */
-function resolveActorContext_(req) {
-  const actorRaw = String((req && (req.actorUser || req.username || req.user)) || '').trim();
-  const actorKey = actorRaw.toLowerCase();
-  const token = String((req && req.sessionToken) || '').trim();
-  const db = getUsersDatabase_();
+// ─── Drive attachments ───────────────────────────────────────────────────────
 
-  if (actorKey) {
-    // مطابقة بالـ key أو بالـ displayName
-    let matched = db[actorKey];
-    let matchedKey = actorKey;
-    if (!matched) {
-      Object.keys(db).forEach(function(k) {
-        const lbl = String(db[k].displayName || db[k].label || '').trim().toLowerCase();
-        if (lbl === actorKey) {
-          matched = db[k];
-          matchedKey = k;
-        }
-      });
+function getOrCreateAttachmentsRootFolder() {
+  var props = getScriptProps_();
+  var savedId = props.getProperty(PROP_ATTACH_FOLDER);
+  if (savedId) {
+    try { return DriveApp.getFolderById(savedId); } catch (e) {}
+  }
+  var iter = DriveApp.getFoldersByName("Biomedical_Service_Attachments");
+  var folder = iter.hasNext() ? iter.next() : DriveApp.createFolder("Biomedical_Service_Attachments");
+  props.setProperty(PROP_ATTACH_FOLDER, folder.getId());
+  return folder;
+}
+
+/**
+ * Save attachments. On UPDATE, pass existingFolderUrl to reuse the folder
+ * instead of creating a duplicate.
+ */
+function saveAttachmentsToDrive(taskId, locationStr, attachments, existingFolderUrl) {
+  if (!attachments || !Array.isArray(attachments) || attachments.length === 0) {
+    return { folderUrl: existingFolderUrl || "", files: [] };
+  }
+
+  var jobFolder = null;
+  if (existingFolderUrl) {
+    var fm = existingFolderUrl.match(/\/folders\/([a-zA-Z0-9-_]+)/);
+    if (fm) {
+      try { jobFolder = DriveApp.getFolderById(fm[1]); } catch (e) {}
     }
-    if (matched) {
-      const savedTok = SCRIPT_PROPS.getProperty('TOKEN_' + matchedKey);
-      if (!token || !savedTok || savedTok === token) {
-        return {
-          email: matched.email || matchedKey,
-          name: matched.displayName || matched.label || actorRaw,
-          role: String(matched.role || 'VIEWER').toUpperCase()
-        };
+  }
+  if (!jobFolder) {
+    var rootFolder = getOrCreateAttachmentsRootFolder();
+    var safeJobName = (taskId + "_" + (locationStr || "Report"))
+      .replace(/[\\/:*?"<>|]/g, "_").substring(0, 80);
+    jobFolder = rootFolder.createFolder(safeJobName);
+  }
+
+  var savedFiles = [];
+  attachments.forEach(function (att, idx) {
+    if (!att || !att.base64) return;
+    try {
+      var cleanBase64 = att.base64.indexOf(",") !== -1 ? att.base64.split(",")[1] : att.base64;
+      var bytes = Utilities.base64Decode(cleanBase64);
+      var mimeType = att.mimeType || "application/octet-stream";
+      var fileName = att.name
+        ? (taskId + "_" + (idx + 1) + "_" + att.name)
+        : (taskId + "_file_" + (idx + 1));
+      var blob = Utilities.newBlob(bytes, mimeType, fileName);
+      var file = jobFolder.createFile(blob);
+      savedFiles.push({ name: file.getName(), url: file.getUrl() });
+    } catch (err) {
+      savedFiles.push({ name: (att.name || ("file_" + (idx + 1))) + " (فشل الرفع)", url: "" });
+    }
+  });
+
+  return { folderUrl: jobFolder.getUrl(), files: savedFiles };
+}
+
+// ─── Analytics & audit helpers ───────────────────────────────────────────────
+
+function buildAnalyticalSummaryLine(existingCasesMap, taskId, serialStr, taskStatus, endDateStr) {
+  var cleanSn = (serialStr || "").trim().toLowerCase();
+  var priorCount = 0, priorErrors = 0, lastVisitDate = "";
+
+  if (cleanSn && cleanSn !== "غير مسجل") {
+    Object.keys(existingCasesMap).forEach(function (id) {
+      if (id === taskId) return;
+      var rec = existingCasesMap[id];
+      if (rec && rec.serial && rec.serial.trim().toLowerCase() === cleanSn) {
+        priorCount++;
+        if (rec.errors && rec.errors !== "لا توجد أخطاء" && rec.errors.trim() !== "") priorErrors++;
+        if (rec.reportDate && rec.reportDate > lastVisitDate) lastVisitDate = rec.reportDate;
       }
+    });
+  }
+
+  var repeatFlag = priorCount >= 2
+    ? "تنبيه: جهاز متكرر (" + priorCount + " زيارات سابقة)"
+    : priorCount === 1 ? "زيارة سابقة واحدة" : "أول سجل لهذا الرقم التسلسلي";
+  var faultFlag = priorErrors > 0 ? ("أخطاء سابقة: " + priorErrors) : "بدون أخطاء سابقة";
+  var lastVisitPart = lastVisitDate ? (" | آخر زيارة: " + lastVisitDate) : "";
+  var statusNote = (taskStatus !== "تم الانتهاء بنجاح" && endDateStr)
+    ? (" | متابعة حتى: " + endDateStr) : "";
+
+  return repeatFlag + " | " + faultFlag + lastVisitPart + statusNote;
+}
+
+function buildAuditEntry(prevRecord, newStatus, newEngineer, actorUser, timeStampStr) {
+  var prevAudit = (prevRecord && prevRecord.auditLog && prevRecord.auditLog !== "لا توجد تعديلات سابقة")
+    ? prevRecord.auditLog : "";
+  var changes = [];
+  if (prevRecord) {
+    if (prevRecord.status !== newStatus) {
+      changes.push("الحالة: " + (prevRecord.status || "") + " -> " + newStatus);
+    }
+    if ((prevRecord.engineer || "") !== (newEngineer || "")) {
+      changes.push("المكلف: " + (prevRecord.engineer || "") + " -> " + (newEngineer || ""));
     }
   }
-
-  const activeEmail = (Session.getActiveUser().getEmail() || '').trim().toLowerCase();
-  if (activeEmail && db[activeEmail]) {
-    return {
-      email: activeEmail,
-      name: db[activeEmail].displayName || activeEmail.split('@')[0],
-      role: String(db[activeEmail].role || 'VIEWER').toUpperCase()
-    };
-  }
-
-  return {
-    email: activeEmail,
-    name: actorRaw || (activeEmail ? activeEmail.split('@')[0] : 'مستخدم'),
-    role: 'VIEWER'
-  };
+  var detailPart = changes.length > 0 ? (" (" + changes.join("، ") + ")") : " (تحديث بيانات)";
+  var entry = "[" + timeStampStr + " بواسطة " + actorUser + "]" + detailPart;
+  return prevAudit ? (prevAudit + " ; " + entry) : entry;
 }
 
-function assertAdmin_(req) {
-  const ctx = resolveActorContext_(req);
-  if (ctx.role !== 'ADMIN') {
-    throw new Error('غير مسموح: هذه الصلاحية متاحة لمدير النظام (ADMIN) فقط.');
-  }
-  return ctx;
-}
-
-/**
- * الموجه الرئيسي لجميع طلبات index.html
- */
-function dispatchApiAction_(payload) {
-  const req = payload || {};
-  const action = String(req.actionType || req.action || '').trim().toUpperCase();
-
-  if (action === 'LOGIN') {
-    return handleLogin_(req);
-  }
-
-  if (!action || action === 'BOOTSTRAP' || action === 'GET_BOOTSTRAP') {
-    return getSystemBootstrap(req);
-  }
-
-  if (action === 'FETCH_ALL' || action === 'GET_JOBS' || action === 'LIST_JOBS') {
-    return handleFetchAll_();
-  }
-
-  if (action === 'NEW' || action === 'CREATE_JOB' || action === 'ADD_JOB') {
-    return handleCreateOrUpdateCase_('NEW', req);
-  }
-
-  if (action === 'UPDATE' || action === 'UPDATE_JOB') {
-    assertAdmin_(req);
-    return handleCreateOrUpdateCase_('UPDATE', req);
-  }
-
-  if (action === 'DELETE' || action === 'DELETE_JOB') {
-    assertAdmin_(req);
-    return handleDeleteCase_(req);
-  }
-
-  if (action === 'SAVE_INTEGRATION_CONFIG' || action === 'SAVE_SETTINGS' || action === 'UPDATE_SETTINGS') {
-    return handleSaveIntegrationConfig_(req);
-  }
-
-  if (action === 'SYNC_DAILY_LOG' || action === 'SYNC_LOG') {
-    return syncDailyLogToSystem(req);
-  }
-
-  if (action === 'SYNC_DOCUMENTS') {
-    return syncDailyLogToSystem(req);
-  }
-
-  if (action === 'ADD_ENGINEER') {
-    assertAdmin_(req);
-    const name = String(req.engineerName || '').trim();
-    if (!name) throw new Error('يرجى إدخال اسم المهندس.');
-    const list = getEngineersList_();
-    if (list.indexOf(name) === -1) {
-      list.push(name);
-      saveEngineersList_(list);
-    }
-    return {
-      ok: true,
-      status: 'success',
-      engineers: list,
-      message: 'تمت إضافة المهندس (' + name + ') بنجاح.'
-    };
-  }
-
-  if (action === 'REMOVE_ENGINEER') {
-    assertAdmin_(req);
-    const name = String(req.engineerName || '').trim();
-    const list = getEngineersList_().filter(function(item) { return item !== name; });
-    saveEngineersList_(list);
-    return {
-      ok: true,
-      status: 'success',
-      engineers: list,
-      message: 'تمت إزالة المهندس (' + name + ') بنجاح.'
-    };
-  }
-
-  if (action === 'RESET_COUNTER') {
-    assertAdmin_(req);
-    SCRIPT_PROPS.setProperty('JOB_SEQUENCE_COUNTER', '1000');
-    return {
-      ok: true,
-      status: 'success',
-      message: 'تم تصفير عداد الترقيم ليبدأ من 1000 بنجاح.'
-    };
-  }
-
-  throw new Error('إجراء غير معروف في الخادم: ' + action);
-}
+// ─── Request handling ────────────────────────────────────────────────────────
 
 function doGet(e) {
-  cleanupLegacyNotionProps_();
-  const params = (e && e.parameter) ? e.parameter : {};
-  if (params.format === 'json' || params.action || params.actionType) {
-    try {
-      const data = dispatchApiAction_(params);
-      return createJsonResponse_(data);
-    } catch (err) {
-      return createJsonResponse_({
-        ok: false,
-        status: 'error',
-        message: err && err.message ? err.message : String(err)
-      });
-    }
-  }
+  var params = (e && e.parameter) ? e.parameter : {};
+  var callback = params.callback || null;
 
-  return HtmlService.createTemplateFromFile('index')
-    .evaluate()
-    .setTitle('نظام التوثيق والمهام الهندسية')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  if (!params.actionType && !params.payload && !params.username && !params.actorUser) {
+    return buildResponse({
+      status: "success",
+      service: "Biomedical Field Service Backend",
+      version: "3.0",
+      online: true
+    }, callback);
+  }
+  return handleAllRequests(e);
 }
 
 function doPost(e) {
-  try {
-    cleanupLegacyNotionProps_();
-    const payload = parseIncomingPayload_(e);
-    const result = dispatchApiAction_(payload);
-    if (result && typeof result === 'object' && !result.status) {
-      result.status = result.ok === false ? 'error' : 'success';
-    }
-    return createJsonResponse_(result);
-  } catch (err) {
-    return createJsonResponse_({
-      ok: false,
-      status: 'error',
-      message: err && err.message ? err.message : String(err)
-    });
-  }
+  return handleAllRequests(e);
 }
 
-/**
- * حفظ إعدادات التكامل والمستخدمين وكلمات المرور ومصادر المستندات (ADMIN فقط)
- */
-function handleSaveIntegrationConfig_(req) {
-  const ctx = assertAdmin_(req);
-  cleanupLegacyNotionProps_();
-
-  const currentSettings = getSanitizedSettings_();
-  const dailyId = extractDocId_(req.dailyLogDocId || req.dailyLogSource || '') || currentSettings.dailyLogDocId;
-  const archiveId = extractDocId_(req.archiveDocId || '') || currentSettings.archiveDocId || DEFAULT_ARCHIVE_DOC_ID;
-  const folderId = extractDocId_(req.driveFolderId || '') || currentSettings.driveFolderId;
-
-  if (dailyId) SCRIPT_PROPS.setProperty('DAILY_LOG_DOC_ID', dailyId);
-  if (archiveId) SCRIPT_PROPS.setProperty('ARCHIVE_DOC_ID', archiveId);
-  if (folderId) SCRIPT_PROPS.setProperty('DRIVE_FOLDER_ID', folderId);
-  if (req.dailyLogSource) SCRIPT_PROPS.setProperty('DAILY_LOG_SOURCE_NAME', stripNotionWord_(String(req.dailyLogSource)));
-  if (req.dailyLogSyncDate) SCRIPT_PROPS.setProperty('DAILY_LOG_SYNC_DATE', String(req.dailyLogSyncDate).trim());
-
-  const targetUser = String(req.targetUser || '').trim().toLowerCase();
-  const targetRole = String(req.targetRole || 'VIEWER').trim().toUpperCase();
-  const newPassword = String(req.newPassword || '').trim();
-
-  if (targetUser) {
-    const db = getUsersDatabase_();
-    const existing = db[targetUser] || {
-      displayName: req.targetUser.trim(),
-      label: req.targetUser.trim(),
-      email: targetUser.indexOf('@') !== -1 ? targetUser : ''
-    };
-    existing.role = targetRole || existing.role || 'VIEWER';
-    if (newPassword) {
-      existing.password = newPassword;
-      if ('pass' in existing) existing.pass = newPassword;
-    }
-    db[targetUser] = existing;
-    saveUsersDatabase_(db);
-  }
-
-  return {
-    ok: true,
-    status: 'success',
-    message: 'تم حفظ الإعدادات والصلاحيات في ScriptProperties بنجاح بواسطة ' + ctx.name + '.'
-  };
-}
-
-function getSystemBootstrap(req) {
-  const ctx = resolveActorContext_(req);
-  const isAdmin = ctx.role === 'ADMIN';
-  const settings = getSanitizedSettings_();
-  const recentJobs = getRecentJobs_(30);
-
-  return {
-    ok: true,
-    status: 'success',
-    user: {
-      name: ctx.name,
-      email: ctx.email,
-      role: ctx.role,
-      isAdmin: isAdmin
-    },
-    engineers: getEngineersList_(),
-    docAccess: isAdmin ? {
-      canViewDocument: true,
-      canSyncDocuments: true,
-      dailyLogDocId: settings.dailyLogDocId,
-      archiveDocId: settings.archiveDocId,
-      dailyLogDocUrl: settings.dailyLogDocId ? `https://docs.google.com/document/d/${settings.dailyLogDocId}/edit` : '',
-      archiveDocUrl: settings.archiveDocId ? `https://docs.google.com/document/d/${settings.archiveDocId}/edit` : ''
-    } : {
-      canViewDocument: false,
-      canSyncDocuments: false,
-      dailyLogDocId: '',
-      archiveDocId: '',
-      dailyLogDocUrl: '',
-      archiveDocUrl: ''
-    },
-    settings: {
-      defaultEngineer: settings.defaultEngineer,
-      defaultReporter: settings.defaultReporter,
-      autoSyncEnabled: isAdmin ? settings.autoSyncEnabled : false
-    },
-    jobs: recentJobs
-  };
-}
-
-/**
- * جلب كافة البلاغات بصيغة casesMap + clientsList + serialsList المطلوبة في index.html
- */
-function handleFetchAll_() {
-  const settings = getSanitizedSettings_();
-  const engineers = getEngineersList_();
-  const casesMap = {};
-  const clientsSet = {};
-  const serialsSet = {};
-
-  if (!settings.archiveDocId) {
-    return {
-      ok: true,
-      status: 'success',
-      casesMap: casesMap,
-      clientsList: [],
-      serialsList: [],
-      engineers: engineers
-    };
-  }
+function handleAllRequests(e) {
+  var params = (e && e.parameter) ? e.parameter : {};
+  var callback = params.callback || null;
 
   try {
-    const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
-    const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(function(b) {
-      return b.trim().startsWith('=== [ كود المهمة:');
-    });
+    ensureEngineersSeeded_();
 
-    blocks.forEach(function(block) {
-      const parsed = parseArchiveBlock_(block);
-      if (!parsed || !parsed.id) return;
-      casesMap[parsed.id] = parsed;
-      if (parsed.location && parsed.location !== 'غير مسجلة' && parsed.location !== 'غير محدد') {
-        clientsSet[parsed.location] = true;
+    var doc = DocumentApp.getActiveDocument();
+    var body = doc.getBody();
+    var docProps = getDocProps_();
+    var scriptProps = getScriptProps_();
+
+    var data = {};
+    if (e && e.postData && e.postData.contents) {
+      try { data = JSON.parse(e.postData.contents); } catch (err) {}
+    } else if (params.payload) {
+      try { data = JSON.parse(decodeURIComponent(params.payload)); }
+      catch (err) { try { data = JSON.parse(params.payload); } catch (e2) {} }
+    }
+
+    var actionType = params.actionType || data.actionType || "";
+    var taskId     = params.taskId || data.taskId || "";
+    var usersMap   = getUsersMap();
+
+    // ── LOGIN (no session required) ──
+    if (actionType === "LOGIN") {
+      var user = (params.username || data.username || "").trim();
+      var pass = (params.password || data.password || "").trim();
+      var account = usersMap[user];
+
+      if (account && account.passHash && hashPassword_(pass) === account.passHash) {
+        var token = issueSessionToken(user);
+        return buildResponse({
+          status: "success",
+          token: token,
+          user: user,
+          role: account.role,
+          label: account.label,
+          engineers: getEngineersList()
+        }, callback);
       }
-      if (parsed.serial && parsed.serial !== '-' && parsed.serial !== 'غير مسجل') {
-        serialsSet[parsed.serial] = true;
+      return buildResponse({
+        status: "error",
+        message: "خطأ: اسم المستخدم أو كلمة السر غير صحيحة!"
+      }, callback);
+    }
+
+    // ── Session check for everything else ──
+    var actorUser = (params.actorUser || data.actorUser || "").trim();
+    var tokenIn   = (params.sessionToken || data.sessionToken || "").trim();
+
+    if (!verifySession(actorUser, tokenIn)) {
+      return buildResponse({
+        status: "error",
+        message: "انتهت صلاحية الجلسة أو الرمز غير صالح. يرجى تسجيل الدخول مرة أخرى."
+      }, callback);
+    }
+
+    var actorAccount = usersMap[actorUser];
+    var isAdmin  = actorAccount && actorAccount.role === "ADMIN";
+    var canWrite = isAdmin || (actorAccount && actorAccount.role === "ENGINEER");
+
+    // ── LOGOUT ──
+    if (actionType === "LOGOUT") {
+      revokeSession(tokenIn);
+      return buildResponse({ status: "success", message: "تم تسجيل الخروج." }, callback);
+    }
+
+    // ── FETCH_ALL ──
+    if (!actionType || actionType === "FETCH_ALL") {
+      var parsed = parseAllBlocksFromDoc(body);
+      return buildResponse({
+        status: "success",
+        casesMap: parsed.casesMap,
+        clientsList: parsed.clientsList,
+        serialsList: parsed.serialsList,
+        engineers: getEngineersList()
+      }, callback);
+    }
+
+    // ── SAVE_INTEGRATION_CONFIG ──
+    if (actionType === "SAVE_INTEGRATION_CONFIG") {
+      if (!isAdmin) {
+        return buildResponse({ status: "error", message: "صلاحية الإعدادات مقتصرة على Admin فقط." }, callback);
       }
-    });
-  } catch (e) {
-    // إرجاع مصفوفات فارغة بدلاً من كسر الواجهة إذا لم يُضبط معرف المستند بعد
-  }
-
-  return {
-    ok: true,
-    status: 'success',
-    casesMap: casesMap,
-    clientsList: Object.keys(clientsSet),
-    serialsList: Object.keys(serialsSet),
-    engineers: engineers
-  };
-}
-
-function parseArchiveBlock_(block) {
-  const codeMatch = block.match(/كود المهمة:\s*([^\]]+)\]/);
-  if (!codeMatch) return null;
-  const id = codeMatch[1].trim();
-
-  const typeMatch = block.match(/- نوع المهمة:\s*(.+)/);
-  const statusMatch = block.match(/- حالة المهمة:\s*(.+)/);
-  const clientMatch = block.match(/- الجهة المراد تنفيذ المهمة بها:\s*(.+)/);
-  const devLineMatch = block.match(/- نوع الجهاز:\s*(.+)/);
-  const reporterMatch = block.match(/- القائم بالإبلاغ:\s*(.+)/);
-  const engMatch = block.match(/- المهندس المكلف:\s*(.+)/);
-  const timeLineMatch = block.match(/- توقيت الإبلاغ:\s*(.+)/);
-  const detailsMatch = block.match(/- تفاصيل التنفيذ:\s*([\s\S]*?)(?=\n- النتائج والتقييم:|$)/);
-  const resultsMatch = block.match(/- النتائج والتقييم:\s*([\s\S]*?)(?=\n- الأخطاء والملاحظات:|$)/);
-  const errorsMatch = block.match(/- الأخطاء والملاحظات:\s*([\s\S]*?)$/);
-
-  let device = 'غير محدد';
-  let serial = 'غير مسجل';
-  if (devLineMatch) {
-    const parts = devLineMatch[1].split('|');
-    device = (parts[0] || '').trim() || 'غير محدد';
-    if (parts[1]) {
-      serial = parts[1].replace(/S\/N\s*:/i, '').trim() || 'غير مسجل';
+      if (data.driveFolderId && data.driveFolderId.trim() !== "") {
+        scriptProps.setProperty(PROP_ATTACH_FOLDER, data.driveFolderId.trim());
+      }
+      if (data.targetUser && data.newPassword) {
+        var uName = data.targetUser.trim();
+        var requestedRole = (data.targetRole || (usersMap[uName] ? usersMap[uName].role : "ENGINEER")).toUpperCase();
+        var uRole = ALLOWED_ROLES.indexOf(requestedRole) !== -1 ? requestedRole : "ENGINEER";
+        usersMap[uName] = {
+          passHash: hashPassword_(data.newPassword.trim()),
+          role: uRole,
+          label: uName + " (" + uRole + ")"
+        };
+        saveUsersMap(usersMap);
+      }
+      return buildResponse({
+        status: "success",
+        message: "تم حفظ إعدادات الأمان والملفات بنجاح."
+      }, callback);
     }
-  }
 
-  let reportDate = '';
-  let reportTime = '';
-  let endDate = '';
-  if (timeLineMatch) {
-    const tStr = timeLineMatch[1];
-    const dM = tStr.match(/(\d{4}-\d{2}-\d{2})/);
-    if (dM) reportDate = dM[1];
-    const tmM = tStr.match(/الساعة\s*([0-9:]+)/);
-    if (tmM) reportTime = tmM[1];
-    const endM = tStr.match(/تاريخ الانتهاء:\s*([^\n|]+)/);
-    if (endM && endM[1].trim() !== 'غير محدد') endDate = endM[1].trim();
-  }
+    // ── ADD_ENGINEER / REMOVE_ENGINEER ──
+    if (actionType === "ADD_ENGINEER" || actionType === "REMOVE_ENGINEER") {
+      if (!isAdmin) {
+        return buildResponse({ status: "error", message: "إدارة قائمة المهندسين متاحة لـ Admin فقط." }, callback);
+      }
+      var currentList = getEngineersList();
+      var targetEng = (params.engineerName || data.engineerName || "").trim();
 
-  const notes = detailsMatch ? detailsMatch[1].trim() : 'لم تذكر';
-  let demoStartDate = '';
-  let demoEndDate = '';
-  const demoM = notes.match(/\[فترة الديمو من\s+(\d{4}-\d{2}-\d{2})\s+إلى\s+(\d{4}-\d{2}-\d{2})\]/);
-  if (demoM) {
-    demoStartDate = demoM[1];
-    demoEndDate = demoM[2];
-  }
-
-  return {
-    id: id,
-    task: typeMatch ? typeMatch[1].trim() : 'أخرى',
-    status: statusMatch ? statusMatch[1].trim() : 'تم الانتهاء بنجاح',
-    location: clientMatch ? clientMatch[1].trim() : 'غير مسجلة',
-    device: device,
-    serial: serial,
-    reporter: reporterMatch ? reporterMatch[1].trim() : '',
-    engineer: engMatch ? engMatch[1].trim() : '',
-    reportDate: reportDate,
-    reportTime: reportTime,
-    endDate: endDate,
-    demoStartDate: demoStartDate,
-    demoEndDate: demoEndDate,
-    notes: notes,
-    results: resultsMatch ? resultsMatch[1].trim() : 'لم تذكر',
-    errors: errorsMatch ? errorsMatch[1].trim() : 'لا توجد أخطاء'
-  };
-}
-
-function getNextJobSequence_() {
-  const current = parseInt(SCRIPT_PROPS.getProperty('JOB_SEQUENCE_COUNTER') || '1000', 10);
-  const next = isNaN(current) ? 1001 : current + 1;
-  SCRIPT_PROPS.setProperty('JOB_SEQUENCE_COUNTER', String(next));
-  return next;
-}
-
-/**
- * إنشاء أو تحديث بلاغ في مستند التوثيق ورفع المرفقات إلى Google Drive
- */
-function handleCreateOrUpdateCase_(mode, req) {
-  const ctx = resolveActorContext_(req);
-  const settings = getSanitizedSettings_();
-
-  if (!settings.archiveDocId) {
-    throw new Error('لم يتم ضبط معرّف مستند التوثيق بعد. يرجى ضبطه من إعدادات النظام (ADMIN).');
-  }
-
-  const reportDate = String(req.reportDate || Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd')).trim();
-  const reportTime = String(req.reportTime || Utilities.formatDate(new Date(), 'Africa/Cairo', 'HH:mm')).trim();
-  const endDate = String(req.endDate || 'غير محدد').trim() || 'غير محدد';
-  const taskId = (mode === 'UPDATE' && req.taskId)
-    ? String(req.taskId).trim()
-    : `JOB-${reportDate}-${getNextJobSequence_()}`;
-
-  const createdAt = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd HH:mm:ss');
-
-  // رفع المرفقات إن وجدت
-  let uploadedCount = 0;
-  const attachmentLinks = [];
-  if (Array.isArray(req.attachments) && req.attachments.length > 0) {
-    const folder = settings.driveFolderId
-      ? DriveApp.getFolderById(settings.driveFolderId)
-      : DriveApp.getRootFolder();
-
-    req.attachments.forEach(function(att) {
-      if (!att || !att.base64) return;
-      const b64 = String(att.base64).replace(/^data:[^;]+;base64,/, '');
-      const bytes = Utilities.base64Decode(b64);
-      const blob = Utilities.newBlob(bytes, att.mimeType || 'application/octet-stream', taskId + '_' + (att.name || 'attachment'));
-      const file = folder.createFile(blob);
-      uploadedCount++;
-      attachmentLinks.push(file.getName() + ': ' + file.getUrl());
-    });
-  }
-
-  let detailsText = String(req.executionNotes || req.details || '').trim();
-  if (attachmentLinks.length > 0) {
-    detailsText += (detailsText ? ' | ' : '') + '[مرفقات Drive: ' + attachmentLinks.join(' ؛ ') + ']';
-  }
-
-  const recordData = {
-    reportDate: reportDate,
-    reportTime: reportTime,
-    endDate: endDate,
-    taskType: req.task || req.taskType || 'مهمة فنية',
-    status: req.taskStatus || req.status || 'تم الانتهاء بنجاح',
-    client: req.location || req.client || 'غير محدد',
-    deviceName: req.device || req.deviceName || 'غير محدد',
-    serial: req.serial || '-',
-    reporter: req.reporter || settings.defaultReporter,
-    assignedEng: req.engineer || req.assignedEng || settings.defaultEngineer,
-    accessories: '',
-    details: detailsText || 'لم تذكر',
-    results: req.results || 'لم تذكر',
-    errors: req.errors || 'لا توجد أخطاء'
-  };
-
-  const formattedRecord = formatForArchiveSystem_(taskId, createdAt, ctx.name, recordData);
-  const archiveDoc = DocumentApp.openById(settings.archiveDocId);
-  const body = archiveDoc.getBody();
-
-  if (mode === 'UPDATE' && req.taskId) {
-    const fullText = body.getText();
-    const blockRegex = new RegExp('=== \\[ كود المهمة: ' + escapeRegExp_(taskId) + ' \\][\\s\\S]*?(?==== \\[ كود المهمة:|$)');
-    if (blockRegex.test(fullText)) {
-      const updatedFull = fullText.replace(blockRegex, formattedRecord + '\n');
-      body.setText(updatedFull);
-    } else {
-      body.appendParagraph(formattedRecord);
+      if (actionType === "ADD_ENGINEER") {
+        if (!targetEng) return buildResponse({ status: "error", message: "يرجى إدخال اسم المهندس." }, callback);
+        currentList.push(targetEng);
+        return buildResponse({
+          status: "success",
+          message: "تمت إضافة المهندس: " + targetEng,
+          engineers: saveEngineersList(currentList)
+        }, callback);
+      }
+      var filtered = currentList.filter(function (item) { return item !== targetEng; });
+      if (filtered.length === 0) {
+        return buildResponse({ status: "error", message: "يجب الإبقاء على مهندس واحد على الأقل." }, callback);
+      }
+      return buildResponse({
+        status: "success",
+        message: "تم حذف المهندس: " + targetEng,
+        engineers: saveEngineersList(filtered)
+      }, callback);
     }
-  } else {
-    body.appendParagraph(formattedRecord);
-  }
 
-  archiveDoc.saveAndClose();
-
-  return {
-    ok: true,
-    status: 'success',
-    taskId: taskId,
-    jobCode: taskId,
-    uploadedCount: uploadedCount,
-    message: mode === 'UPDATE'
-      ? `تم تحديث البلاغ (${taskId}) بنجاح.`
-      : `تم تسجيل المهمة بنجاح بكود: ${taskId}`
-  };
-}
-
-function handleDeleteCase_(req) {
-  const settings = getSanitizedSettings_();
-  const taskId = String(req.taskId || '').trim();
-  if (!taskId) throw new Error('يرجى تحديد كود البلاغ المراد حذفه.');
-  if (!settings.archiveDocId) throw new Error('لم يتم ضبط معرّف مستند التوثيق.');
-
-  const archiveDoc = DocumentApp.openById(settings.archiveDocId);
-  const body = archiveDoc.getBody();
-  const fullText = body.getText();
-  const blockRegex = new RegExp('=== \\[ كود المهمة: ' + escapeRegExp_(taskId) + ' \\][\\s\\S]*?(?==== \\[ كود المهمة:|$)');
-  if (!blockRegex.test(fullText)) {
-    throw new Error('لم يتم العثور على البلاغ المطلوب حذفه: ' + taskId);
-  }
-  body.setText(fullText.replace(blockRegex, '').trim());
-  archiveDoc.saveAndClose();
-
-  return {
-    ok: true,
-    status: 'success',
-    taskId: taskId,
-    message: 'تم حذف البلاغ (' + taskId + ') بنجاح.'
-  };
-}
-
-function escapeRegExp_(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function stripNotionWord_(val) {
-  if (typeof val !== 'string') return '';
-  const cleaned = val.replace(/\bnotion\b/gi, '').trim();
-  return /^ضع_هنا_معرف_/i.test(cleaned) ? '' : cleaned;
-}
-
-function cleanupLegacyNotionProps_() {
-  const props = SCRIPT_PROPS.getProperties();
-  Object.keys(props).forEach(function(k) {
-    if (/notion/i.test(k)) {
-      SCRIPT_PROPS.deleteProperty(k);
-    } else if (typeof props[k] === 'string' && /\bnotion\b/i.test(props[k])) {
-      SCRIPT_PROPS.setProperty(k, stripNotionWord_(props[k]));
+    // ── Admin-only actions ──
+    if (actionType === "RESET_COUNTER" || actionType === "UPDATE" || actionType === "DELETE") {
+      if (!isAdmin) {
+        return buildResponse({
+          status: "error",
+          message: "صلاحية التعديل أو الحذف أو تصفير العداد مقتصرة على المسؤول فقط."
+        }, callback);
+      }
+    } else if (actionType === "NEW" && !canWrite) {
+      return buildResponse({
+        status: "error",
+        message: "ليس لديك صلاحية إضافة بلاغات جديدة."
+      }, callback);
     }
-  });
-}
 
-function sanitizeSettingsPayload_(raw) {
-  const rawDaily = stripNotionWord_(String(raw.dailyLogDocId || ''));
-  const rawArchive = stripNotionWord_(String(raw.archiveDocId || ''));
-  const rawFolder = stripNotionWord_(String(raw.driveFolderId || ''));
+    if (actionType === "RESET_COUNTER") {
+      docProps.setProperty(PROP_COUNTER, "1000");
+      return buildResponse({ status: "success", message: "تم تصفير العداد بنجاح" }, callback);
+    }
 
-  const dailyId = extractDocId_(rawDaily) || stripNotionWord_(DEFAULT_DAILY_LOG_DOC_ID);
-  const archiveId = extractDocId_(rawArchive) || stripNotionWord_(DEFAULT_ARCHIVE_DOC_ID);
-  const folderId = extractDocId_(rawFolder) || stripNotionWord_(DEFAULT_DRIVE_FOLDER_ID);
+    // ── DELETE (safe: matches header line only) ──
+    if (actionType === "DELETE") {
+      if (!taskId) return buildResponse({ status: "error", message: "لم يتم تحديد كود البلاغ للحذف" }, callback);
 
-  return {
-    dailyLogDocId: dailyId,
-    archiveDocId: archiveId,
-    driveFolderId: folderId,
-    defaultEngineer: stripNotionWord_(String(raw.defaultEngineer || 'طارق علام (مدير الصيانة)')) || 'طارق علام (مدير الصيانة)',
-    defaultReporter: stripNotionWord_(String(raw.defaultReporter || 'مدير القسم')) || 'مدير القسم',
-    autoSyncEnabled: Boolean(raw.autoSyncEnabled)
-  };
-}
+      var fullText = body.getText();
+      var blocks = fullText.split(BLOCK_DELIMITER);
+      var headerRegex = new RegExp("^\\s*=== \\[ كود المهمة:\\s*" + escapeRegex_(taskId) + "\\s*\\]");
+      var newBlocks = [];
+      var deletedAny = false;
 
-function getSanitizedSettings_() {
-  return sanitizeSettingsPayload_({
-    dailyLogDocId: SCRIPT_PROPS.getProperty('DAILY_LOG_DOC_ID') || DEFAULT_DAILY_LOG_DOC_ID,
-    archiveDocId: SCRIPT_PROPS.getProperty('ARCHIVE_DOC_ID') || DEFAULT_ARCHIVE_DOC_ID,
-    driveFolderId: SCRIPT_PROPS.getProperty('DRIVE_FOLDER_ID') || DEFAULT_DRIVE_FOLDER_ID,
-    defaultEngineer: SCRIPT_PROPS.getProperty('DEFAULT_ENGINEER') || 'طارق علام (مدير الصيانة)',
-    defaultReporter: SCRIPT_PROPS.getProperty('DEFAULT_REPORTER') || 'مدير القسم',
-    autoSyncEnabled: SCRIPT_PROPS.getProperty('AUTO_SYNC_ENABLED') === 'true'
-  });
-}
-
-function extractDocId_(urlOrId) {
-  const cleaned = stripNotionWord_(urlOrId);
-  if (!cleaned) return '';
-  const m = cleaned.match(/\/(?:d|folders)\/([a-zA-Z0-9-_]+)/);
-  return m ? m[1] : cleaned;
-}
-
-/**
- * مزامنة الوثائق: قراءة النقاط الجديدة من مستند اليوميات وترحيلها إلى مستند التوثيق (ADMIN فقط)
- */
-function syncDailyLogToSystem(req) {
-  const ctx = assertAdmin_(req);
-  const settings = getSanitizedSettings_();
-
-  if (!settings.dailyLogDocId || !settings.archiveDocId) {
-    throw new Error('يرجى تحديد معرّف مستند اليوميات ومستند التوثيق أولاً من الإعدادات.');
-  }
-
-  const logDoc = DocumentApp.openById(settings.dailyLogDocId);
-  const logBody = logDoc.getBody();
-
-  const archiveDoc = DocumentApp.openById(settings.archiveDocId);
-  const archiveBody = archiveDoc.getBody();
-
-  const serialMap = buildSerialLookupMap_(archiveBody.getText());
-  let currentDate = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd');
-  let syncedCount = 0;
-  const syncedEntries = [];
-
-  const numChildren = logBody.getNumChildren();
-  for (let i = 0; i < numChildren; i++) {
-    const child = logBody.getChild(i);
-
-    if (child.getType() === DocumentApp.ElementType.PARAGRAPH) {
-      const p = child.asParagraph();
-      const heading = p.getHeading();
-      if (heading === DocumentApp.ParagraphHeading.HEADING2 || heading === DocumentApp.ParagraphHeading.HEADING1) {
-        const dateMatch = p.getText().match(/(\d{4}-\d{2}-\d{2})/);
-        if (dateMatch) {
-          currentDate = dateMatch[1];
+      blocks.forEach(function (block) {
+        if (headerRegex.test(block)) {
+          deletedAny = true;
+        } else if (block.trim() !== "") {
+          newBlocks.push(block);
         }
-      }
-    }
-
-    if (child.getType() === DocumentApp.ElementType.LIST_ITEM) {
-      const item = child.asListItem();
-      const text = item.getText().trim();
-
-      if (!text.startsWith('[') || text.includes('[تم الترحيل:')) {
-        continue;
-      }
-
-      const parsed = parseLogEntry_(text, currentDate, serialMap, settings);
-      if (!parsed) continue;
-
-      const targetSyncDate = String(req.syncDate || '').trim();
-      if (targetSyncDate && parsed.reportDate !== targetSyncDate) {
-        continue;
-      }
-
-      const jobCode = `JOB-${parsed.reportDate}-${getNextJobSequence_()}`;
-      const createdAt = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd HH:mm:ss');
-
-      const formattedRecord = formatForArchiveSystem_(jobCode, createdAt, ctx.name, parsed);
-      const addedPara = archiveBody.appendParagraph(formattedRecord);
-      addedPara.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
-
-      item.appendText(` [تم الترحيل: ${jobCode}]`);
-      syncedCount++;
-      syncedEntries.push({
-        date: parsed.reportDate + ' ' + parsed.reportTime,
-        category: parsed.taskType,
-        location: parsed.client,
-        engineer: parsed.assignedEng,
-        status: parsed.status,
-        notes: parsed.details
       });
+
+      if (deletedAny) {
+        body.clear();
+        body.setText(newBlocks.length > 0
+          ? newBlocks.join(BLOCK_DELIMITER) + BLOCK_DELIMITER
+          : "");
+        applyRtlToBody(body);
+      }
+
+      return buildResponse({
+        status: deletedAny ? "success" : "error",
+        message: deletedAny ? "تم حذف البلاغ بنجاح" : "لم يتم العثور على البلاغ بالمستند",
+        taskId: taskId
+      }, callback);
     }
+
+    if (actionType !== "NEW" && actionType !== "UPDATE") {
+      return buildResponse({ status: "error", message: "إجراء غير محدد" }, callback);
+    }
+
+    // ── NEW / UPDATE ──
+    var now = new Date();
+    var tz = Session.getScriptTimeZone();
+    var timeStampStr = Utilities.formatDate(now, tz, "yyyy-MM-dd HH:mm:ss");
+
+    if (actionType === "NEW") {
+      var lastCounter = parseInt(docProps.getProperty(PROP_COUNTER) || "1000", 10);
+      var nextCounter = lastCounter + 1;
+      docProps.setProperty(PROP_COUNTER, nextCounter.toString());
+      var baseDateStr = (data.reportDate && /^\d{4}-\d{2}-\d{2}$/.test(data.reportDate))
+        ? data.reportDate
+        : Utilities.formatDate(now, tz, "yyyy-MM-dd");
+      taskId = "JOB-" + baseDateStr + "-" + nextCounter;
+    }
+
+    var parsedExisting = parseAllBlocksFromDoc(body);
+    var prevRec = parsedExisting.casesMap[taskId] || null;
+
+    var reportDateTimeStr = (data.reportDate || "") + " (الساعة " + (data.reportTime || "") + ")";
+    var locationStr = params.location ? decodeURIComponent(params.location) : (data.location || "غير مسجلة");
+    var taskStatus  = data.taskStatus || "تم الانتهاء بنجاح";
+    var serialStr   = data.serial || "غير مسجل";
+    var notesStr    = data.executionNotes || "لم تذكر";
+    var resultsStr  = data.results || "لم تذكر";
+    var errorsStr   = data.errors || "لا توجد أخطاء";
+    var engineerStr = data.engineer || "";
+
+    var analyticsSummary = buildAnalyticalSummaryLine(
+      parsedExisting.casesMap, taskId, serialStr, taskStatus, data.endDate || ""
+    );
+
+    // Reuse existing Drive folder on UPDATE
+    var existingFolderUrl = (actionType === "UPDATE" && prevRec && prevRec.attachments)
+      ? (prevRec.attachments.match(/https?:\/\/drive\.google\.com\/drive\/folders\/[a-zA-Z0-9-_]+/) || [""])[0]
+      : "";
+
+    var uploadResult = saveAttachmentsToDrive(
+      taskId, locationStr, data.attachments || [], existingFolderUrl
+    );
+
+    var attachmentsSummary = "لا توجد مرفقات";
+    if (uploadResult.files.length > 0) {
+      var fileLinks = uploadResult.files.map(function (f) {
+        return f.url ? (f.name + ": " + f.url) : f.name;
+      });
+      attachmentsSummary = (uploadResult.folderUrl ? ("مجلد Drive: " + uploadResult.folderUrl + " | ") : "")
+        + fileLinks.join(" ; ");
+    } else if (actionType === "UPDATE" && prevRec && prevRec.attachments) {
+      attachmentsSummary = prevRec.attachments;
+    }
+
+    var auditLine = (actionType === "UPDATE")
+      ? buildAuditEntry(prevRec, taskStatus, engineerStr, actorUser, timeStampStr)
+      : "إنشاء أولي بواسطة " + actorUser + " في " + timeStampStr;
+
+    var headerTag = (actionType === "UPDATE")
+      ? "=== [ كود المهمة: " + taskId + " ] (تحديث بتاريخ: " + timeStampStr + " بواسطة: " + actorUser + ") ==="
+      : "=== [ كود المهمة: " + taskId + " ] (إنشاء بتاريخ: " + timeStampStr + " بواسطة: " + actorUser + ") ===";
+
+    var singleBlockContent =
+      headerTag + "\n" +
+      " • نوع المهمة: " + (data.task || "") + "\n" +
+      " • حالة المهمة: " + taskStatus + "\n" +
+      " • الجهة المراد تنفيذ المهمة بها: " + locationStr + "\n" +
+      " • نوع الجهاز: " + (data.device || "") + " | S/N: " + serialStr + "\n" +
+      " • التحليل الفني للجهاز: " + analyticsSummary + "\n" +
+      " • القائم بالإبلاغ: " + (data.reporter || "") + "\n" +
+      " • المهندس المسؤول: " + (data.manager || "") + "\n" +
+      " • المهندس المكلف: " + engineerStr + "\n" +
+      " • توقيت الإبلاغ: " + reportDateTimeStr + " | تاريخ الانتهاء: " + (data.endDate || "") + "\n" +
+      " • تفاصيل التنفيذ: " + notesStr + "\n" +
+      " • النتائج والتقييم: " + resultsStr + "\n" +
+      " • الأخطاء والملاحظات: " + errorsStr + "\n" +
+      " • المرفقات والملفات: " + attachmentsSummary + "\n" +
+      " • سجل التعديلات: " + auditLine + "\n";
+
+    if (actionType === "UPDATE") {
+      var docText = body.getText();
+      var existingBlocks = docText.split(BLOCK_DELIMITER);
+      var headerRegexUpd = new RegExp("^\\s*=== \\[ كود المهمة:\\s*" + escapeRegex_(taskId) + "\\s*\\]");
+      var updatedBlocks = [];
+      var replaced = false;
+
+      existingBlocks.forEach(function (blk) {
+        if (headerRegexUpd.test(blk)) {
+          if (!replaced) {
+            updatedBlocks.push("\n" + singleBlockContent);
+            replaced = true;
+          }
+        } else if (blk.trim() !== "") {
+          updatedBlocks.push(blk);
+        }
+      });
+
+      if (!replaced) updatedBlocks.unshift("\n" + singleBlockContent);
+
+      body.clear();
+      body.setText(updatedBlocks.join(BLOCK_DELIMITER) + BLOCK_DELIMITER + "\n");
+      applyRtlToBody(body);
+    } else {
+      var inserted = body.insertParagraph(0, singleBlockContent + BLOCK_DELIMITER + "\n\n");
+      inserted.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+      applyRtlToBody(body);
+    }
+
+    return buildResponse({
+      status: "success",
+      taskId: taskId,
+      folderUrl: uploadResult.folderUrl,
+      uploadedCount: uploadResult.files.length
+    }, callback);
+
+  } catch (err) {
+    return buildResponse({ status: "error", message: err.toString() }, callback);
   }
-
-  logDoc.saveAndClose();
-  archiveDoc.saveAndClose();
-
-  return {
-    ok: true,
-    status: 'success',
-    syncedCount: syncedCount,
-    dailyLogs: syncedEntries,
-    message: `تمت مزامنة وترحيل (${syncedCount}) مهمة بنجاح بواسطة ${ctx.name}.`,
-    jobs: getRecentJobs_(30)
-  };
 }
 
-function getRecentJobs_(limit) {
-  const settings = getSanitizedSettings_();
-  if (!settings.archiveDocId) return [];
+// ─── Time-driven reminders (configure recipients explicitly) ─────────────────
 
-  try {
-    const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
-    const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(b => b.trim().startsWith('=== [ كود المهمة:'));
-
-    return blocks.slice(-(limit || 30)).reverse().map(function(block) {
-      const codeMatch = block.match(/كود المهمة:\s*([^\]]+)\]/);
-      const typeMatch = block.match(/- نوع المهمة:\s*(.+)/);
-      const statusMatch = block.match(/- حالة المهمة:\s*(.+)/);
-      const clientMatch = block.match(/- الجهة المراد تنفيذ المهمة بها:\s*(.+)/);
-      const deviceMatch = block.match(/- نوع الجهاز:\s*(.+)/);
-      const engMatch = block.match(/- المهندس المكلف:\s*(.+)/);
-      const dateMatch = block.match(/- توقيت الإبلاغ:\s*(.+)/);
-      const detailsMatch = block.match(/- تفاصيل التنفيذ:\s*(.+)/);
-
-      return {
-        code: codeMatch ? codeMatch[1].trim() : '-',
-        type: typeMatch ? typeMatch[1].trim() : '-',
-        status: statusMatch ? statusMatch[1].trim() : '-',
-        client: clientMatch ? clientMatch[1].trim() : '-',
-        device: deviceMatch ? deviceMatch[1].trim() : '-',
-        engineer: engMatch ? engMatch[1].trim() : '-',
-        date: dateMatch ? dateMatch[1].trim() : '-',
-        details: detailsMatch ? detailsMatch[1].trim() : '-',
-        raw: block.trim()
-      };
-    });
-  } catch (e) {
-    return [];
-  }
-}
-
-function parseLogEntry_(text, defaultDate, serialMap, settings) {
-  const bracketMatch = text.match(/^\[([^\]]+)\]\s*(.*)$/);
-  if (!bracketMatch) return null;
-
-  const rawMeta = bracketMatch[1].trim();
-  let narrative = bracketMatch[2].trim();
-
-  if (!rawMeta || !narrative) {
-    return null;
+/**
+ * Install as a time-driven trigger (daily). Requires PROP_ALERT_RCpt to be set:
+ *   ScriptProperties.setProperty("MEDICAL_ALERT_RECIPIENTS", "a@x.com,b@y.com")
+ */
+function sendDemoExpirationReminders() {
+  var recipientRaw = getScriptProps_().getProperty(PROP_ALERT_RCpt) || "";
+  var recipients = recipientRaw.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  if (recipients.length === 0) {
+    Logger.log("No alert recipients configured. Set " + PROP_ALERT_RCpt + " in ScriptProperties.");
+    return;
   }
 
-  const metaParts = rawMeta.split('|').map(s => s.trim()).filter(Boolean);
-  if (metaParts.length === 0) return null;
+  var doc = DocumentApp.getActiveDocument();
+  var parsed = parseAllBlocksFromDoc(doc.getBody());
+  var cases = parsed.casesMap;
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-  let status = 'قيد التنفيذ';
-  if (narrative.includes('✅')) {
-    status = 'تم الانتهاء بنجاح';
-    narrative = narrative.replace(/✅/g, '').trim();
-  } else if (narrative.includes('⏳')) {
-    status = 'قيد التنفيذ';
-    narrative = narrative.replace(/⏳/g, '').trim();
-  } else if (narrative.includes('⚠️')) {
-    status = 'يحتاج مراجعة';
-    narrative = narrative.replace(/⚠️/g, '').trim();
-  }
+  var demoAlerts = [];
+  var overdueTasks = [];
 
-  if (!narrative || narrative.length < 2) {
-    return null;
-  }
+  Object.keys(cases).forEach(function (id) {
+    var item = cases[id];
+    var isOpen = (item.status !== "تم الانتهاء بنجاح");
 
-  const rawTaskType = metaParts[0];
-  const taskTypeMap = {
-    'فحص': 'فحص جهاز طبي',
-    'تجهيز': 'تجهيز جهاز طبي',
-    'توريد': 'توريد جهاز طبي',
-    'تركيب': 'تركيب جهاز طبي',
-    'صيانة': 'صيانة جهاز طبي',
-    'سحب ديمو': 'سحب جهاز ديمو',
-    'مخازن وعهد': 'حركة مخازن وعهد',
-    'مالية وعقود': 'إجراءات مالية وعقود',
-    'تقييم أداء': 'متابعة وتقييم أداء'
-  };
+    if (item.demoEndDate && isOpen) {
+      var endDt = new Date(item.demoEndDate + "T00:00:00");
+      var diffDays = Math.round((endDt - today) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 3) {
+        demoAlerts.push(id + " | " + item.location + " | " + item.device + " | ينتهي في: " + item.demoEndDate + " (" + diffDays + " يوم)");
+      }
+    }
 
-  if (!taskTypeMap[rawTaskType] && metaParts.length < 2) {
-    return null;
-  }
-
-  const taskType = taskTypeMap[rawTaskType] || rawTaskType;
-
-  let serial = '-';
-  let client = 'غير محدد';
-  let deviceName = '';
-  let assignedEng = settings.defaultEngineer || 'طارق علام';
-  let reporter = settings.defaultReporter || 'مدير القسم';
-  let endDate = 'غير محدد';
-  let reportTime = '14:00';
-
-  metaParts.slice(1).forEach(part => {
-    if (/^SN\s*:/i.test(part)) {
-      serial = part.replace(/^SN\s*:/i, '').trim();
-    } else if (/^الجهاز\s*:/.test(part)) {
-      deviceName = part.replace(/^الجهاز\s*:/, '').trim();
-    } else if (/^المهندس\s*:/.test(part)) {
-      assignedEng = part.replace(/^المهندس\s*:/, '').trim();
-    } else if (/^المبلغ\s*:/.test(part)) {
-      reporter = part.replace(/^المبلغ\s*:/, '').trim();
-    } else if (/^انتهاء\s*:/.test(part)) {
-      endDate = part.replace(/^انتهاء\s*:/, '').trim();
-    } else if (/^الساعة\s*:/.test(part)) {
-      reportTime = part.replace(/^الساعة\s*:/, '').trim();
-    } else if (client === 'غير محدد') {
-      client = part;
+    if (item.endDate && isOpen && /^\d{4}-\d{2}-\d{2}$/.test(item.endDate)) {
+      var taskEndDt = new Date(item.endDate + "T00:00:00");
+      var overdueDays = Math.round((today - taskEndDt) / (1000 * 60 * 60 * 24));
+      if (overdueDays > 0) {
+        overdueTasks.push(id + " | [" + item.status + "] | " + item.location + " | المكلف: " + (item.engineer || "-") + " | متأخر " + overdueDays + " يوم (تاريخ الانتهاء: " + item.endDate + ")");
+      }
     }
   });
 
-  if (!deviceName && serial !== '-' && serialMap[serial]) {
-    deviceName = serialMap[serial];
-  } else if (!deviceName) {
-    deviceName = 'غير محدد';
+  if (demoAlerts.length === 0 && overdueTasks.length === 0) return;
+
+  var bodyParts = [];
+  if (demoAlerts.length > 0) {
+    bodyParts.push("أجهزة الديمو القريبة من الانتهاء أو المتأخرة (" + demoAlerts.length + "):\n" + demoAlerts.join("\n"));
   }
-
-  const accessoriesBlock = extractAccessories_(narrative);
-  const cleanNarrative = narrative.replace(/الملحقات\s*:.*$/i, '').trim();
-
-  let results = 'لم تذكر';
-  let errors = 'لا توجد أخطاء';
-  const resMatch = cleanNarrative.match(/نتيجة\s*:\s*([^.؛]+)/);
-  if (resMatch) results = resMatch[1].trim();
-  const errMatch = cleanNarrative.match(/خطأ\s*:\s*([^.؛]+)/);
-  if (errMatch) errors = errMatch[1].trim();
-
-  return {
-    reportDate: defaultDate,
-    reportTime: reportTime,
-    endDate: endDate,
-    taskType: taskType,
-    status: status,
-    client: client,
-    deviceName: deviceName,
-    serial: serial,
-    reporter: reporter,
-    assignedEng: assignedEng,
-    accessories: accessoriesBlock,
-    details: cleanNarrative,
-    results: results,
-    errors: errors
-  };
-}
-
-function extractAccessories_(text) {
-  const accMatch = text.match(/الملحقات\s*:\s*(.*)$/i);
-  if (!accMatch) return '';
-
-  const rawAcc = accMatch[1];
-  let printerStr = 'النوع=- | الموديل=- | S/N=-';
-  let upsStr = 'النوع=- | الموديل=- | S/N=-';
-
-  const pMatch = rawAcc.match(/طابعة\s+([^\s،]+)(?:\s+موديل\s+([^\s،]+))?/i);
-  if (pMatch) {
-    printerStr = `النوع=${pMatch[1] || '-'} | الموديل=${pMatch[2] || '-'} | S/N=-`;
+  if (overdueTasks.length > 0) {
+    bodyParts.push("مهام قيد التنفيذ أو مؤجلة تجاوزت تاريخ الانتهاء (" + overdueTasks.length + "):\n" + overdueTasks.join("\n"));
   }
-
-  const uMatch = rawAcc.match(/UPS\s+([^\s،]+)(?:\s+موديل\s+([^،.]+))?/i);
-  if (uMatch) {
-    upsStr = `النوع=${uMatch[1] || '-'} | الموديل=${uMatch[2] ? uMatch[2].trim() : '-'} | S/N=-`;
-  }
-
-  return `[ملحقات الجهاز: الطابعة: ${printerStr} ؛ UPS: ${upsStr}] `;
-}
-
-function buildSerialLookupMap_(archiveText) {
-  const map = {};
-  const regex = /- نوع الجهاز:\s*([^|\n]+)\|\s*S\/N:\s*([^\s\n]+)/g;
-  let match;
-  while ((match = regex.exec(archiveText)) !== null) {
-    const dev = match[1].trim();
-    const sn = match[2].trim();
-    if (sn && sn !== '-' && dev !== 'غير محدد') {
-      map[sn] = dev;
-    }
-  }
-  return map;
-}
-
-function formatForArchiveSystem_(jobCode, createdAt, creatorName, d) {
-  return [
-    `=== [ كود المهمة: ${jobCode} ] (إنشاء بتاريخ: ${createdAt} بواسطة: ${creatorName}) ===`,
-    `- نوع المهمة: ${d.taskType}`,
-    `- حالة المهمة: ${d.status}`,
-    `- الجهة المراد تنفيذ المهمة بها: ${d.client}`,
-    `- نوع الجهاز: ${d.deviceName} | S/N: ${d.serial}`,
-    `- القائم بالإبلاغ: ${d.reporter}`,
-    `- المهندس المسؤول: طارق علام (مدير الصيانة)`,
-    `- المهندس المكلف: ${d.assignedEng}`,
-    `- توقيت الإبلاغ: ${d.reportDate} (الساعة ${d.reportTime}) | تاريخ الانتهاء: ${d.endDate}`,
-    `- تفاصيل التنفيذ: ${d.accessories}${d.details}`,
-    `- النتائج والتقييم: ${d.results}`,
-    `- الأخطاء والملاحظات: ${d.errors}`,
-    ''
-  ].join('\n');
+  MailApp.sendEmail({
+    to: recipients.join(","),
+    subject: "تقرير المتابعة اليومي: الديمو والمهام المتأخرة",
+    body: bodyParts.join("\n\n----------------------------------------\n\n")
+  });
 }
