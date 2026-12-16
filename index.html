@@ -261,9 +261,7 @@
     <div class="action-btns">
       <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
       <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
-      <a id="openDocBtn" href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn hidden">فتح المستند</a>
-      <button type="button" id="syncDocsBtn" class="header-btn hidden" onclick="syncDocumentsNow()">مزامنة الوثائق</button>
-      <button type="button" id="syncDailyLogBtn" class="header-btn hidden" onclick="syncDailyLogNow()">مزامنة السجل اليومي</button>
+      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
@@ -272,10 +270,6 @@
     <div class="form-header" style="margin-bottom: 14px;">
       <h2 style="font-size: 17px;">إعدادات الأمان ومجلد المرفقات في Google Drive</h2>
       <button type="button" class="btn-logout" onclick="toggleAdminSettings()">إغلاق</button>
-    </div>
-    <div class="form-group">
-      <label>رابط أو معرّف مستند التوثيق / البلاغات (Google Doc):</label>
-      <input type="text" id="archiveDocIdInput" value="1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk" placeholder="أدخل رابط مستند البلاغات أو معرّفه">
     </div>
     <div class="form-group">
       <label>معرف مجلد المرفقات في Google Drive (اختياري):</label>
@@ -299,16 +293,6 @@
       <label>كلمة المرور الجديدة:</label>
       <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
     </div>
-    <div class="grid-2" style="margin-top: 10px;">
-      <div class="form-group" style="margin-bottom: 0;">
-        <label>اسم ورقة / مصدر السجل اليومي (اختياري):</label>
-        <input type="text" id="dailyLogSourceInput" placeholder="مثال: السجل اليومي أو DailyLog">
-      </div>
-      <div class="form-group" style="margin-bottom: 0;">
-        <label>تاريخ مزامنة السجل اليومي (اختياري):</label>
-        <input type="date" id="dailyLogSyncDateInput">
-      </div>
-    </div>
     <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في ScriptProperties</button>
   </div>
 
@@ -323,7 +307,6 @@
         <span>تحليل بيانات المهام والحالات والمهندسين</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn-analytics" onclick="loadAnalyticsData()">تحديث وعرض التحليلات</button>
-          <button type="button" id="adminSyncDailyLogBtn" class="btn-mini hidden" onclick="syncDailyLogNow()">مزامنة السجل اليومي</button>
           <button type="button" class="btn-export" onclick="exportFilteredCSV()">تصدير CSV</button>
         </div>
       </div>
@@ -637,7 +620,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwx5EjA76crGHIo8Bkuy2T68BNFUiM6O_W_eqmW_vAEV2RdsqFDp7jbeIj0dIIevGM_rg/exec";
+  const API_ENDPOINT = "REPLACE_WITH_YOUR_WEB_APP_EXEC_URL"; // https://script.google.com/macros/s/AKfycbyBJurKN-RxsFfnUD7XdBgUFTqcNqQbO7JjZRkQpXlPLl4QHqkjqINGtWYPRbAkQGUAAQ/exec
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -663,24 +646,6 @@
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
   var checklistsData = FALLBACK_CHECKLISTS;
 
-  function parseApiPayload(rawText) {
-    const trimmed = String(rawText ?? "").trim();
-    if (!trimmed) {
-      throw new Error("استجابة الخادم فارغة (Empty response)");
-    }
-    try {
-      return JSON.parse(trimmed);
-    } catch (_) {
-      // Handle JSONP-style responses such as handleJSON({...});
-      const jsonpMatch = trimmed.match(/^[a-zA-Z_$][\w$]*\s*\(([\s\S]*?)\)\s*;?$/);
-      if (jsonpMatch && jsonpMatch[1]) {
-        return JSON.parse(jsonpMatch[1].trim());
-      }
-      const preview = trimmed.slice(0, 120).replace(/\s+/g, " ");
-      throw new Error('رد الخادم ليس JSON صالحًا (' + preview + ')');
-    }
-  }
-
   async function apiPost(bodyObj) {
     try {
       var payloadWithAuth = Object.assign({}, bodyObj);
@@ -693,19 +658,9 @@
         body: JSON.stringify(payloadWithAuth)
       });
       const text = await response.text();
-      if (!response.ok) {
-        return {
-          status: "error",
-          message: "خطأ من الخادم (HTTP " + response.status + "): " + text.slice(0, 140)
-        };
-      }
-      return parseApiPayload(text);
+      return JSON.parse(text);
     } catch (err) {
-      var msg = (err && err.message) ? err.message : String(err);
-      if (msg.indexOf("رد الخادم ليس JSON صالحًا") !== -1 || msg.indexOf("استجابة الخادم فارغة") !== -1) {
-        return { status: "error", message: msg };
-      }
-      return { status: "error", message: "تعذر الاتصال بالخادم: " + msg };
+      return { status: "error", message: "تعذر الاتصال بالخادم: " + err.message };
     }
   }
 
@@ -954,163 +909,18 @@
   }
 
   async function saveIntegrationConfig() {
-    if (currentRole !== "ADMIN") {
-      alert("هذا الإجراء متاح لصلاحية ADMIN فقط.");
-      return;
-    }
-    var archiveDocVal = (document.getElementById("archiveDocIdInput")?.value || "").trim();
-    var folderVal = (document.getElementById("driveFolderIdInput").value);
-    var userVal = (document.getElementById("cfgTargetUser").value);
-    var roleVal = (document.getElementById("cfgTargetRole").value);
-    var passVal = document.getElementById("cfgNewPass").value;
-
-    var dailySourceVal = (document.getElementById("dailyLogSourceInput")?.value || "").trim();
-    var dailyDateVal = (document.getElementById("dailyLogSyncDateInput")?.value || "").trim();
     var res = await apiPost({
       actionType: "SAVE_INTEGRATION_CONFIG",
       actorUser: currentUser,
       sessionToken: currentSessionToken,
-      archiveDocId: archiveDocVal,
-      driveFolderId: folderVal,
-      targetUser: userVal,
-      targetRole: roleVal,
-      newPassword: passVal,
-      dailyLogSource: dailySourceVal,
-      dailyLogSyncDate: dailyDateVal
+      driveFolderId: document.getElementById("driveFolderIdInput").value,
+      targetUser: document.getElementById("cfgTargetUser").value,
+      targetRole: document.getElementById("cfgTargetRole").value,
+      newPassword: document.getElementById("cfgNewPass").value
     });
-    var msg = (res && res.message) ? (res.message) : "تم الحفظ";
-    alert(msg);
+    alert((res && res.message) ? res.message : "تم الحفظ");
     document.getElementById("driveFolderIdInput").value = "";
-    document.getElementById("cfgTargetUser").value = "";
     document.getElementById("cfgNewPass").value = "";
-  }
-
-  async function syncDocumentsNow() {
-    if (currentRole !== "ADMIN") {
-      alert("مزامنة الوثائق متاحة لصلاحية ADMIN فقط.");
-      return;
-    }
-    var btn = document.getElementById("syncDocsBtn");
-    if (btn) {
-      btn.disabled = true;
-      btn.innerText = "جاري المزامنة...";
-    }
-    try {
-      var res = await apiPost({
-        actionType: "SYNC_DOCUMENTS",
-        actorUser: currentUser,
-        sessionToken: currentSessionToken
-      });
-      var msg = (res && res.message) ? res.message : "تمت مزامنة الوثائق بنجاح.";
-      alert(msg);
-    } catch (err) {
-      alert("تعذر إتمام مزامنة الوثائق.");
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        btn.innerText = "مزامنة الوثائق";
-      }
-    }
-  }
-
-  function extractDailyLogEntries(res) {
-    if (!res || typeof res !== "object") return [];
-    if (Array.isArray(res.dailyLogs)) return res.dailyLogs;
-    if (Array.isArray(res.dailyLog)) return res.dailyLog;
-    if (Array.isArray(res.entries)) return res.entries;
-    if (res.data && Array.isArray(res.data.dailyLogs)) return res.data.dailyLogs;
-    if (res.data && Array.isArray(res.data.entries)) return res.data.entries;
-    return [];
-  }
-
-  function renderDailyLogSyncResult(res) {
-    var analyticsBody = document.getElementById("analyticsBody");
-    if (!analyticsBody) return;
-    analyticsBody.classList.remove("hidden");
-
-    var entries = extractDailyLogEntries(res);
-    var syncedAt = new Date().toLocaleString("ar-EG");
-    var summaryMsg = (res && res.message) ? res.message : "تمت مزامنة السجل اليومي بنجاح.";
-
-    var boxHtml = "<div class='sn-history-card' dir='rtl' style='direction:rtl; text-align:right; border-color:#0e6027; background:#f2fbf6; margin-bottom:12px;'>" +
-      "<h4 style='color:#0e6027;'>نتيجة مزامنة السجل اليومي (<bdi dir='ltr'>" + syncedAt + "</bdi>)</h4>" +
-      "<div style='margin-bottom:6px; font-weight:700; color:#0a2540;'>" + summaryMsg + "</div>";
-
-    if (entries.length > 0) {
-      boxHtml += "<div style='font-size:12px; color:#334155; margin-bottom:6px;'>عدد السجلات المستلمة: <b>" + entries.length + "</b></div>";
-      boxHtml += entries.slice(0, 12).map(function(row) {
-        if (typeof row === "string") {
-          return "<div class='sn-history-item'>" + row + "</div>";
-        }
-        var dt = row.date || row.reportDate || row.timestamp || row["التاريخ والوقت"] || "";
-        var cat = row.category || row.task || row["التصنيف"] || "";
-        var loc = row.location || row.client || row["العميل / الموقع"] || "";
-        var eng = row.engineer || row["المهندس / المسؤول"] || "";
-        var st = row.status || row["الحالة"] || "";
-        var note = row.notes || row.details || row["السجل السردي التفصيلي"] || "";
-        return "<div class='sn-history-item' dir='rtl' style='direction:rtl; text-align:right; unicode-bidi:isolate;'>" +
-          "<bdi dir='auto'><b>" + (dt || "بدون تاريخ") + "</b></bdi> — <b>" + (cat || "سجل يومي") + "</b>" +
-          (st ? " [<bdi dir='auto'>" + st + "</bdi>]" : "") + "<br>" +
-          (loc ? "الجهة: <bdi dir='auto'>" + loc + "</bdi> | " : "") +
-          (eng ? "المهندس: <bdi dir='auto'>" + eng + "</bdi>" : "") +
-          (note ? "<div dir='auto' style='color:#475569; margin-top:2px; text-align:right;'>" + note + "</div>" : "") +
-          "</div>";
-      }).join("");
-    } else {
-      boxHtml += "<div style='font-size:12px; color:#475569;'>تم إرسال طلب المزامنة إلى الخادم وتحديث الحالة.</div>";
-    }
-
-    boxHtml += "</div>";
-    analyticsBody.innerHTML = boxHtml + analyticsBody.innerHTML;
-  }
-
-  async function syncDailyLogNow() {
-    if (currentRole !== "ADMIN") {
-      alert("مزامنة السجل اليومي متاحة لصلاحية ADMIN فقط.");
-      return;
-    }
-    var hdrBtn = document.getElementById("syncDailyLogBtn");
-    var pnlBtn = document.getElementById("adminSyncDailyLogBtn");
-    [hdrBtn, pnlBtn].forEach(function(b) {
-      if (b) {
-        b.disabled = true;
-        b.innerText = "جاري مزامنة السجل...";
-      }
-    });
-
-    var sourceName = (document.getElementById("dailyLogSourceInput")?.value || "").trim();
-    var syncDate = (document.getElementById("dailyLogSyncDateInput")?.value || "").trim();
-
-    try {
-      var res = await apiPost({
-        actionType: "SYNC_DAILY_LOG",
-        actorUser: currentUser,
-        sessionToken: currentSessionToken,
-        dailyLogSource: sourceName,
-        syncDate: syncDate
-      });
-      if (res && res.status === "error") {
-        alert(res.message || "تعذر إتمام مزامنة السجل اليومي.");
-      } else {
-        renderDailyLogSyncResult(res);
-        var msg = (res && res.message) ? res.message : "تمت مزامنة السجل اليومي بنجاح.";
-        alert(msg);
-        if (typeof loadCases === "function") {
-          loadCases();
-        }
-      }
-    } catch (err) {
-      alert("تعذر إتمام مزامنة السجل اليومي.");
-    } finally {
-      if (hdrBtn) {
-        hdrBtn.disabled = false;
-        hdrBtn.innerText = "مزامنة السجل اليومي";
-      }
-      if (pnlBtn) {
-        pnlBtn.disabled = false;
-        pnlBtn.innerText = "مزامنة السجل اليومي";
-      }
-    }
   }
 
   function getSelectedEngineers() {
@@ -1220,30 +1030,6 @@
 
     var settingsBtn = document.getElementById("toggleSettingsBtn");
     if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
-
-    var openDocBtn = document.getElementById("openDocBtn");
-    if (openDocBtn) {
-      openDocBtn.classList.toggle("hidden", !isAdmin);
-      openDocBtn.onclick = function(e) {
-        if (currentRole !== "ADMIN") {
-          e.preventDefault();
-          alert("فتح المستند متاح لصلاحية ADMIN فقط.");
-          return false;
-        }
-      };
-    }
-
-    var syncDocsBtn = document.getElementById("syncDocsBtn");
-    if (syncDocsBtn) syncDocsBtn.classList.toggle("hidden", !isAdmin);
-
-    var syncDailyLogBtn = document.getElementById("syncDailyLogBtn");
-    if (syncDailyLogBtn) syncDailyLogBtn.classList.toggle("hidden", !isAdmin);
-
-    var adminSyncDailyLogBtn = document.getElementById("adminSyncDailyLogBtn");
-    if (adminSyncDailyLogBtn) adminSyncDailyLogBtn.classList.toggle("hidden", !isAdmin);
-
-    var adminPanel = document.getElementById("adminSettingsPanel");
-    if (adminPanel && !isAdmin) adminPanel.classList.add("hidden");
 
     var actionSelect = document.getElementById("actionType");
     var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
