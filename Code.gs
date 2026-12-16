@@ -428,7 +428,7 @@ function handleFetchAll_() {
 
   try {
     const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+    const fullText = doc.getBody().getText();
     const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(function(b) {
       return b.trim().startsWith('=== [ كود المهمة:');
     });
@@ -755,17 +755,11 @@ function syncDailyLogToSystem(req) {
       const parsed = parseLogEntry_(text, currentDate, serialMap, settings);
       if (!parsed) continue;
 
-      const targetSyncDate = String(req.syncDate || '').trim();
-      if (targetSyncDate && parsed.reportDate !== targetSyncDate) {
-        continue;
-      }
-
       const jobCode = `JOB-${parsed.reportDate}-${getNextJobSequence_()}`;
       const createdAt = Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd HH:mm:ss');
 
       const formattedRecord = formatForArchiveSystem_(jobCode, createdAt, ctx.name, parsed);
-      const addedPara = archiveBody.appendParagraph(formattedRecord);
-      addedPara.setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+      archiveBody.appendParagraph(formattedRecord);
 
       item.appendText(` [تم الترحيل: ${jobCode}]`);
       syncedCount++;
@@ -833,15 +827,8 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
   const bracketMatch = text.match(/^\[([^\]]+)\]\s*(.*)$/);
   if (!bracketMatch) return null;
 
-  const rawMeta = bracketMatch[1].trim();
+  const metaParts = bracketMatch[1].split('|').map(s => s.trim());
   let narrative = bracketMatch[2].trim();
-
-  if (!rawMeta || !narrative) {
-    return null;
-  }
-
-  const metaParts = rawMeta.split('|').map(s => s.trim()).filter(Boolean);
-  if (metaParts.length === 0) return null;
 
   let status = 'قيد التنفيذ';
   if (narrative.includes('✅')) {
@@ -855,11 +842,7 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
     narrative = narrative.replace(/⚠️/g, '').trim();
   }
 
-  if (!narrative || narrative.length < 2) {
-    return null;
-  }
-
-  const rawTaskType = metaParts[0];
+  const rawTaskType = metaParts[0] || 'مهمة فنية';
   const taskTypeMap = {
     'فحص': 'فحص جهاز طبي',
     'تجهيز': 'تجهيز جهاز طبي',
@@ -871,11 +854,6 @@ function parseLogEntry_(text, defaultDate, serialMap, settings) {
     'مالية وعقود': 'إجراءات مالية وعقود',
     'تقييم أداء': 'متابعة وتقييم أداء'
   };
-
-  if (!taskTypeMap[rawTaskType] && metaParts.length < 2) {
-    return null;
-  }
-
   const taskType = taskTypeMap[rawTaskType] || rawTaskType;
 
   let serial = '-';

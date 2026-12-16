@@ -77,3 +77,16 @@ function renderJobStoredExtras(job) {
   const analyticsEl = document.getElementById("jobAnalyticsView");
   if (analyticsEl) analyticsEl.innerHTML = `<strong>ملخص التحليلات (Analytics):</strong><div>${escapeHtml(analyticsText)}</div>`;
 }
+function extractJsonFromResponseText(rawText) {
+  const trimmed = String(rawText ?? "").trim();
+  if (!trimmed) throw new Error("استجابة الخادم فارغة");
+  try {
+    return JSON.parse(trimmed);
+  } catch (_) {
+    const match = trimmed.match(/^[a-zA-Z_$][\w$]*\s*\(([\s\S]*?)\)\s*;?$/);
+    if (match && match[1]) {
+      return JSON.parse(match[1].trim());
+    }
+    throw new Error('رد الخادم ليس JSON صالحًا: ' + trimmed.slice(0, 120));
+  }
+}
