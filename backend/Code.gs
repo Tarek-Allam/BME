@@ -1,9 +1,8 @@
 const SCRIPT_PROPS = PropertiesService.getScriptProperties();
 
 // المعرّفات الافتراضية للمستندات (يمكن تعديلها من واجهة الإعدادات بواسطة ADMIN)
-const DEFAULT_DAILY_LOG_DOC_ID = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
-const DEFAULT_ARCHIVE_DOC_ID   = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
-const DAILY_LOG_TAB_ID         = 't.wvtpd5mzkruy';
+const DEFAULT_DAILY_LOG_DOC_ID = 'ضع_هنا_معرف_مستند_اليوميات';
+const DEFAULT_ARCHIVE_DOC_ID   = 'ضع_هنا_معرف_مستند_التوثيق';
 
 // تعريف المستخدمين وصلاحياتهم
 const USERS_ROLES = {
@@ -196,7 +195,7 @@ function getSystemBootstrap() {
       canSyncDocuments: true,
       dailyLogDocId: settings.dailyLogDocId,
       archiveDocId: settings.archiveDocId,
-      dailyLogDocUrl: settings.dailyLogDocId ? `https://docs.google.com/document/d/${settings.dailyLogDocId}/edit?tab=${DAILY_LOG_TAB_ID}` : '',
+      dailyLogDocUrl: settings.dailyLogDocId ? `https://docs.google.com/document/d/${settings.dailyLogDocId}/edit` : '',
       archiveDocUrl: settings.archiveDocId ? `https://docs.google.com/document/d/${settings.archiveDocId}/edit` : ''
     } : {
       canViewDocument: false,
@@ -372,16 +371,7 @@ function syncDailyLogToSystem() {
   }
 
   const logDoc = DocumentApp.openById(settings.dailyLogDocId);
-  let logBody = logDoc.getBody();
-  if (typeof logDoc.getTabs === 'function') {
-    const tabs = logDoc.getTabs();
-    const matchedTab = tabs.find(function(t) {
-      return t.getId() === DAILY_LOG_TAB_ID || /daily\s*log|يوميات/i.test(t.getTitle());
-    });
-    if (matchedTab && typeof matchedTab.asDocumentTab === 'function') {
-      logBody = matchedTab.asDocumentTab().getBody();
-    }
-  }
+  const logBody = logDoc.getBody();
 
   const archiveDoc = DocumentApp.openById(settings.archiveDocId);
   const archiveBody = archiveDoc.getBody();
@@ -429,9 +419,7 @@ function syncDailyLogToSystem() {
   }
 
   logDoc.saveAndClose();
-  if (settings.archiveDocId !== settings.dailyLogDocId) {
-    archiveDoc.saveAndClose();
-  }
+  archiveDoc.saveAndClose();
 
   return {
     ok: true,
