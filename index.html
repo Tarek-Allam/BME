@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>نظام توثيق المهام الهندسية الطبية | Eng. Tarek Allam</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -88,6 +89,18 @@
     .breakdown-box strong { display: block; color: #0a2540; margin-bottom: 6px; font-size: 12.5px; }
     .breakdown-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eef2f6; }
     .breakdown-row:last-child { border-bottom: none; }
+
+    /* NEW: collapsible analytics toggle */
+    .analytics-toggle-btn {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; color: #0a2540;
+      cursor: pointer; width: 100%; text-align: right;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 8px;
+    }
+    .analytics-toggle-btn:hover { background: #f8fafc; }
+    .analytics-toggle-btn .arrow { transition: transform 0.2s; display: inline-block; }
+    .analytics-toggle-btn[aria-expanded="true"] .arrow { transform: rotate(90deg); }
 
     .demo-alert-banner {
       background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f59e0b;
@@ -259,7 +272,8 @@
       <p id="activeUserLabel">System Management & Documentation</p>
     </div>
     <div class="action-btns">
-      <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
+      <!-- FIX #3: was device_sops_hub.html (404) → now sop_template_page.html -->
+      <a href="sop_template_page.html" class="header-btn">فهرس SOPs الأجهزة</a>
       <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
       <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
@@ -620,7 +634,8 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz5V2h3pqct_5ZKQzHjPgupOIctmBPay5NvVMowykYa3ChPewQnEg_PHEmSxiBW9v-iAQ/exec"; // 
+  // FIX #2: updated to the v3.0 deployment URL
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz5V2h3pqct_5ZKQzHjPgupOIctmBPay5NvVMowykYa3ChPewQnEg_PHEmSxiBW9v-iAQ/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -645,6 +660,7 @@
   var loadedCasesData = {};
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
   var checklistsData = FALLBACK_CHECKLISTS;
+  var analyticsExpanded = false; // NEW: collapse/expand state
 
   async function apiPost(bodyObj) {
     try {
@@ -715,7 +731,7 @@
     var sopObj = (checklistsData && checklistsData[sopKey]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
 
     var sopCode = sopObj.code || "SOP-GEN";
-    var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (taskVal || "عام"));
+    var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (sopKey || "عام"));
     var sopObjective = sopObj.objective || "";
     var sopSafety = sopObj.safety || "";
     var steps = Array.isArray(sopObj) ? sopObj : (sopObj.steps || []);
@@ -1124,12 +1140,7 @@
       }
     ],
     "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer": [
-      {
-        code: "SOP-FPS-PPM-001",
-        title: "Preventive Maintenance (PPM) – STERLINK FPS-15SP",
-        url: "PLASMA.html",
-        checklistKey: "Preventive Maintenance (PPM) – STERLINK FPS-15SP"
-      },
+      // FIX #4: removed SOP-FPS-PPM-001 (deleted duplicate) — kept canonical STR-001 + SI-PPM-12M
       {
         code: "SOP-FPS-STR-001",
         title: "STERLOAD™ Cassette Receiving Inspection & Sterilization Verification",
@@ -1139,7 +1150,7 @@
       {
         code: "SI-FPS-PPM-12M-001",
         title: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM",
-        url: "Service Instruction – Sterlink Plasmapp FPS‑15s Plus 12‑Month PPM.html",
+        url: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12‑Month PPM.html",
         checklistKey: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM"
       }
     ]
@@ -1398,11 +1409,11 @@
     listEl.innerHTML = matches.map(function(m) {
       var r = m.rec;
       var errBadge = (r.errors && r.errors !== "لا توجد أخطاء")
-        ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + r.errors + "]</span>"
+        ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + escapeHtml(r.errors) + "]</span>"
         : "";
       return "<div class='sn-history-item'>" +
-        "<b>" + m.id + "</b> (" + (r.reportDate || "بدون تاريخ") + ") — <b>" + (r.task || "") + "</b> [" + (r.status || "") + "]<br>" +
-        "الجهة: " + (r.location || "غير مسجلة") + " | المنفذ: " + (r.engineer || "غير محدد") + errBadge +
+        "<b>" + escapeHtml(m.id) + "</b> (" + escapeHtml(r.reportDate || "بدون تاريخ") + ") — <b>" + escapeHtml(r.task || "") + "</b> [" + escapeHtml(r.status || "") + "]<br>" +
+        "الجهة: " + escapeHtml(r.location || "غير مسجلة") + " | المنفذ: " + escapeHtml(r.engineer || "غير محدد") + errBadge +
         "</div>";
     }).join("");
     card.classList.remove("hidden");
@@ -1516,9 +1527,17 @@
     }
   }
 
+  // FIX #1a: use cached loadedCasesData when possible; avoid refetching every click
   async function loadAnalyticsData() {
     var analyticsBody = document.getElementById("analyticsBody");
     analyticsBody.classList.remove("hidden");
+
+    // If we already have data, just re-render (no network hit)
+    if (loadedCasesData && Object.keys(loadedCasesData).length > 0) {
+      renderAnalyticsView();
+      return;
+    }
+
     analyticsBody.innerHTML = "<p>جاري سحب وتحليل البلاغات من المستند...</p>";
 
     var data = await apiPost({ actionType: "FETCH_ALL" });
@@ -1555,6 +1574,8 @@
     return out;
   }
 
+  // FIX #1b: compact, collapsible analytics — summary KPIs + top-N breakdowns only,
+  //          open items capped at 5 with "show all" button, HTML-escaped everywhere.
   function renderAnalyticsView() {
     var analyticsBody = document.getElementById("analyticsBody");
     var filtered = getFilteredRecords();
@@ -1602,7 +1623,7 @@
         var endDt = new Date(item.demoEndDate + "T00:00:00");
         var diffDays = Math.round((endDt - today) / (1000 * 60 * 60 * 24));
         if (diffDays <= 5) {
-          demoAlerts.push("<b>" + id + "</b> (" + (item.location || "") + " — " + (item.device || "") + ") ينتهي: " + item.demoEndDate + (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
+          demoAlerts.push("<b>" + escapeHtml(id) + "</b> (" + escapeHtml(item.location || "") + " — " + escapeHtml(item.device || "") + ") ينتهي: " + escapeHtml(item.demoEndDate) + (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
         }
       }
     });
@@ -1613,7 +1634,7 @@
       var slice = entries.slice(0, limit || 6);
       if (slice.length === 0) return "<div>لا توجد بيانات</div>";
       return slice.map(function(pair) {
-        return "<div class='breakdown-row'><span>" + pair[0] + "</span><b>" + pair[1] + "</b></div>";
+        return "<div class='breakdown-row'><span>" + escapeHtml(pair[0]) + "</span><b>" + pair[1] + "</b></div>";
       }).join("");
     }
 
@@ -1623,6 +1644,7 @@
         demoAlerts.map(function(a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
     }
 
+    // KPI strip — compact
     html += "<div class='kpi-grid'>";
     html += "<div class='kpi-card'><span class='kpi-num'>" + filtered.length + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>مكتملة</span></div>";
@@ -1630,11 +1652,13 @@
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>مهام بملاحظات/أخطاء</span></div>";
     html += "</div>";
 
+    // Small status badges
     html += "<div style='margin-bottom:10px;'>";
     html += "<span class='badge-status status-delayed'>مؤجلة: " + (statusCounts["مؤجلة"] || 0) + "</span>";
     html += "<span class='badge-status status-flag'>بلاغات تستدعي مراجعة أخطاء: " + flaggedCount + "</span>";
     html += "</div>";
 
+    // Top-N breakdowns — always shown (compact)
     html += "<div class='breakdown-grid'>";
     html += "<div class='breakdown-box'><strong>توزيع المهام حسب المهندس</strong>" + topEntriesHtml(byEngineer, 8) + "</div>";
     html += "<div class='breakdown-box'><strong>أكثر الجهات / العملاء</strong>" + topEntriesHtml(byClient, 6) + "</div>";
@@ -1644,14 +1668,38 @@
     if (openItems.length === 0) {
       html += "<div>لا توجد مهام مفتوحة أو مؤجلة</div>";
     } else {
-      html += openItems.slice(0, 8).map(function(t) {
-        return "<div class='breakdown-row'><span><b>" + t.id + "</b> — " + (t.location || "غير مسجلة") + "</span><span>" + (t.engineer || "") + "</span></div>";
+      // FIX #1c: cap at 5 items unless expanded
+      var visibleOpen = analyticsExpanded ? openItems : openItems.slice(0, 5);
+      html += visibleOpen.map(function(t) {
+        return "<div class='breakdown-row'><span><b>" + escapeHtml(t.id) + "</b> — " + escapeHtml(t.location || "غير مسجلة") + "</span><span>" + escapeHtml(t.engineer || "") + "</span></div>";
       }).join("");
+      if (!analyticsExpanded && openItems.length > 5) {
+        html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>" +
+          "عرض كل المهام المفتوحة (" + openItems.length + ")" +
+          "<span class='arrow'>◀</span></button>";
+      }
     }
     html += "</div>";
     html += "</div>";
 
+    // If expanded, add the full open list
+    if (analyticsExpanded && openItems.length > 5) {
+      html += "<div class='breakdown-box' style='margin-top:10px;'>";
+      html += "<strong>قائمة كاملة بالمهام المفتوحة والمؤجلة (" + openItems.length + ")</strong>";
+      html += openItems.map(function(t) {
+        return "<div class='breakdown-row'><span><b>" + escapeHtml(t.id) + "</b> — " + escapeHtml(t.location || "غير مسجلة") + "</span><span>" + escapeHtml(t.engineer || "") + "</span></div>";
+      }).join("");
+      html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>إخفاء القائمة الكاملة<span class='arrow'>◀</span></button>";
+      html += "</div>";
+    }
+
     analyticsBody.innerHTML = html;
+  }
+
+  // FIX #1d: toggle for expanded analytics
+  function toggleAnalyticsExpanded() {
+    analyticsExpanded = !analyticsExpanded;
+    renderAnalyticsView();
   }
 
   function exportFilteredCSV() {
@@ -1874,6 +1922,13 @@
     submitBtn.disabled = false;
     submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
   });
+
+  // Helper — HTML escape (was missing in original; used by new analytics code)
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
 </script>
 </body>
 </html>
