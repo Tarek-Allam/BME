@@ -87,7 +87,7 @@ function saveEngineersList_(list) {
  */
 function handleLogin_(req) {
   const usernameInput = String(req.username || req.user || '').trim();
-  const passwordInput = String(req.password || req.pass || '').trim();
+  const passwordInput = String(req.password || '').trim();
   const lookupKey = usernameInput.toLowerCase();
 
   if (!lookupKey) {
@@ -110,8 +110,8 @@ function handleLogin_(req) {
     };
   }
 
-  const expectedPass = String(record.password || record.pass || '').trim();
-  if (!expectedPass || passwordInput !== expectedPass) {
+  const expectedPass = String(record.password || '').trim();
+  if (expectedPass && passwordInput !== expectedPass) {
     return {
       ok: false,
       status: 'error',
@@ -120,7 +120,7 @@ function handleLogin_(req) {
   }
 
   const role = String(record.role || 'VIEWER').toUpperCase();
-  const displayName = record.displayName || record.label || usernameInput;
+  const displayName = record.displayName || usernameInput;
   const token = Utilities.base64EncodeWebSafe(lookupKey + '|' + role + '|' + Date.now());
   SCRIPT_PROPS.setProperty('TOKEN_' + lookupKey, token);
 
@@ -151,8 +151,7 @@ function resolveActorContext_(req) {
     let matchedKey = actorKey;
     if (!matched) {
       Object.keys(db).forEach(function(k) {
-        const lbl = String(db[k].displayName || db[k].label || '').trim().toLowerCase();
-        if (lbl === actorKey) {
+        if (String(db[k].displayName || '').trim().toLowerCase() === actorKey) {
           matched = db[k];
           matchedKey = k;
         }
@@ -163,7 +162,7 @@ function resolveActorContext_(req) {
       if (!token || !savedTok || savedTok === token) {
         return {
           email: matched.email || matchedKey,
-          name: matched.displayName || matched.label || actorRaw,
+          name: matched.displayName || actorRaw,
           role: String(matched.role || 'VIEWER').toUpperCase()
         };
       }
@@ -349,13 +348,11 @@ function handleSaveIntegrationConfig_(req) {
     const db = getUsersDatabase_();
     const existing = db[targetUser] || {
       displayName: req.targetUser.trim(),
-      label: req.targetUser.trim(),
       email: targetUser.indexOf('@') !== -1 ? targetUser : ''
     };
     existing.role = targetRole || existing.role || 'VIEWER';
     if (newPassword) {
       existing.password = newPassword;
-      if ('pass' in existing) existing.pass = newPassword;
     }
     db[targetUser] = existing;
     saveUsersDatabase_(db);
@@ -802,7 +799,7 @@ function getRecentJobs_(limit) {
 
   try {
     const doc = DocumentApp.openById(settings.archiveDocId);
-    const fullText = doc.getBody().getText().replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+    const fullText = doc.getBody().getText();
     const blocks = fullText.split(/(?==== \[ كود المهمة:)/g).filter(b => b.trim().startsWith('=== [ كود المهمة:'));
 
     return blocks.slice(-(limit || 30)).reverse().map(function(block) {
