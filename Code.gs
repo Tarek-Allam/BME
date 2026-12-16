@@ -5,8 +5,21 @@ const DEFAULT_DAILY_LOG_DOC_ID = 'ضع_هنا_معرف_مستند_اليوميا
 const DEFAULT_ARCHIVE_DOC_ID   = 'ضع_هنا_معرف_مستند_التوثيق';
 const DEFAULT_DRIVE_FOLDER_ID  = '';
 
-// بيانات المستخدمين وكلمات المرور تُخزَّن وتُدار من ScriptProperties الخاصة بالملف (AUTH_USERS_JSON / USERS_DB_JSON)
-// ولا يتم تضمين أسماء مستخدمين أو كلمات مرور صريحة داخل الكود المصدري.
+// المستخدمون الافتراضيون وكلمات المرور وصلاحياتهم (تُدمج مع ScriptProperties: AUTH_USERS_JSON / USERS_DB_JSON)
+const DEFAULT_USERS_DB = {
+  'tarek': {
+    password: '123',
+    role: 'ADMIN',
+    displayName: 'Tarek',
+    email: 'tarekallam.bme@gmail.com'
+  },
+  'tarekallam.bme@gmail.com': {
+    password: '123',
+    role: 'ADMIN',
+    displayName: 'Tarek',
+    email: 'tarekallam.bme@gmail.com'
+  }
+};
 
 const DEFAULT_ENGINEERS = ['طارق علام', 'عمرو عباس', 'محمد ابراهيم', 'حسام طلعت'];
 
@@ -52,10 +65,14 @@ function getUsersDatabase_() {
   }
 
   const db = {};
+  Object.keys(DEFAULT_USERS_DB).forEach(function(k) {
+    const key = normalizeAuthText_(k).toLowerCase();
+    db[key] = Object.assign({}, DEFAULT_USERS_DB[k]);
+  });
   Object.keys(stored || {}).forEach(function(k) {
     const key = normalizeAuthText_(k).toLowerCase();
     if (key && stored[k]) {
-      db[key] = Object.assign({}, stored[k]);
+      db[key] = Object.assign({}, db[key] || {}, stored[k]);
     }
   });
   return db;
