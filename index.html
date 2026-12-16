@@ -633,7 +633,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbyMP-ZiRrEf8XHyWpTsu3PM540hcEcFmbJxjrganzBoqDEw4YtF-lfinUVJ-xpvdHouBA/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFsVjsp4eGRtM9YEFl0Tz3Wj2txy1q9gcBKOAC-emL1eOXOii3oeAAnYMu6zBSWxXdfQ/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -915,8 +915,8 @@
 
   document.getElementById("loginForm").addEventListener("submit", async function(e) {
     e.preventDefault();
-    var u = (document.getElementById("usernameInput").value || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g, "").trim();
-    var p = (document.getElementById("passwordInput").value || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g, "").trim();
+    var u = document.getElementById("usernameInput").value.trim();
+    var p = document.getElementById("passwordInput").value.trim();
     var btn = document.getElementById("loginBtn");
     var msg = document.getElementById("loginStatusMsg");
 
