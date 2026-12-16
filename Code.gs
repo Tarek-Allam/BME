@@ -87,7 +87,7 @@ function saveEngineersList_(list) {
  */
 function handleLogin_(req) {
   const usernameInput = String(req.username || req.user || '').trim();
-  const passwordInput = String(req.password || '').trim();
+  const passwordInput = String(req.password || req.pass || '').trim();
   const lookupKey = usernameInput.toLowerCase();
 
   if (!lookupKey) {
@@ -110,8 +110,8 @@ function handleLogin_(req) {
     };
   }
 
-  const expectedPass = String(record.password || '').trim();
-  if (expectedPass && passwordInput !== expectedPass) {
+  const expectedPass = String(record.password || record.pass || '').trim();
+  if (!expectedPass || passwordInput !== expectedPass) {
     return {
       ok: false,
       status: 'error',
@@ -120,7 +120,7 @@ function handleLogin_(req) {
   }
 
   const role = String(record.role || 'VIEWER').toUpperCase();
-  const displayName = record.displayName || usernameInput;
+  const displayName = record.displayName || record.label || usernameInput;
   const token = Utilities.base64EncodeWebSafe(lookupKey + '|' + role + '|' + Date.now());
   SCRIPT_PROPS.setProperty('TOKEN_' + lookupKey, token);
 
@@ -151,7 +151,8 @@ function resolveActorContext_(req) {
     let matchedKey = actorKey;
     if (!matched) {
       Object.keys(db).forEach(function(k) {
-        if (String(db[k].displayName || '').trim().toLowerCase() === actorKey) {
+        const lbl = String(db[k].displayName || db[k].label || '').trim().toLowerCase();
+        if (lbl === actorKey) {
           matched = db[k];
           matchedKey = k;
         }
@@ -162,7 +163,7 @@ function resolveActorContext_(req) {
       if (!token || !savedTok || savedTok === token) {
         return {
           email: matched.email || matchedKey,
-          name: matched.displayName || actorRaw,
+          name: matched.displayName || matched.label || actorRaw,
           role: String(matched.role || 'VIEWER').toUpperCase()
         };
       }
@@ -348,11 +349,13 @@ function handleSaveIntegrationConfig_(req) {
     const db = getUsersDatabase_();
     const existing = db[targetUser] || {
       displayName: req.targetUser.trim(),
+      label: req.targetUser.trim(),
       email: targetUser.indexOf('@') !== -1 ? targetUser : ''
     };
     existing.role = targetRole || existing.role || 'VIEWER';
     if (newPassword) {
       existing.password = newPassword;
+      if ('pass' in existing) existing.pass = newPassword;
     }
     db[targetUser] = existing;
     saveUsersDatabase_(db);
