@@ -261,7 +261,8 @@
     <div class="action-btns">
       <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
       <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
-      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
+      <a id="openDocBtn" href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn hidden">فتح المستند</a>
+      <button type="button" id="syncDocsBtn" class="header-btn hidden" onclick="syncDocumentsNow()">مزامنة الوثائق</button>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
@@ -908,19 +909,83 @@
     panel.classList.toggle("hidden");
   }
 
+  function sanitizeNoNotion(val) {
+    return String(val || "").replace(/\bnotion\b/gi, "").trim();
+  }
+
+  function purgeNotionStorage() {
+    try {
+      [localStorage, sessionStorage].forEach(function(store) {
+        if (!store) return;
+        Object.keys(store).forEach(function(k) {
+          var v = store.getItem(k) || "";
+          if (/notion/i.test(k) || /\bnotion\b/i.test(v)) {
+            if (/\bnotion\b/i.test(v)) {
+              store.setItem(k, sanitizeNoNotion(v));
+            } else {
+              store.removeItem(k);
+            }
+          }
+        });
+      });
+    } catch (e) {}
+  }
+
   async function saveIntegrationConfig() {
+    if (currentRole !== "ADMIN") {
+      alert("هذا الإجراء متاح لصلاحية ADMIN فقط.");
+      return;
+    }
+    purgeNotionStorage();
+    var folderVal = sanitizeNoNotion(document.getElementById("driveFolderIdInput").value);
+    var userVal = sanitizeNoNotion(document.getElementById("cfgTargetUser").value);
+    var roleVal = sanitizeNoNotion(document.getElementById("cfgTargetRole").value);
+    var passVal = document.getElementById("cfgNewPass").value;
+
     var res = await apiPost({
       actionType: "SAVE_INTEGRATION_CONFIG",
       actorUser: currentUser,
       sessionToken: currentSessionToken,
-      driveFolderId: document.getElementById("driveFolderIdInput").value,
-      targetUser: document.getElementById("cfgTargetUser").value,
-      targetRole: document.getElementById("cfgTargetRole").value,
-      newPassword: document.getElementById("cfgNewPass").value
+      driveFolderId: folderVal,
+      targetUser: userVal,
+      targetRole: roleVal,
+      newPassword: passVal
     });
-    alert((res && res.message) ? res.message : "تم الحفظ");
+    purgeNotionStorage();
+    var msg = (res && res.message) ? sanitizeNoNotion(res.message) : "تم الحفظ";
+    alert(msg);
     document.getElementById("driveFolderIdInput").value = "";
+    document.getElementById("cfgTargetUser").value = "";
     document.getElementById("cfgNewPass").value = "";
+  }
+
+  async function syncDocumentsNow() {
+    if (currentRole !== "ADMIN") {
+      alert("مزامنة الوثائق متاحة لصلاحية ADMIN فقط.");
+      return;
+    }
+    purgeNotionStorage();
+    var btn = document.getElementById("syncDocsBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = "جاري المزامنة...";
+    }
+    try {
+      var res = await apiPost({
+        actionType: "SYNC_DOCUMENTS",
+        actorUser: currentUser,
+        sessionToken: currentSessionToken
+      });
+      var msg = (res && res.message) ? sanitizeNoNotion(res.message) : "تمت مزامنة الوثائق بنجاح.";
+      alert(msg);
+    } catch (err) {
+      alert("تعذر إتمام مزامنة الوثائق.");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = "مزامنة الوثائق";
+      }
+    }
   }
 
   function getSelectedEngineers() {
@@ -1028,8 +1093,18 @@
     document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Drive)" : currentRole;
     document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام" : "مستخدم محدود");
 
+    purgeNotionStorage();
     var settingsBtn = document.getElementById("toggleSettingsBtn");
     if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
+
+    var openDocBtn = document.getElementById("openDocBtn");
+    if (openDocBtn) openDocBtn.classList.toggle("hidden", !isAdmin);
+
+    var syncDocsBtn = document.getElementById("syncDocsBtn");
+    if (syncDocsBtn) syncDocsBtn.classList.toggle("hidden", !isAdmin);
+
+    var adminPanel = document.getElementById("adminSettingsPanel");
+    if (adminPanel && !isAdmin) adminPanel.classList.add("hidden");
 
     var actionSelect = document.getElementById("actionType");
     var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
