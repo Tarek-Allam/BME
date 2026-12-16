@@ -262,6 +262,8 @@
       <a href="device_sops_hub.html" class="header-btn">فهرس SOPs الأجهزة</a>
       <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
       <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
+      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.wvtpd5mzkruy" target="_blank" rel="noopener noreferrer" class="header-btn">سجل اليوميات (Daily Log)</a>
+      <button type="button" id="syncDailyLogBtn" class="header-btn hidden" onclick="syncDailyLogAction()">مزامنة اليوميات</button>
       <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
     </div>
   </div>
@@ -431,7 +433,7 @@
               <option value="REXONE EYE Resono Dry Eye Treatment">REXONE EYE Resono Dry Eye Treatment</option>
               <option value="SBM Dry Eye Diagnostics OS-1000">SBM Dry Eye Diagnostics OS-1000</option>
               <option value="Peschke PXL Corneal Cross linking SAPPHIRE 318">Peschke PXL Corneal Cross linking SAPPHIRE 318</option>
-              <option value="Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer">Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer</option>
+              <option value="STERLINK FPS-15s Plus / FPS-15SP">STERLINK FPS-15s Plus / FPS-15SP</option>
               <option value="ENBIO Autoclave">ENBIO Autoclave</option>
               <option value="W&H Autoclave">W&H Autoclave</option>
               <option value="NEW_DEVICE">إضافة جهاز جديد...</option>
@@ -620,7 +622,7 @@
 </div>
 
 <script>
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwJB-_d0C8it0zmndFXhBx7cErrt0FOq4uuk8MQJfAIrGVwM6GPcOD1EpURyk488OlM/exec"; // 
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzF5zLehhnAhuLWu0Mm96VFzlv4vkH8EaMC1CkAHPrxojmuaisSB_bRb6kjNjJgcP31eQ/exec"; // 
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -923,6 +925,36 @@
     document.getElementById("cfgNewPass").value = "";
   }
 
+  async function syncDailyLogAction() {
+    var btn = document.getElementById("syncDailyLogBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = "جاري مزامنة اليوميات...";
+    }
+    try {
+      var res = await apiPost({
+        actionType: "SYNC_DAILY_LOG",
+        tabId: "t.wvtpd5mzkruy",
+        actorUser: currentUser,
+        sessionToken: currentSessionToken
+      });
+      alert((res && res.message) ? res.message : "تمت مزامنة سجل اليوميات بنجاح.");
+      if (res && (res.status === "success" || res.ok)) {
+        await loadCases();
+        if (!document.getElementById("analyticsBody").classList.contains("hidden")) {
+          await loadAnalyticsData();
+        }
+      }
+    } catch (e) {
+      alert("حدث خطأ أثناء مزامنة سجل اليوميات: " + e.message);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = "مزامنة اليوميات";
+      }
+    }
+  }
+
   function getSelectedEngineers() {
     var checked = [];
     document.querySelectorAll(".eng-multi-chk:checked").forEach(function(cb) {
@@ -1030,6 +1062,8 @@
 
     var settingsBtn = document.getElementById("toggleSettingsBtn");
     if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
+    var syncLogBtn = document.getElementById("syncDailyLogBtn");
+    if (syncLogBtn) syncLogBtn.classList.toggle("hidden", !isAdmin);
 
     var actionSelect = document.getElementById("actionType");
     var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
@@ -1123,7 +1157,7 @@
         checklistKey: "Optovue XR Avanti — System Data Collection & Verification"
       }
     ],
-    "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer": [
+    "STERLINK FPS-15s Plus / FPS-15SP": [
       {
         code: "SOP-FPS-PPM-001",
         title: "Preventive Maintenance (PPM) – STERLINK FPS-15SP",

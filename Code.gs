@@ -1,7 +1,8 @@
 const SCRIPT_PROPS = PropertiesService.getScriptProperties();
 
 // المعرّفات الافتراضية للمستندات والمجلدات (يمكن تعديلها من واجهة الإعدادات بواسطة ADMIN)
-const DEFAULT_DAILY_LOG_DOC_ID = 'ضع_هنا_معرف_مستند_اليوميات';
+const DEFAULT_DAILY_LOG_DOC_ID = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
+const DAILY_LOG_TAB_ID         = 't.wvtpd5mzkruy';
 const DEFAULT_ARCHIVE_DOC_ID   = '1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk';
 const DEFAULT_DRIVE_FOLDER_ID  = '';
 
@@ -392,7 +393,8 @@ function getSystemBootstrap(req) {
       canSyncDocuments: true,
       dailyLogDocId: settings.dailyLogDocId,
       archiveDocId: settings.archiveDocId,
-      dailyLogDocUrl: settings.dailyLogDocId ? `https://docs.google.com/document/d/${settings.dailyLogDocId}/edit` : '',
+      dailyLogDocUrl: settings.dailyLogDocId ? `https://docs.google.com/document/d/${settings.dailyLogDocId}/edit?tab=${DAILY_LOG_TAB_ID}` : '',
+      dailyLogTabId: DAILY_LOG_TAB_ID,
       archiveDocUrl: settings.archiveDocId ? `https://docs.google.com/document/d/${settings.archiveDocId}/edit` : ''
     } : {
       canViewDocument: false,
@@ -676,6 +678,15 @@ function cleanupLegacyNotionProps_() {
   });
 }
 
+
+function normalizePlasmaDeviceName_(name) {
+  const cleaned = String(name || '').replace(/\s*\(التعقيم البلازمي\)/g, '').trim();
+  if (/sterlink|fps-15s/i.test(cleaned)) {
+    return 'STERLINK FPS-15s Plus / FPS-15SP';
+  }
+  return cleaned;
+}
+
 function sanitizeSettingsPayload_(raw) {
   const rawDaily = stripNotionWord_(String(raw.dailyLogDocId || ''));
   const rawArchive = stripNotionWord_(String(raw.archiveDocId || ''));
@@ -725,7 +736,17 @@ function syncDailyLogToSystem(req) {
   }
 
   const logDoc = DocumentApp.openById(settings.dailyLogDocId);
-  const logBody = logDoc.getBody();
+  let logBody = logDoc.getBody();
+  const targetTabId = String((req && req.tabId) || DAILY_LOG_TAB_ID).trim();
+  if (typeof logDoc.getTabs === 'function') {
+    const tabs = logDoc.getTabs();
+    const matchedTab = tabs.find(function(t) {
+      return t.getId() === targetTabId || /daily\s*log|يوميات/i.test(t.getTitle());
+    });
+    if (matchedTab && typeof matchedTab.asDocumentTab === 'function') {
+      logBody = matchedTab.asDocumentTab().getBody();
+    }
+  }
 
   const archiveDoc = DocumentApp.openById(settings.archiveDocId);
   const archiveBody = archiveDoc.getBody();
@@ -760,6 +781,7 @@ function syncDailyLogToSystem(req) {
 
       const parsed = parseLogEntry_(text, currentDate, serialMap, settings);
       if (!parsed) continue;
+      parsed.deviceName = normalizePlasmaDeviceName_(parsed.deviceName);
 
       const targetSyncDate = String(req.syncDate || '').trim();
       if (targetSyncDate && parsed.reportDate !== targetSyncDate) {
@@ -787,14 +809,17 @@ function syncDailyLogToSystem(req) {
   }
 
   logDoc.saveAndClose();
-  archiveDoc.saveAndClose();
+  if (settings.archiveDocId !== settings.dailyLogDocId) {
+    archiveDoc.saveAndClose();
+  }
 
   return {
     ok: true,
     status: 'success',
+    tabId: targetTabId,
     syncedCount: syncedCount,
     dailyLogs: syncedEntries,
-    message: `تمت مزامنة وترحيل (${syncedCount}) مهمة بنجاح بواسطة ${ctx.name}.`,
+    message: `تمت مزامنة وترحيل (${syncedCount}) بند من تبويب سجل اليوميات (${targetTabId}) بنجاح بواسطة ${ctx.name}.`,
     jobs: getRecentJobs_(30)
   };
 }
