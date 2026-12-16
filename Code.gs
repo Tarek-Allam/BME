@@ -53,7 +53,7 @@ function getUsersDatabase_() {
 
   const db = {};
   Object.keys(stored || {}).forEach(function(k) {
-    const key = String(k || '').trim().toLowerCase();
+    const key = normalizeAuthText_(k).toLowerCase();
     if (key && stored[k]) {
       db[key] = Object.assign({}, stored[k]);
     }
@@ -85,9 +85,15 @@ function saveEngineersList_(list) {
 /**
  * التحقق من تسجيل الدخول وإرجاع البنية المتوافقة مع index.html (status: 'success', token, user, role, engineers)
  */
+function normalizeAuthText_(val) {
+  return String(val || '')
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g, '')
+    .trim();
+}
+
 function handleLogin_(req) {
-  const usernameInput = String(req.username || req.user || '').trim();
-  const passwordInput = String(req.password || '').trim();
+  const usernameInput = normalizeAuthText_(req.username || req.user || req.email || '');
+  const passwordInput = normalizeAuthText_(req.password || req.pass || '');
   const lookupKey = usernameInput.toLowerCase();
 
   if (!lookupKey) {
@@ -99,9 +105,23 @@ function handleLogin_(req) {
   }
 
   const db = getUsersDatabase_();
-  const record = db[lookupKey];
+  let matchedKey = lookupKey;
+  let record = db[lookupKey];
 
-  // إذا كان المستخدم غير مسجل نهائياً في قاعدة البيانات
+  if (!record) {
+    Object.keys(db).forEach(function(k) {
+      if (record) return;
+      const item = db[k] || {};
+      const itemEmail = normalizeAuthText_(item.email || '').toLowerCase();
+      const itemDisplay = normalizeAuthText_(item.displayName || item.name || '').toLowerCase();
+      const itemUser = normalizeAuthText_(item.username || '').toLowerCase();
+      if (lookupKey === itemEmail || lookupKey === itemDisplay || lookupKey === itemUser) {
+        record = item;
+        matchedKey = k;
+      }
+    });
+  }
+
   if (!record) {
     return {
       ok: false,
@@ -110,8 +130,8 @@ function handleLogin_(req) {
     };
   }
 
-  const expectedPass = String(record.password || '').trim();
-  if (expectedPass && passwordInput !== expectedPass) {
+  const expectedPass = normalizeAuthText_(record.password || '');
+  if (!expectedPass || passwordInput !== expectedPass) {
     return {
       ok: false,
       status: 'error',
@@ -119,10 +139,10 @@ function handleLogin_(req) {
     };
   }
 
-  const role = String(record.role || 'VIEWER').toUpperCase();
-  const displayName = record.displayName || usernameInput;
-  const token = Utilities.base64EncodeWebSafe(lookupKey + '|' + role + '|' + Date.now());
-  SCRIPT_PROPS.setProperty('TOKEN_' + lookupKey, token);
+  const role = normalizeAuthText_(record.role || 'VIEWER').toUpperCase() || 'VIEWER';
+  const displayName = normalizeAuthText_(record.displayName || record.name || usernameInput) || usernameInput;
+  const token = Utilities.base64EncodeWebSafe(matchedKey + '|' + role + '|' + Date.now());
+  SCRIPT_PROPS.setProperty('TOKEN_' + matchedKey, token);
 
   return {
     ok: true,
