@@ -659,6 +659,24 @@
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
   var checklistsData = FALLBACK_CHECKLISTS;
 
+  function parseApiPayload(rawText) {
+    const trimmed = String(rawText ?? "").trim();
+    if (!trimmed) {
+      throw new Error("استجابة الخادم فارغة (Empty response)");
+    }
+    try {
+      return JSON.parse(trimmed);
+    } catch (_) {
+      // Handle JSONP-style responses such as handleJSON({...});
+      const jsonpMatch = trimmed.match(/^[a-zA-Z_$][\w$]*\s*\(([\s\S]*?)\)\s*;?$/);
+      if (jsonpMatch && jsonpMatch[1]) {
+        return JSON.parse(jsonpMatch[1].trim());
+      }
+      const preview = trimmed.slice(0, 120).replace(/\s+/g, " ");
+      throw new Error('رد الخادم ليس JSON صالحًا (' + preview + ')');
+    }
+  }
+
   async function apiPost(bodyObj) {
     try {
       var payloadWithAuth = Object.assign({}, bodyObj);
@@ -671,9 +689,19 @@
         body: JSON.stringify(payloadWithAuth)
       });
       const text = await response.text();
-      return JSON.parse(text);
+      if (!response.ok) {
+        return {
+          status: "error",
+          message: "خطأ من الخادم (HTTP " + response.status + "): " + text.slice(0, 140)
+        };
+      }
+      return parseApiPayload(text);
     } catch (err) {
-      return { status: "error", message: "تعذر الاتصال بالخادم: " + err.message };
+      var msg = (err && err.message) ? err.message : String(err);
+      if (msg.indexOf("رد الخادم ليس JSON صالحًا") !== -1 || msg.indexOf("استجابة الخادم فارغة") !== -1) {
+        return { status: "error", message: msg };
+      }
+      return { status: "error", message: "تعذر الاتصال بالخادم: " + msg };
     }
   }
 
