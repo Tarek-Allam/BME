@@ -31,46 +31,28 @@
     body { background-color: var(--bg-color); margin: 0; padding: 24px 12px; color: var(--text-main); direction: rtl; text-align: right; line-height: 1.6; }
     .container { max-width: 760px; margin: 0 auto; }
 
-    .login-wrapper {
-      background: var(--card-bg); padding: 32px 28px; border-radius: var(--radius);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); border: 1px solid var(--border-color);
-      max-width: 420px; margin: 60px auto;
-    }
+    .login-wrapper { background: var(--card-bg); padding: 32px 28px; border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); border: 1px solid var(--border-color); max-width: 420px; margin: 60px auto; }
     .login-header { text-align: center; margin-bottom: 24px; }
     .login-header h2 { margin: 0; color: #0a2540; font-size: 22px; font-weight: 800; }
     .login-header p { font-size: 13px; color: #666; margin-top: 6px; }
 
-    .profile-card {
-      background: linear-gradient(135deg, #0a2540 0%, #0052cc 100%);
-      color: white; padding: 20px 24px; border-radius: var(--radius);
-      margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
-    }
+    .profile-card { background: linear-gradient(135deg, #0a2540 0%, #0052cc 100%); color: white; padding: 20px 24px; border-radius: var(--radius); margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15); }
     .profile-info h3 { margin: 0 0 2px 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .profile-info p { margin: 0; font-size: 13px; color: #d0e2ff; }
     .badge-verified { background: rgba(255, 255, 255, 0.2); font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: normal; }
 
     .action-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .header-btn {
-      background-color: #ffffff; color: #0052cc; padding: 8px 14px; border-radius: 8px; text-decoration: none;
-      font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: all 0.2s ease;
-    }
+    .header-btn { background-color: #ffffff; color: #0052cc; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: all 0.2s ease; }
     .header-btn:hover { background-color: var(--accent-blue); transform: translateY(-1px); }
 
-    .form-wrapper {
-      background: var(--card-bg); padding: 28px; border-radius: var(--radius);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid rgba(0,0,0,0.03);
-    }
+    .form-wrapper { background: var(--card-bg); padding: 28px; border-radius: var(--radius); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid rgba(0,0,0,0.03); }
     .form-header { margin-bottom: 24px; border-bottom: 2px solid var(--bg-color); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .form-header h2 { margin: 0; font-size: 20px; color: #0a2540; font-weight: 800; }
 
     .btn-logout { background-color: #ffe8e8; color: #da1e28; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-logout:hover { background-color: #f8b4b4; }
 
-    .analytics-panel {
-      background: #f0f4f8; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 20px;
-    }
+    .analytics-panel { background: #f0f4f8; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
     .analytics-title { font-size: 15px; font-weight: 800; color: #0a2540; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .analytics-content { font-size: 13px; color: #334155; }
     .badge-status { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: 6px; margin-bottom: 4px; }
@@ -90,108 +72,30 @@
     .breakdown-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eef2f6; }
     .breakdown-row:last-child { border-bottom: none; }
 
-    .analytics-toggle-btn {
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 8px 14px; font-size: 13px; font-weight: 700; color: #0a2540;
-      cursor: pointer; width: 100%; text-align: right;
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 8px;
-    }
+    .analytics-toggle-btn { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: #0a2540; cursor: pointer; width: 100%; text-align: right; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
     .analytics-toggle-btn:hover { background: #f8fafc; }
     .analytics-toggle-btn .arrow { transition: transform 0.2s; display: inline-block; }
-    .analytics-toggle-btn[aria-expanded="true"] .arrow { transform: rotate(90deg); }
 
-    .demo-alert-banner {
-      background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f59e0b;
-      border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px;
-    }
+    .demo-alert-banner { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f59e0b; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; }
 
-    .sn-history-card {
-      background: #f8fafc; border: 1px solid #93c5fd; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 12px;
-    }
+    .sn-history-card { background: #f8fafc; border: 1px solid #93c5fd; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 12px; }
     .sn-history-card h4 { margin: 0 0 8px 0; color: #1e40af; font-size: 13px; }
     .sn-history-item { padding: 6px 0; border-bottom: 1px dashed #cbd5e1; }
     .sn-history-item:last-child { border-bottom: none; }
 
-    .sop-reader-box {
-      background: #ffffff;
-      border: 1.5px solid #93c5fd;
-      border-right: 5px solid #0f62fe;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .sop-reader-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .sop-code-pill {
-      background: #0f62fe;
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 20px;
-    }
-    .sop-safety-alert {
-      background: #fff8db;
-      color: #7a5200;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      margin: 8px 0;
-    }
-    .sop-steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .sop-step-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #dbe2ea;
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .sop-step-card:hover {
-      border-color: #0f62fe;
-      background: #f0f6ff;
-    }
-    .sop-step-card input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 3px;
-      accent-color: #0f62fe;
-      flex-shrink: 0;
-    }
-    .sop-step-body strong {
-      display: block;
-      font-size: 13px;
-      color: #0a2540;
-    }
-    .sop-step-body span {
-      display: block;
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-    }
+    .sop-reader-box { background: #ffffff; border: 1.5px solid #93c5fd; border-right: 5px solid #0f62fe; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .sop-reader-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .sop-code-pill { background: #0f62fe; color: #fff; font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 20px; }
+    .sop-safety-alert { background: #fff8db; color: #7a5200; border: 1px solid #f59e0b; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 700; margin: 8px 0; }
+    .sop-steps-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .sop-step-card { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1px solid #dbe2ea; border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: all 0.15s ease; }
+    .sop-step-card:hover { border-color: #0f62fe; background: #f0f6ff; }
+    .sop-step-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: #0f62fe; flex-shrink: 0; }
+    .sop-step-body strong { display: block; font-size: 13px; color: #0a2540; }
+    .sop-step-body span { display: block; font-size: 12px; color: #475569; margin-top: 2px; }
 
     .eng-multi-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .eng-check-pill {
-      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1;
-      border-radius: 20px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
+    .eng-check-pill { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .eng-check-pill input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--primary-color); }
 
     .eng-manager-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 12px; }
@@ -215,26 +119,16 @@
     .helper-hint { font-size: 11.5px; color: #52606d; margin-top: 4px; display: block; }
     .autofill-badge { font-size: 11.5px; color: #0e6027; background: #def8ee; padding: 4px 10px; border-radius: 6px; margin-top: 6px; display: inline-block; font-weight: 700; }
 
-    select, input[type="text"], input[type="password"], input[type="date"], input[type="time"], input[type="file"], textarea {
-      width: 100%; padding: 10px 12px; font-size: 14px;
-      border: 1.5px solid var(--border-color); border-radius: 8px; background-color: #fff; color: var(--text-main);
-      transition: all 0.2s ease-in-out;
-    }
+    select, input[type="text"], input[type="password"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="file"], textarea { width: 100%; padding: 10px 12px; font-size: 14px; border: 1.5px solid var(--border-color); border-radius: 8px; background-color: #fff; color: var(--text-main); transition: all 0.2s ease-in-out; }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15); }
     textarea { resize: vertical; min-height: 80px; }
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .btn-submit {
-      width: 100%; padding: 14px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px;
-      font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 12px rgba(15, 98, 254, 0.25);
-    }
+    .btn-submit { width: 100%; padding: 14px; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 12px rgba(15, 98, 254, 0.25); }
     .btn-submit:hover { background-color: var(--primary-hover); }
-    .btn-reset {
-      width: 100%; padding: 10px; background-color: #eef2f6; color: #334155; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px;
-    }
+    .btn-reset { width: 100%; padding: 10px; background-color: #eef2f6; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-reset:hover { background-color: #e2e8f0; }
     .btn-analytics { background-color: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
     .btn-analytics:hover { background-color: #059669; }
@@ -243,32 +137,17 @@
     .status-success { background-color: var(--success-bg); color: var(--success-text); border: 1px solid #a7e1c4; }
     .status-error { background-color: var(--error-bg); color: var(--error-text); border: 1px solid #f8b4b4; }
 
-    /* Quick Add Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,.55);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 9999; padding: 16px;
-    }
-    .modal-card {
-      background: #fff; border-radius: 14px; max-width: 560px; width: 100%;
-      max-height: 92vh; overflow: auto; padding: 22px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #eef2f6;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+    .modal-card { background: #fff; border-radius: 14px; max-width: 560px; width: 100%; max-height: 92vh; overflow: auto; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #eef2f6; }
     .modal-head h3 { margin: 0; font-size: 18px; color: #0a2540; }
-    .modal-close {
-      background: #e5e7eb; border: none; padding: 6px 12px; border-radius: 6px;
-      cursor: pointer; font-size: 16px; font-weight: 800; color: #111827;
-    }
+    .modal-close { background: #e5e7eb; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 800; color: #111827; }
     .modal-close:hover { background: #d1d5db; }
   </style>
 </head>
 <body>
 
-<!-- ═══════════════════ LOGIN SECTION ═══════════════════ -->
+<!-- ═══ LOGIN ═══ -->
 <div id="loginSection" class="login-wrapper">
   <div class="login-header">
     <h2>تسجيل الدخول للنظام</h2>
@@ -288,7 +167,7 @@
   <div id="loginStatusMsg" class="status-msg"></div>
 </div>
 
-<!-- ═══════════════════ MAIN APP SECTION ═══════════════════ -->
+<!-- ═══ MAIN APP ═══ -->
 <div id="mainAppSection" class="container hidden">
 
   <div class="profile-card">
@@ -343,7 +222,7 @@
       </div>
     </div>
 
-    <!-- ═══════════════════ ANALYTICS ═══════════════════ -->
+    <!-- Analytics -->
     <div class="analytics-panel">
       <div class="analytics-title">
         <span>تحليل بيانات المهام والحالات والمهندسين</span>
@@ -363,7 +242,7 @@
       </div>
     </div>
 
-    <!-- ═══════════════════ MAIN FORM ═══════════════════ -->
+    <!-- Main Form -->
     <form id="medicalForm">
 
       <div class="form-section" style="background-color: var(--accent-blue); border-color: #b8d5ff;">
@@ -494,7 +373,6 @@
             <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
           </div>
 
-          <!-- Device Accessories -->
           <div id="deviceAccessoriesGroup" style="margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
               <strong style="color: #0a2540; font-size: 14px;">ملحقات الجهاز (الطابعة ومصدر التيار UPS والملحقات الإضافية)</strong>
@@ -504,36 +382,18 @@
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
               <div style="font-weight: 700; font-size: 13px; color: #0052cc; margin-bottom: 8px;">1. الطابعة (Printer)</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>النوع (Type):</label>
-                  <input type="text" id="printerType" placeholder="مثال: Laser / Inkjet / Thermal">
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>الموديل (Model):</label>
-                  <input type="text" id="printerModel" placeholder="مثال: HP LaserJet M404dn">
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>الرقم المسلسل (S/N):</label>
-                  <input type="text" id="printerSerial" placeholder="أدخل S/N الطابعة">
-                </div>
+                <div class="form-group" style="margin-bottom: 0;"><label>النوع (Type):</label><input type="text" id="printerType" placeholder="مثال: Laser / Inkjet / Thermal"></div>
+                <div class="form-group" style="margin-bottom: 0;"><label>الموديل (Model):</label><input type="text" id="printerModel" placeholder="مثال: HP LaserJet M404dn"></div>
+                <div class="form-group" style="margin-bottom: 0;"><label>الرقم المسلسل (S/N):</label><input type="text" id="printerSerial" placeholder="أدخل S/N الطابعة"></div>
               </div>
             </div>
 
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 10px;">
               <div style="font-weight: 700; font-size: 13px; color: #0052cc; margin-bottom: 8px;">2. مصدر التيار غير المنقطع (UPS)</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>النوع (Type / Capacity):</label>
-                  <input type="text" id="upsType" placeholder="مثال: Online / Line-Interactive 2kVA">
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>الموديل (Model):</label>
-                  <input type="text" id="upsModel" placeholder="مثال: APC Smart-UPS 2200">
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label>الرقم المسلسل (S/N):</label>
-                  <input type="text" id="upsSerial" placeholder="أدخل S/N وحدة UPS">
-                </div>
+                <div class="form-group" style="margin-bottom: 0;"><label>النوع (Type / Capacity):</label><input type="text" id="upsType" placeholder="مثال: Online / Line-Interactive 2kVA"></div>
+                <div class="form-group" style="margin-bottom: 0;"><label>الموديل (Model):</label><input type="text" id="upsModel" placeholder="مثال: APC Smart-UPS 2200"></div>
+                <div class="form-group" style="margin-bottom: 0;"><label>الرقم المسلسل (S/N):</label><input type="text" id="upsSerial" placeholder="أدخل S/N وحدة UPS"></div>
               </div>
             </div>
 
@@ -598,14 +458,8 @@
           </div>
 
           <div class="grid-2 hidden" id="demoDatesGroup" style="margin-top: 16px; background: var(--accent-blue); padding: 12px; border-radius: 8px;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">تاريخ بداية الديمو:</label>
-              <input type="date" id="demoStartDate">
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label style="color: var(--primary-color);">تاريخ نهاية الديمو:</label>
-              <input type="date" id="demoEndDate">
-            </div>
+            <div class="form-group" style="margin-bottom:0;"><label style="color: var(--primary-color);">تاريخ بداية الديمو:</label><input type="date" id="demoStartDate"></div>
+            <div class="form-group" style="margin-bottom:0;"><label style="color: var(--primary-color);">تاريخ نهاية الديمو:</label><input type="date" id="demoEndDate"></div>
           </div>
 
           <div class="form-group" style="margin-top: 16px;">
@@ -637,7 +491,6 @@
             </div>
             <div id="sopObjectiveText" style="font-size:12.5px; color:#334155;"></div>
             <div id="sopSafetyText" class="sop-safety-alert"></div>
-
             <div id="checklistContainer" class="sop-steps-list"></div>
             <span id="checklistSourceHint" class="helper-hint" style="margin-top:8px;">جاري تحميل خطوات SOP...</span>
           </div>
@@ -648,18 +501,9 @@
             <span id="attachmentsHint" class="helper-hint">الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.</span>
           </div>
 
-          <div class="form-group">
-            <label>تفاصيل ما تم تنفيذه:</label>
-            <textarea id="executionNotes" placeholder="خطوات العمل..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>النتائج والتقييم:</label>
-            <textarea id="results" placeholder="حالة الجهاز..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>الأخطاء والملاحظات:</label>
-            <textarea id="errors" placeholder="أي عقبات..."></textarea>
-          </div>
+          <div class="form-group"><label>تفاصيل ما تم تنفيذه:</label><textarea id="executionNotes" placeholder="خطوات العمل..."></textarea></div>
+          <div class="form-group"><label>النتائج والتقييم:</label><textarea id="results" placeholder="حالة الجهاز..."></textarea></div>
+          <div class="form-group"><label>الأخطاء والملاحظات:</label><textarea id="errors" placeholder="أي عقبات..."></textarea></div>
         </div>
       </div>
 
@@ -671,7 +515,7 @@
   </div>
 </div>
 
-<!-- ═══════════════════ QUICK ADD MODAL ═══════════════════ -->
+<!-- ═══ QUICK ADD MODAL ═══ -->
 <div id="quickAddModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="modal-head">
@@ -679,34 +523,68 @@
       <button type="button" class="modal-close" onclick="hideQuickAdd()">×</button>
     </div>
 
+    <div class="form-section" style="background: #f0f9ff; border-color: #93c5fd; margin-bottom: 14px; padding: 12px;">
+      <div style="font-weight: 700; font-size: 13px; color: #0a2540; margin-bottom: 10px;">🕐 التوقيتات</div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>تاريخ الإبلاغ (اليوم والساعة — اتركه فارغاً لوقت القاهرة الآن):</label>
+        <div style="display: flex; gap: 6px;">
+          <input type="datetime-local" id="qReportDate" step="1" style="flex: 1;">
+          <button type="button" class="btn-mini" style="padding: 6px 10px; font-size: 12px; background: #e5e7eb; color: #111827;" onclick="qSetNowCairo()">الآن</button>
+          <button type="button" class="btn-mini" style="padding: 6px 10px; font-size: 12px; background: #e5e7eb; color: #111827;" onclick="document.getElementById('qReportDate').value=''">مسح</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;"><label>الميعاد المطلوب لإنهاء المهمة:</label><input type="datetime-local" id="qDueAt" step="1"></div>
+      <div class="form-group" style="margin-bottom: 0;"><label>الميعاد المتاح لتنفيذها:</label><input type="datetime-local" id="qAvailableAt" step="1"></div>
+    </div>
+
     <div class="form-group">
-      <label>الجهة (Client):</label>
-      <select id="qClient" onchange="quickFillClient()">
-        <option value="">-- اختر جهة مسجلة --</option>
-      </select>
+      <label>الجهة المسجلة (Client):</label>
+      <select id="qClient" onchange="quickFillClient()"><option value="">-- اختر جهة مسجلة --</option></select>
     </div>
     <div class="form-group">
       <label>الجهة (نص جديد):</label>
       <input type="text" id="qLocation" placeholder="اسم المركز / العيادة / المستشفى">
     </div>
+
+    <div class="grid-2">
+      <div class="form-group"><label>القائم بالإبلاغ:</label><input type="text" id="qReporter" placeholder="اسم الشخص المبلّغ"></div>
+      <div class="form-group">
+        <label>طريقة الإبلاغ:</label>
+        <select id="qReportChannel" onchange="qToggleCustomChannel()">
+          <option value="الهاتف">الهاتف</option>
+          <option value="الواتساب">الواتساب</option>
+          <option value="الإيميل">الإيميل</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group hidden" id="qReportChannelCustomGroup">
+      <label>طريقة الإبلاغ (نص جديد):</label>
+      <input type="text" id="qReportChannelCustom" placeholder="حدد طريقة الإبلاغ">
+    </div>
+
     <div class="form-group">
-      <label>الأجهزة المسجلة:</label>
-      <select id="qDeviceDropdown" onchange="quickFillDeviceFromDropdown()">
-        <option value="">-- اختر جهازاً مسجلاً --</option>
-      </select>
+      <label>الأجهزة المسجلة (Devices):</label>
+      <select id="qDeviceDropdown" onchange="quickFillDeviceFromDropdown()"><option value="">-- اختر جهازاً مسجلاً --</option></select>
     </div>
     <div class="form-group">
-      <label>الجهاز (نوع):</label>
-      <select id="qDevice">
-        <option value="">-- اختر جهازاً --</option>
-      </select>
+      <label>نوع الجهاز:</label>
+      <select id="qDevice"><option value="">-- اختر جهازاً --</option></select>
+    </div>
+    <div class="form-group hidden" id="qDeviceCustomGroup">
+      <label>اسم الجهاز الجديد:</label>
+      <input type="text" id="qDeviceCustom" placeholder="اكتب اسم الجهاز الجديد">
+    </div>
+
+    <div class="form-group">
+      <label>الرقم التسلسلي (S/N) — الأرقام المسجلة:</label>
+      <select id="qSerial" onchange="quickFillSerial()"><option value="">-- اختر S/N مسجل --</option></select>
     </div>
     <div class="form-group">
-      <label>الرقم التسلسلي (S/N):</label>
-      <select id="qSerial" onchange="quickFillSerial()">
-        <option value="">-- اختر S/N مسجل --</option>
-      </select>
+      <label>الرقم التسلسلي (نص جديد):</label>
+      <input type="text" id="qSerialCustom" placeholder="اتركه فارغاً ليُكتب NA">
     </div>
+
     <div class="grid-2">
       <div class="form-group">
         <label>الحالة:</label>
@@ -716,19 +594,11 @@
           <option value="مؤجلة">مؤجلة</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>المهندس المكلف:</label>
-        <select id="qEngineer"></select>
-      </div>
+      <div class="form-group"><label>المهندس المكلف:</label><select id="qEngineer"></select></div>
     </div>
-    <div class="form-group">
-      <label>تفاصيل التنفيذ:</label>
-      <textarea id="qDetails" placeholder="اكتب أو أمْلِ تفاصيل الزيارة..."></textarea>
-    </div>
-    <div class="form-group">
-      <label>الأخطاء والملاحظات:</label>
-      <textarea id="qErrors" placeholder="اتركه فارغاً لـ: لا توجد أخطاء"></textarea>
-    </div>
+
+    <div class="form-group"><label>تفاصيل التنفيذ:</label><textarea id="qDetails" placeholder="اكتب أو أمْلِ تفاصيل الزيارة..."></textarea></div>
+    <div class="form-group"><label>الأخطاء والملاحظات:</label><textarea id="qErrors" placeholder="اتركه فارغاً لـ: لا توجد أخطاء"></textarea></div>
 
     <button type="button" class="btn-submit" onclick="submitQuickAdd()" id="qSubmitBtn">إرسال</button>
     <div id="qStatusMsg" class="status-msg"></div>
@@ -736,8 +606,8 @@
 </div>
 
 <script>
-  // ═══════════════════ CONFIG ═══════════════════
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzthUNl_l6ztoxe0SqXiJQSqRCZMoLdNoSh5WK28sf-TB-1F4sGK3TfvcibsIcg9bzFLQ/exec";
+  // ═══ CONFIG ═══
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzrXUWfy62NNUfdqESV-n4IketPibpE_vNMMGYbD4G43mhin91FCObWB4K1woSFBrkA0w/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -756,42 +626,22 @@
     }
   };
 
-  // ═══════════════════ STATE ═══════════════════
-  var currentUser = "";
-  var currentRole = "";
-  var currentSessionToken = "";
+  var currentUser = "", currentRole = "", currentSessionToken = "";
   var loadedCasesData = {};
   var engineersList = ["طارق علام", "عمرو عباس", "محمد ابراهيم", "حسام طلعت"];
   var checklistsData = FALLBACK_CHECKLISTS;
   var analyticsExpanded = false;
 
-  // ═══════════════════ HELPERS ═══════════════════
-  function escapeHtml(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function escapeAttr(s) {
-    return escapeHtml(s).replace(/'/g, "&#39;");
-  }
-  function truncate(str, maxLen) {
-    var s = String(str == null ? "" : str).trim();
-    if (s.length <= maxLen) return s;
-    return s.slice(0, maxLen - 1) + "…";
-  }
+  function escapeHtml(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
+  function truncate(str, maxLen) { var s = String(str == null ? "" : str).trim(); return s.length <= maxLen ? s : s.slice(0, maxLen - 1) + "…"; }
 
-  // ═══════════════════ API ═══════════════════
   async function apiPost(bodyObj) {
     try {
       var payloadWithAuth = Object.assign({}, bodyObj);
       if (currentUser && !payloadWithAuth.actorUser) payloadWithAuth.actorUser = currentUser;
       if (currentSessionToken && !payloadWithAuth.sessionToken) payloadWithAuth.sessionToken = currentSessionToken;
-
-      const response = await fetch(API_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payloadWithAuth)
-      });
+      const response = await fetch(API_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payloadWithAuth) });
       const text = await response.text();
       return JSON.parse(text);
     } catch (err) {
@@ -799,7 +649,6 @@
     }
   }
 
-  // ═══════════════════ CHECKLISTS (SOP) ═══════════════════
   async function loadGitHubChecklists() {
     var hintEl = document.getElementById("checklistSourceHint");
     try {
@@ -820,114 +669,64 @@
     renderChecklistForTask();
   }
 
-  function isSopTemporarilyOptional() {
-    var chk = document.getElementById("bypassSopRequiredChk");
-    return chk ? Boolean(chk.checked) : true;
-  }
-
+  function isSopTemporarilyOptional() { var chk = document.getElementById("bypassSopRequiredChk"); return chk ? Boolean(chk.checked) : true; }
   function toggleSopRequiredMode() { renderChecklistForTask(); }
 
   function updateSopProgressHint(existingHintEl) {
     var hintEl = existingHintEl || document.getElementById("checklistSourceHint");
     var all = document.querySelectorAll(".tech-chk");
     var checked = document.querySelectorAll(".tech-chk:checked");
-    if (hintEl && all.length > 0) {
-      hintEl.innerText = "تم قراءة وتنفيذ: " + checked.length + " من " + all.length + " خطوة في هذا الـ SOP";
-    }
+    if (hintEl && all.length > 0) hintEl.innerText = "تم قراءة وتنفيذ: " + checked.length + " من " + all.length + " خطوة في هذا الـ SOP";
   }
 
-  function renderChecklistForTask() {
-    var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || "";
-    renderChecklistByKey(taskVal);
-  }
+  function renderChecklistForTask() { var taskVal = (document.getElementById("taskSelect") && document.getElementById("taskSelect").value) || ""; renderChecklistByKey(taskVal); }
 
   function renderChecklistByKey(sopKey) {
     var container = document.getElementById("checklistContainer");
     var hintEl = document.getElementById("checklistSourceHint");
     if (!container) return;
-
     var sopObj = (checklistsData && checklistsData[sopKey]) || (checklistsData && checklistsData.default) || FALLBACK_CHECKLISTS.default;
     var sopCode = sopObj.code || "SOP-GEN";
     var sopTitle = sopObj.title || ("إجراء التشغيل القياسي: " + (sopKey || "عام"));
     var sopObjective = sopObj.objective || "";
     var sopSafety = sopObj.safety || "";
     var steps = Array.isArray(sopObj) ? sopObj : (sopObj.steps || []);
-
     document.getElementById("sopCodeBadge").innerText = sopCode;
     document.getElementById("sopTitleText").innerText = sopTitle;
     document.getElementById("sopObjectiveText").innerText = sopObjective ? ("الهدف: " + sopObjective) : "";
-
     var docLinkEl = document.getElementById("sopDocLink");
-    if (docLinkEl) {
-      if (sopObj.docUrl) { docLinkEl.href = sopObj.docUrl; docLinkEl.classList.remove("hidden"); }
-      else { docLinkEl.classList.add("hidden"); }
-    }
-
+    if (docLinkEl) { if (sopObj.docUrl) { docLinkEl.href = sopObj.docUrl; docLinkEl.classList.remove("hidden"); } else docLinkEl.classList.add("hidden"); }
     var safetyEl = document.getElementById("sopSafetyText");
-    if (sopSafety) { safetyEl.innerText = "تنبيه السلامة: " + sopSafety; safetyEl.classList.remove("hidden"); }
-    else { safetyEl.classList.add("hidden"); }
-
+    if (sopSafety) { safetyEl.innerText = "تنبيه السلامة: " + sopSafety; safetyEl.classList.remove("hidden"); } else safetyEl.classList.add("hidden");
     container.innerHTML = "";
     steps.forEach(function (item, idx) {
       var stepNum = item.step || ("0" + (idx + 1));
       var stepTitle = item.title || item.label || "";
       var stepDetail = item.detail || "";
       var checkSummary = sopCode + "-" + stepNum + " (" + stepTitle + ")";
-
-      var lbl = document.createElement("label");
-      lbl.className = "sop-step-card";
-
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.className = "tech-chk";
-      cb.value = checkSummary;
-      cb.dataset.required = item.required ? "true" : "false";
-      cb.onchange = function () { updateSopProgressHint(); };
-
-      var bodyDiv = document.createElement("div");
-      bodyDiv.className = "sop-step-body";
-
+      var lbl = document.createElement("label"); lbl.className = "sop-step-card";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "tech-chk"; cb.value = checkSummary; cb.dataset.required = item.required ? "true" : "false"; cb.onchange = function () { updateSopProgressHint(); };
+      var bodyDiv = document.createElement("div"); bodyDiv.className = "sop-step-body";
       var bypassReq = isSopTemporarilyOptional();
       var isStepReq = Boolean(item.required) && !bypassReq;
       var strong = document.createElement("strong");
       strong.innerText = "خطوة " + stepNum + ": " + stepTitle + (isStepReq ? " * (إلزامي)" : (item.required ? " (إلزامي عند التفعيل)" : ""));
       bodyDiv.appendChild(strong);
-
-      if (stepDetail) {
-        var desc = document.createElement("span");
-        desc.innerText = stepDetail;
-        bodyDiv.appendChild(desc);
-      }
-
-      lbl.appendChild(cb);
-      lbl.appendChild(bodyDiv);
-      container.appendChild(lbl);
+      if (stepDetail) { var desc = document.createElement("span"); desc.innerText = stepDetail; bodyDiv.appendChild(desc); }
+      lbl.appendChild(cb); lbl.appendChild(bodyDiv); container.appendChild(lbl);
     });
-
     updateSopProgressHint(hintEl);
   }
 
-  // ═══════════════════ FILE ATTACHMENTS ═══════════════════
   function renderSelectedFilesHint() {
-    var input = document.getElementById("attachmentsInput");
-    var hint = document.getElementById("attachmentsHint");
+    var input = document.getElementById("attachmentsInput"); var hint = document.getElementById("attachmentsHint");
     if (!input || !hint) return;
-    if (!input.files || input.files.length === 0) {
-      hint.innerText = "الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB.";
-      return;
-    }
-    var totalBytes = 0;
-    var names = [];
-    for (var i = 0; i < input.files.length; i++) {
-      totalBytes += input.files[i].size;
-      names.push(input.files[i].name);
-    }
+    if (!input.files || input.files.length === 0) { hint.innerText = "الحد الأقصى الموصى به للمرفقات في المرة الواحدة هو 15 MB."; return; }
+    var totalBytes = 0; var names = [];
+    for (var i = 0; i < input.files.length; i++) { totalBytes += input.files[i].size; names.push(input.files[i].name); }
     var mb = (totalBytes / (1024 * 1024)).toFixed(2);
-    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-      hint.innerHTML = "<span style='color:#9e1a1a; font-weight:700;'>تحذير: إجمالي الحجم (" + mb + " MB) يتجاوز الحد المسموح (15 MB). يرجى تقليل الملفات.</span>";
-    } else {
-      hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
-    }
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) hint.innerHTML = "<span style='color:#9e1a1a; font-weight:700;'>تحذير: إجمالي الحجم (" + mb + " MB) يتجاوز الحد المسموح (15 MB).</span>";
+    else hint.innerText = "الملفات المحددة (" + input.files.length + "، " + mb + " MB): " + names.join("، ");
   }
 
   function readFilesAsBase64(fileList) {
@@ -937,9 +736,7 @@
       (function (file) {
         tasks.push(new Promise(function (resolve) {
           var reader = new FileReader();
-          reader.onload = function () {
-            resolve({ name: file.name, mimeType: file.type || "application/octet-stream", base64: reader.result });
-          };
+          reader.onload = function () { resolve({ name: file.name, mimeType: file.type || "application/octet-stream", base64: reader.result }); };
           reader.onerror = function () { resolve(null); };
           reader.readAsDataURL(file);
         }));
@@ -948,681 +745,262 @@
     return Promise.all(tasks).then(function (arr) { return arr.filter(Boolean); });
   }
 
-  // ═══════════════════ SESSION ═══════════════════
-  function getSavedSession() {
-    var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || "";
-    var r = sessionStorage.getItem("authRole") || localStorage.getItem("authRole") || "";
-    var tok = sessionStorage.getItem("authToken") || localStorage.getItem("authToken") || "";
-    var logged = (sessionStorage.getItem("isLoggedIn") === "true") || (localStorage.getItem("isLoggedIn") === "true");
-    return (logged && u && tok) ? { user: u, role: r, token: tok } : null;
-  }
+  function getSavedSession() { var u = sessionStorage.getItem("authUser") || localStorage.getItem("authUser") || ""; var r = sessionStorage.getItem("authRole") || localStorage.getItem("authRole") || ""; var tok = sessionStorage.getItem("authToken") || localStorage.getItem("authToken") || ""; var logged = (sessionStorage.getItem("isLoggedIn") === "true") || (localStorage.getItem("isLoggedIn") === "true"); return (logged && u && tok) ? { user: u, role: r, token: tok } : null; }
 
   function saveSession(user, role, token) {
-    sessionStorage.setItem("isLoggedIn", "true");
-    sessionStorage.setItem("authUser", user);
-    sessionStorage.setItem("authRole", role);
-    sessionStorage.setItem("authToken", token);
-    try {
-      localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("authUser", user);
-      localStorage.setItem("authRole", role);
-      localStorage.setItem("authToken", token);
-    } catch (e) {}
+    sessionStorage.setItem("isLoggedIn", "true"); sessionStorage.setItem("authUser", user); sessionStorage.setItem("authRole", role); sessionStorage.setItem("authToken", token);
+    try { localStorage.setItem("isLoggedIn", "true"); localStorage.setItem("authUser", user); localStorage.setItem("authRole", role); localStorage.setItem("authToken", token); } catch (e) {}
   }
 
-  function clearSession() {
-    sessionStorage.clear();
-    try {
-      localStorage.removeItem("isLoggedIn");
-      localStorage.removeItem("authUser");
-      localStorage.removeItem("authRole");
-      localStorage.removeItem("authToken");
-    } catch (e) {}
-  }
+  function clearSession() { sessionStorage.clear(); try { localStorage.removeItem("isLoggedIn"); localStorage.removeItem("authUser"); localStorage.removeItem("authRole"); localStorage.removeItem("authToken"); } catch (e) {} }
 
-  // ═══════════════════ INIT ═══════════════════
   window.addEventListener("DOMContentLoaded", function () {
     loadGitHubChecklists();
     var saved = getSavedSession();
-    if (saved && saved.user && saved.token) {
-      currentUser = saved.user;
-      currentRole = saved.role || "VIEWER";
-      currentSessionToken = saved.token;
-      showMainApp();
-    }
+    if (saved && saved.user && saved.token) { currentUser = saved.user; currentRole = saved.role || "VIEWER"; currentSessionToken = saved.token; showMainApp(); }
   });
 
-  // ═══════════════════ LOGIN ═══════════════════
   document.getElementById("loginForm").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var u = document.getElementById("usernameInput").value.trim();
-    var p = document.getElementById("passwordInput").value.trim();
-    var btn = document.getElementById("loginBtn");
-    var msg = document.getElementById("loginStatusMsg");
-
-    btn.disabled = true;
-    btn.innerText = "جاري التحقق...";
-    msg.style.display = "none";
-
+    var u = document.getElementById("usernameInput").value.trim(); var p = document.getElementById("passwordInput").value.trim();
+    var btn = document.getElementById("loginBtn"); var msg = document.getElementById("loginStatusMsg");
+    btn.disabled = true; btn.innerText = "جاري التحقق..."; msg.style.display = "none";
     var res = await apiPost({ actionType: "LOGIN", username: u, password: p });
-    btn.disabled = false;
-    btn.innerText = "دخول للنظام";
-
+    btn.disabled = false; btn.innerText = "دخول للنظام";
     if (res && res.status === "success" && res.token) {
-      currentUser = res.user || u;
-      currentRole = res.role || "VIEWER";
-      currentSessionToken = res.token;
-      if (Array.isArray(res.engineers) && res.engineers.length > 0) {
-        engineersList = res.engineers;
-      }
-      saveSession(currentUser, currentRole, currentSessionToken);
-      showMainApp();
+      currentUser = res.user || u; currentRole = res.role || "VIEWER"; currentSessionToken = res.token;
+      if (Array.isArray(res.engineers) && res.engineers.length > 0) engineersList = res.engineers;
+      saveSession(currentUser, currentRole, currentSessionToken); showMainApp();
     } else {
-      msg.className = "status-msg status-error";
-      msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!";
-      msg.style.display = "block";
+      msg.className = "status-msg status-error"; msg.innerText = (res && res.message) ? res.message : "اسم المستخدم أو كلمة السر غير صحيحة!"; msg.style.display = "block";
     }
   });
 
-  function toggleAdminSettings() {
-    var panel = document.getElementById("adminSettingsPanel");
-    panel.classList.toggle("hidden");
-  }
+  function toggleAdminSettings() { var panel = document.getElementById("adminSettingsPanel"); panel.classList.toggle("hidden"); }
 
   async function saveIntegrationConfig() {
-    var res = await apiPost({
-      actionType: "SAVE_INTEGRATION_CONFIG",
-      actorUser: currentUser,
-      sessionToken: currentSessionToken,
-      driveFolderId: document.getElementById("driveFolderIdInput").value,
-      targetUser: document.getElementById("cfgTargetUser").value,
-      targetRole: document.getElementById("cfgTargetRole").value,
-      newPassword: document.getElementById("cfgNewPass").value
-    });
+    var res = await apiPost({ actionType: "SAVE_INTEGRATION_CONFIG", actorUser: currentUser, sessionToken: currentSessionToken, driveFolderId: document.getElementById("driveFolderIdInput").value, targetUser: document.getElementById("cfgTargetUser").value, targetRole: document.getElementById("cfgTargetRole").value, newPassword: document.getElementById("cfgNewPass").value });
     alert((res && res.message) ? res.message : "تم الحفظ");
-    document.getElementById("driveFolderIdInput").value = "";
-    document.getElementById("cfgNewPass").value = "";
+    document.getElementById("driveFolderIdInput").value = ""; document.getElementById("cfgNewPass").value = "";
   }
 
-  // ═══════════════════ ENGINEERS ═══════════════════
-  function getSelectedEngineers() {
-    var checked = [];
-    document.querySelectorAll(".eng-multi-chk:checked").forEach(function (cb) { checked.push(cb.value); });
-    return checked.join(" + ");
-  }
-
-  function setSelectedEngineers(engStr) {
-    var parts = (engStr || "").split(/\s*\+\s*|\s*,\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
-    document.querySelectorAll(".eng-multi-chk").forEach(function (cb) {
-      cb.checked = (parts.indexOf(cb.value) !== -1);
-    });
-  }
+  function getSelectedEngineers() { var checked = []; document.querySelectorAll(".eng-multi-chk:checked").forEach(function (cb) { checked.push(cb.value); }); return checked.join(" + "); }
+  function setSelectedEngineers(engStr) { var parts = (engStr || "").split(/\s*\+\s*|\s*,\s*/).map(function (s) { return s.trim(); }).filter(Boolean); document.querySelectorAll(".eng-multi-chk").forEach(function (cb) { cb.checked = (parts.indexOf(cb.value) !== -1); }); }
 
   function renderEngineersUI() {
     var prevSelected = getSelectedEngineers();
-    var container = document.getElementById("engineerCheckboxesContainer");
-    container.innerHTML = "";
-
+    var container = document.getElementById("engineerCheckboxesContainer"); container.innerHTML = "";
     engineersList.forEach(function (eng, idx) {
-      var lbl = document.createElement("label");
-      lbl.className = "eng-check-pill";
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.className = "eng-multi-chk";
-      cb.value = eng;
-      if (!prevSelected && idx === 0) cb.checked = true;
-      lbl.appendChild(cb);
-      lbl.appendChild(document.createTextNode(eng));
-      container.appendChild(lbl);
+      var lbl = document.createElement("label"); lbl.className = "eng-check-pill";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "eng-multi-chk"; cb.value = eng; if (!prevSelected && idx === 0) cb.checked = true;
+      lbl.appendChild(cb); lbl.appendChild(document.createTextNode(eng)); container.appendChild(lbl);
     });
-
     if (prevSelected) setSelectedEngineers(prevSelected);
-
-    var isAdmin = (currentRole === "ADMIN");
-    var adminBox = document.getElementById("engineerAdminBox");
-    adminBox.classList.toggle("hidden", !isAdmin);
-
-    var chips = document.getElementById("engineerChipsContainer");
-    chips.innerHTML = "";
+    var isAdmin = (currentRole === "ADMIN"); var adminBox = document.getElementById("engineerAdminBox"); adminBox.classList.toggle("hidden", !isAdmin);
+    var chips = document.getElementById("engineerChipsContainer"); chips.innerHTML = "";
     engineersList.forEach(function (eng) {
-      var chip = document.createElement("span");
-      chip.className = "eng-chip";
-      chip.appendChild(document.createTextNode(eng));
-      var remBtn = document.createElement("button");
-      remBtn.type = "button";
-      remBtn.title = "حذف " + eng;
-      remBtn.innerText = "×";
-      remBtn.onclick = function () { removeEngineerAction(eng); };
-      chip.appendChild(remBtn);
-      chips.appendChild(chip);
+      var chip = document.createElement("span"); chip.className = "eng-chip"; chip.appendChild(document.createTextNode(eng));
+      var remBtn = document.createElement("button"); remBtn.type = "button"; remBtn.title = "حذف " + eng; remBtn.innerText = "×"; remBtn.onclick = function () { removeEngineerAction(eng); };
+      chip.appendChild(remBtn); chips.appendChild(chip);
     });
   }
 
   async function addEngineerAction() {
-    var input = document.getElementById("newEngineerInput");
-    var name = input.value.trim();
-    if (!name) return alert("أدخل اسم المهندس أولاً.");
-    var res = await apiPost({
-      actionType: "ADD_ENGINEER",
-      actorUser: currentUser,
-      sessionToken: currentSessionToken,
-      engineerName: name
-    });
+    var input = document.getElementById("newEngineerInput"); var name = input.value.trim(); if (!name) return alert("أدخل اسم المهندس أولاً.");
+    var res = await apiPost({ actionType: "ADD_ENGINEER", actorUser: currentUser, sessionToken: currentSessionToken, engineerName: name });
     input.value = "";
-    if (res && res.status === "success") {
-      if (Array.isArray(res.engineers)) {
-        engineersList = res.engineers;
-        renderEngineersUI();
-      }
-      alert(res.message);
-    } else {
-      alert((res && res.message) ? res.message : "تعذر إضافة المهندس.");
-    }
+    if (res && res.status === "success") { if (Array.isArray(res.engineers)) { engineersList = res.engineers; renderEngineersUI(); } alert(res.message); } else alert((res && res.message) ? res.message : "تعذر إضافة المهندس.");
   }
 
   async function removeEngineerAction(name) {
     if (!confirm("هل تريد إزالة (" + name + ") من قائمة المهندسين؟")) return;
-    var res = await apiPost({
-      actionType: "REMOVE_ENGINEER",
-      actorUser: currentUser,
-      sessionToken: currentSessionToken,
-      engineerName: name
-    });
-    if (res && res.status === "success") {
-      if (Array.isArray(res.engineers)) {
-        engineersList = res.engineers;
-        renderEngineersUI();
-      }
-      alert(res.message);
-    } else {
-      alert((res && res.message) ? res.message : "تعذر حذف المهندس.");
-    }
+    var res = await apiPost({ actionType: "REMOVE_ENGINEER", actorUser: currentUser, sessionToken: currentSessionToken, engineerName: name });
+    if (res && res.status === "success") { if (Array.isArray(res.engineers)) { engineersList = res.engineers; renderEngineersUI(); } alert(res.message); } else alert((res && res.message) ? res.message : "تعذر حذف المهندس.");
   }
 
-  // ═══════════════════ MAIN APP ═══════════════════
   function showMainApp() {
-    document.getElementById("loginSection").classList.add("hidden");
-    document.getElementById("mainAppSection").classList.remove("hidden");
-
+    document.getElementById("loginSection").classList.add("hidden"); document.getElementById("mainAppSection").classList.remove("hidden");
     var isAdmin = (currentRole === "ADMIN");
     document.getElementById("roleBadge").innerText = isAdmin ? "Admin (Full Edit, Delete & Drive)" : currentRole;
     document.getElementById("activeUserLabel").innerText = "المستخدم الحالي: " + currentUser + " | الصلاحية: " + (isAdmin ? "مسؤول النظام" : "مستخدم محدود");
-
-    var settingsBtn = document.getElementById("toggleSettingsBtn");
-    if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
-
-    var actionSelect = document.getElementById("actionType");
-    var updateOpt = actionSelect.querySelector("option[value='UPDATE']");
-    var deleteOpt = actionSelect.querySelector("option[value='DELETE']");
-    if (updateOpt) updateOpt.disabled = !isAdmin;
-    if (deleteOpt) deleteOpt.disabled = !isAdmin;
-
-    var resetBtn = document.getElementById("resetCounterBtn");
-    if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
-
-    renderEngineersUI();
-    resetAccessoriesFields();
-    toggleAccessoriesVisibility(document.getElementById("taskSelect").value);
-    renderChecklistForTask();
-    updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
-
+    var settingsBtn = document.getElementById("toggleSettingsBtn"); if (settingsBtn) settingsBtn.classList.toggle("hidden", !isAdmin);
+    var actionSelect = document.getElementById("actionType"); var updateOpt = actionSelect.querySelector("option[value='UPDATE']"); var deleteOpt = actionSelect.querySelector("option[value='DELETE']"); if (updateOpt) updateOpt.disabled = !isAdmin; if (deleteOpt) deleteOpt.disabled = !isAdmin;
+    var resetBtn = document.getElementById("resetCounterBtn"); if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
+    renderEngineersUI(); resetAccessoriesFields(); toggleAccessoriesVisibility(document.getElementById("taskSelect").value); renderChecklistForTask(); updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
     var today = new Date().toISOString().split("T")[0];
     if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
     if (!document.getElementById("endDate").value) document.getElementById("endDate").value = today;
     if (!document.getElementById("demoStartDate").value) document.getElementById("demoStartDate").value = today;
     if (!document.getElementById("demoEndDate").value) document.getElementById("demoEndDate").value = today;
-    if (!document.getElementById("reportTime").value) {
-      var now = new Date();
-      document.getElementById("reportTime").value = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
-    }
-
-    updateJobPreview();
-    loadCases();
+    if (!document.getElementById("reportTime").value) { var now = new Date(); document.getElementById("reportTime").value = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes(); }
+    updateJobPreview(); loadCases();
   }
 
-  function logout() {
-    clearSession();
-    location.reload();
-  }
+  function logout() { clearSession(); location.reload(); }
 
-  // ═══════════════════ FORM TOGGLES ═══════════════════
-  function updateJobPreview() {
-    var dVal = document.getElementById("reportDate").value;
-    var hint = document.getElementById("jobPreviewHint");
-    if (hint) {
-      var datePart = dVal ? dVal : "YYYY-MM-DD";
-      hint.innerText = "كود المهمة المتوقع عند الإنشاء: JOB-" + datePart + "-XXXX";
-    }
-  }
+  function updateJobPreview() { var dVal = document.getElementById("reportDate").value; var hint = document.getElementById("jobPreviewHint"); if (hint) { var datePart = dVal ? dVal : "YYYY-MM-DD"; hint.innerText = "كود المهمة المتوقع عند الإنشاء: JOB-" + datePart + "-XXXX"; } }
 
   function toggleActionType() {
-    var action = document.getElementById("actionType").value;
-    var isAdmin = (currentRole === "ADMIN");
-    if ((action === "UPDATE" || action === "DELETE") && !isAdmin) {
-      alert("صلاحية التعديل والحذف متاحة لـ Tarek (Admin) فقط.");
-      document.getElementById("actionType").value = "NEW";
-      action = "NEW";
-    }
-
-    var taskGroup = document.getElementById("taskIdGroup");
-    var detailsBody = document.getElementById("formDetailsBody");
-    var submitBtn = document.getElementById("submitBtn");
-
+    var action = document.getElementById("actionType").value; var isAdmin = (currentRole === "ADMIN");
+    if ((action === "UPDATE" || action === "DELETE") && !isAdmin) { alert("صلاحية التعديل والحذف متاحة لـ Tarek (Admin) فقط."); document.getElementById("actionType").value = "NEW"; action = "NEW"; }
+    var taskGroup = document.getElementById("taskIdGroup"); var detailsBody = document.getElementById("formDetailsBody"); var submitBtn = document.getElementById("submitBtn");
     if (action === "UPDATE" || action === "DELETE") {
-      taskGroup.classList.remove("hidden");
-      loadCases();
-      if (action === "DELETE") {
-        detailsBody.classList.add("hidden");
-        submitBtn.innerText = "تأكيد حذف البلاغ المحدد";
-        submitBtn.style.backgroundColor = "#da1e28";
-      } else {
-        detailsBody.classList.remove("hidden");
-        submitBtn.innerText = "تحديث التقرير وتوثيقه بالمستند";
-        submitBtn.style.backgroundColor = "var(--primary-color)";
-      }
-    } else {
-      taskGroup.classList.add("hidden");
-      detailsBody.classList.remove("hidden");
-      submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند";
-      submitBtn.style.backgroundColor = "var(--primary-color)";
-    }
+      taskGroup.classList.remove("hidden"); loadCases();
+      if (action === "DELETE") { detailsBody.classList.add("hidden"); submitBtn.innerText = "تأكيد حذف البلاغ المحدد"; submitBtn.style.backgroundColor = "#da1e28"; }
+      else { detailsBody.classList.remove("hidden"); submitBtn.innerText = "تحديث التقرير وتوثيقه بالمستند"; submitBtn.style.backgroundColor = "var(--primary-color)"; }
+    } else { taskGroup.classList.add("hidden"); detailsBody.classList.remove("hidden"); submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند"; submitBtn.style.backgroundColor = "var(--primary-color)"; }
   }
 
-  function toggleInput(selectId, targetGroupId, triggerValue) {
-    var select = document.getElementById(selectId);
-    var group = document.getElementById(targetGroupId);
-    if (select.value === triggerValue) group.classList.remove("hidden");
-    else group.classList.add("hidden");
-  }
+  function toggleInput(selectId, targetGroupId, triggerValue) { var select = document.getElementById(selectId); var group = document.getElementById(targetGroupId); if (select.value === triggerValue) group.classList.remove("hidden"); else group.classList.add("hidden"); }
 
-  // ═══════════════════ DEVICE SOPS ═══════════════════
   const DEFAULT_DEVICE_SOPS = {
-    "OPTOVUE XRAVANTI OCTA": [
-      {
-        code: "SOP-OPT-001",
-        title: "Optovue XR Avanti — System Data Collection & Verification",
-        url: "SOP-OPT-001.html",
-        checklistKey: "Optovue XR Avanti — System Data Collection & Verification"
-      }
-    ],
+    "OPTOVUE XRAVANTI OCTA": [{ code: "SOP-OPT-001", title: "Optovue XR Avanti — System Data Collection & Verification", url: "SOP-OPT-001.html", checklistKey: "Optovue XR Avanti — System Data Collection & Verification" }],
     "Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer": [
-      {
-        code: "SOP-FPS-STR-001",
-        title: "STERLOAD™ Cassette Receiving Inspection & Sterilization Verification",
-        url: "SOP-FPS-STR-001 — STERLOAD Cassette Receiving Inspection & Sterilization Verification.html",
-        checklistKey: "STERLOAD Cassette Receiving Inspection & Sterilization Verification"
-      },
-      {
-        code: "SI-FPS-PPM-12M-001",
-        title: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM",
-        url: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12‑Month PPM.html",
-        checklistKey: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM"
-      }
+      { code: "SOP-FPS-STR-001", title: "STERLOAD™ Cassette Receiving Inspection & Sterilization Verification", url: "SOP-FPS-STR-001 — STERLOAD Cassette Receiving Inspection & Sterilization Verification.html", checklistKey: "STERLOAD Cassette Receiving Inspection & Sterilization Verification" },
+      { code: "SI-FPS-PPM-12M-001", title: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM", url: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12‑Month PPM.html", checklistKey: "Service Instruction – Sterlink Plasmapp FPS-15s Plus 12-Month PPM" }
     ]
   };
 
   function getDeviceSopsList(deviceVal) {
-    var list = [];
-    var seenCodes = {};
+    var list = []; var seenCodes = {};
     if (checklistsData && typeof checklistsData === "object") {
       Object.keys(checklistsData).forEach(function (key) {
         var entry = checklistsData[key];
-        if (entry && Array.isArray(entry.devices) && entry.devices.indexOf(deviceVal) !== -1) {
-          var code = entry.code || key;
-          if (!seenCodes[code]) {
-            seenCodes[code] = true;
-            list.push({ code: code, title: entry.title || key, url: entry.docUrl || "", checklistKey: key });
-          }
-        }
+        if (entry && Array.isArray(entry.devices) && entry.devices.indexOf(deviceVal) !== -1) { var code = entry.code || key; if (!seenCodes[code]) { seenCodes[code] = true; list.push({ code: code, title: entry.title || key, url: entry.docUrl || "", checklistKey: key }); } }
       });
     }
     var defaults = DEFAULT_DEVICE_SOPS[deviceVal] || [];
-    defaults.forEach(function (item) {
-      if (!seenCodes[item.code]) { seenCodes[item.code] = true; list.push(item); }
-    });
+    defaults.forEach(function (item) { if (!seenCodes[item.code]) { seenCodes[item.code] = true; list.push(item); } });
     return list;
   }
 
   function renderDeviceSopsPanel(deviceVal) {
-    var bar = document.getElementById("deviceSopsBar");
-    var listContainer = document.getElementById("deviceSopsList");
-    var titleEl = document.getElementById("deviceSopsBarTitle");
+    var bar = document.getElementById("deviceSopsBar"); var listContainer = document.getElementById("deviceSopsList"); var titleEl = document.getElementById("deviceSopsBarTitle");
     if (!bar || !listContainer) return;
-
     var sops = getDeviceSopsList(deviceVal);
-    if (!sops || sops.length === 0) {
-      bar.classList.add("hidden");
-      listContainer.innerHTML = "";
-      return;
-    }
-
+    if (!sops || sops.length === 0) { bar.classList.add("hidden"); listContainer.innerHTML = ""; return; }
     titleEl.innerText = "إجراءات التشغيل القياسية (SOPs) الخاصة بالجهاز (" + sops.length + "):";
     listContainer.innerHTML = "";
-
     sops.forEach(function (sop) {
-      var row = document.createElement("div");
-      row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:7px; padding:6px 10px; margin-top:6px;";
-
-      var info = document.createElement("span");
-      info.style.cssText = "font-size:12px; font-weight:700; color:#0a2540;";
-      info.innerText = sop.code + " — " + sop.title;
-      row.appendChild(info);
-
-      var btns = document.createElement("div");
-      btns.style.cssText = "display:flex; gap:6px; flex-wrap:wrap;";
-
-      if (sop.checklistKey && checklistsData[sop.checklistKey]) {
-        var applyBtn = document.createElement("button");
-        applyBtn.type = "button";
-        applyBtn.className = "btn-mini";
-        applyBtn.style.cssText = "padding:3px 9px; font-size:11px; background-color:#0f62fe;";
-        applyBtn.innerText = "تطبيق خطواته هنا";
-        applyBtn.onclick = function () { renderChecklistByKey(sop.checklistKey); };
-        btns.appendChild(applyBtn);
-      }
-
-      if (sop.url) {
-        var openLink = document.createElement("a");
-        openLink.href = sop.url;
-        openLink.target = "_blank";
-        openLink.rel = "noopener noreferrer";
-        openLink.className = "btn-mini";
-        openLink.style.cssText = "text-decoration:none; padding:3px 9px; font-size:11px; background-color:#0e6027;";
-        openLink.innerText = "فتح ملف SOP";
-        btns.appendChild(openLink);
-      }
-
-      row.appendChild(btns);
-      listContainer.appendChild(row);
+      var row = document.createElement("div"); row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:7px; padding:6px 10px; margin-top:6px;";
+      var info = document.createElement("span"); info.style.cssText = "font-size:12px; font-weight:700; color:#0a2540;"; info.innerText = sop.code + " — " + sop.title; row.appendChild(info);
+      var btns = document.createElement("div"); btns.style.cssText = "display:flex; gap:6px; flex-wrap:wrap;";
+      if (sop.checklistKey && checklistsData[sop.checklistKey]) { var applyBtn = document.createElement("button"); applyBtn.type = "button"; applyBtn.className = "btn-mini"; applyBtn.style.cssText = "padding:3px 9px; font-size:11px; background-color:#0f62fe;"; applyBtn.innerText = "تطبيق خطواته هنا"; applyBtn.onclick = function () { renderChecklistByKey(sop.checklistKey); }; btns.appendChild(applyBtn); }
+      if (sop.url) { var openLink = document.createElement("a"); openLink.href = sop.url; openLink.target = "_blank"; openLink.rel = "noopener noreferrer"; openLink.className = "btn-mini"; openLink.style.cssText = "text-decoration:none; padding:3px 9px; font-size:11px; background-color:#0e6027;"; openLink.innerText = "فتح ملف SOP"; btns.appendChild(openLink); }
+      row.appendChild(btns); listContainer.appendChild(row);
     });
-
     bar.classList.remove("hidden");
   }
 
-  function updateDeviceSopLink(deviceVal, _unused) {
-    renderDeviceSopsPanel(deviceVal);
-  }
+  function updateDeviceSopLink(deviceVal, _unused) { renderDeviceSopsPanel(deviceVal); }
+  function onDeviceChanged() { toggleInput("deviceSelect", "newDeviceGroup", "NEW_DEVICE"); var deviceVal = document.getElementById("deviceSelect").value; renderDeviceSopsPanel(deviceVal); }
 
-  function onDeviceChanged() {
-    toggleInput("deviceSelect", "newDeviceGroup", "NEW_DEVICE");
-    var deviceVal = document.getElementById("deviceSelect").value;
-    renderDeviceSopsPanel(deviceVal);
-  }
-
-  // ═══════════════════ ACCESSORIES ═══════════════════
   function addExtraAccessoryRow(typeVal, modelVal, serialVal) {
-    var list = document.getElementById("extraAccessoriesList");
-    if (!list) return;
-    var row = document.createElement("div");
-    row.className = "extra-acc-row";
-    row.style.cssText = "display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:8px; align-items:end; margin-bottom:8px;";
-    row.innerHTML =
-      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">النوع (Type):</label><input type="text" class="acc-extra-type" placeholder="نوع الملحق (شاشة/حامل/كابل...)"></div>' +
-      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الموديل (Model):</label><input type="text" class="acc-extra-model" placeholder="الموديل"></div>' +
-      '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الرقم المسلسل (S/N):</label><input type="text" class="acc-extra-serial" placeholder="الرقم المسلسل"></div>' +
-      '<button type="button" class="btn-mini" style="background:#da1e28; padding:8px 10px;" onclick="this.parentElement.remove()">حذف</button>';
-    if (typeVal) row.querySelector(".acc-extra-type").value = typeVal;
-    if (modelVal) row.querySelector(".acc-extra-model").value = modelVal;
-    if (serialVal) row.querySelector(".acc-extra-serial").value = serialVal;
+    var list = document.getElementById("extraAccessoriesList"); if (!list) return;
+    var row = document.createElement("div"); row.className = "extra-acc-row"; row.style.cssText = "display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:8px; align-items:end; margin-bottom:8px;";
+    row.innerHTML = '<div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">النوع (Type):</label><input type="text" class="acc-extra-type" placeholder="نوع الملحق"></div><div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الموديل (Model):</label><input type="text" class="acc-extra-model" placeholder="الموديل"></div><div class="form-group" style="margin-bottom:0;"><label style="font-size:11.5px;">الرقم المسلسل (S/N):</label><input type="text" class="acc-extra-serial" placeholder="الرقم المسلسل"></div><button type="button" class="btn-mini" style="background:#da1e28; padding:8px 10px;" onclick="this.parentElement.remove()">حذف</button>';
+    if (typeVal) row.querySelector(".acc-extra-type").value = typeVal; if (modelVal) row.querySelector(".acc-extra-model").value = modelVal; if (serialVal) row.querySelector(".acc-extra-serial").value = serialVal;
     list.appendChild(row);
   }
 
   function resetAccessoriesFields() {
-    ["printerType", "printerModel", "printerSerial", "upsType", "upsModel", "upsSerial"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.value = "";
-    });
-    var list = document.getElementById("extraAccessoriesList");
-    if (list) {
-      list.innerHTML = "";
-      addExtraAccessoryRow();
-    }
+    ["printerType", "printerModel", "printerSerial", "upsType", "upsModel", "upsSerial"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
+    var list = document.getElementById("extraAccessoriesList"); if (list) { list.innerHTML = ""; addExtraAccessoryRow(); }
   }
 
-  function toggleAccessoriesVisibility(taskVal) {
-    var accGroup = document.getElementById("deviceAccessoriesGroup");
-    if (!accGroup) return;
-    accGroup.classList.remove("hidden");
-  }
+  function toggleAccessoriesVisibility(taskVal) { var accGroup = document.getElementById("deviceAccessoriesGroup"); if (!accGroup) return; accGroup.classList.remove("hidden"); }
 
   function collectAccessoriesData() {
-    var printer = {
-      type: (document.getElementById("printerType")?.value || "").trim(),
-      model: (document.getElementById("printerModel")?.value || "").trim(),
-      serial: (document.getElementById("printerSerial")?.value || "").trim()
-    };
-    var ups = {
-      type: (document.getElementById("upsType")?.value || "").trim(),
-      model: (document.getElementById("upsModel")?.value || "").trim(),
-      serial: (document.getElementById("upsSerial")?.value || "").trim()
-    };
+    var printer = { type: (document.getElementById("printerType")?.value || "").trim(), model: (document.getElementById("printerModel")?.value || "").trim(), serial: (document.getElementById("printerSerial")?.value || "").trim() };
+    var ups = { type: (document.getElementById("upsType")?.value || "").trim(), model: (document.getElementById("upsModel")?.value || "").trim(), serial: (document.getElementById("upsSerial")?.value || "").trim() };
     var extras = [];
-    document.querySelectorAll("#extraAccessoriesList .extra-acc-row").forEach(function (row) {
-      var t = (row.querySelector(".acc-extra-type")?.value || "").trim();
-      var m = (row.querySelector(".acc-extra-model")?.value || "").trim();
-      var s = (row.querySelector(".acc-extra-serial")?.value || "").trim();
-      if (t || m || s) extras.push({ type: t, model: m, serial: s });
-    });
-
+    document.querySelectorAll("#extraAccessoriesList .extra-acc-row").forEach(function (row) { var t = (row.querySelector(".acc-extra-type")?.value || "").trim(); var m = (row.querySelector(".acc-extra-model")?.value || "").trim(); var s = (row.querySelector(".acc-extra-serial")?.value || "").trim(); if (t || m || s) extras.push({ type: t, model: m, serial: s }); });
     var parts = [];
-    if (printer.type || printer.model || printer.serial) {
-      parts.push("الطابعة: النوع=" + (printer.type || "-") + " | الموديل=" + (printer.model || "-") + " | S/N=" + (printer.serial || "-"));
-    }
-    if (ups.type || ups.model || ups.serial) {
-      parts.push("UPS: النوع=" + (ups.type || "-") + " | الموديل=" + (ups.model || "-") + " | S/N=" + (ups.serial || "-"));
-    }
-    extras.forEach(function (ex, i) {
-      parts.push("ملحق إضافي (" + (i + 1) + "): النوع=" + (ex.type || "-") + " | الموديل=" + (ex.model || "-") + " | S/N=" + (ex.serial || "-"));
-    });
-
-    return {
-      printer: printer,
-      ups: ups,
-      additionalAccessories: extras,
-      summaryText: parts.length > 0 ? "[ملحقات الجهاز: " + parts.join(" ؛ ") + "]" : ""
-    };
+    if (printer.type || printer.model || printer.serial) parts.push("الطابعة: النوع=" + (printer.type || "-") + " | الموديل=" + (printer.model || "-") + " | S/N=" + (printer.serial || "-"));
+    if (ups.type || ups.model || ups.serial) parts.push("UPS: النوع=" + (ups.type || "-") + " | الموديل=" + (ups.model || "-") + " | S/N=" + (ups.serial || "-"));
+    extras.forEach(function (ex, i) { parts.push("ملحق إضافي (" + (i + 1) + "): النوع=" + (ex.type || "-") + " | الموديل=" + (ex.model || "-") + " | S/N=" + (ex.serial || "-")); });
+    return { printer: printer, ups: ups, additionalAccessories: extras, summaryText: parts.length > 0 ? "[ملحقات الجهاز: " + parts.join(" ؛ ") + "]" : "" };
   }
 
   function onTaskTypeChanged() {
-    var taskVal = document.getElementById("taskSelect").value;
-    var demoGroup = document.getElementById("demoDatesGroup");
-    var otherGroup = document.getElementById("otherTaskGroup");
-
-    if (taskVal === "أخرى") otherGroup.classList.remove("hidden");
-    else otherGroup.classList.add("hidden");
-
-    if (taskVal === "تركيب جهاز ديمو") demoGroup.classList.remove("hidden");
-    else demoGroup.classList.add("hidden");
-
-    toggleAccessoriesVisibility(taskVal);
-    renderChecklistForTask();
+    var taskVal = document.getElementById("taskSelect").value; var demoGroup = document.getElementById("demoDatesGroup"); var otherGroup = document.getElementById("otherTaskGroup");
+    if (taskVal === "أخرى") otherGroup.classList.remove("hidden"); else otherGroup.classList.add("hidden");
+    if (taskVal === "تركيب جهاز ديمو") demoGroup.classList.remove("hidden"); else demoGroup.classList.add("hidden");
+    toggleAccessoriesVisibility(taskVal); renderChecklistForTask();
   }
 
-  // ═══════════════════ DEVICE AUTO-FILL ═══════════════════
   function setDeviceField(deviceName) {
-    var deviceSelect = document.getElementById("deviceSelect");
-    var deviceFound = false;
-    for (var i = 0; i < deviceSelect.options.length; i++) {
-      if (deviceSelect.options[i].value === deviceName) {
-        deviceSelect.selectedIndex = i;
-        deviceFound = true;
-        break;
-      }
-    }
-
-    if (deviceFound) {
-      document.getElementById("newDeviceGroup").classList.add("hidden");
-      document.getElementById("newDeviceName").value = "";
-    } else if (deviceName && deviceName !== "غير مسجل") {
-      deviceSelect.value = "NEW_DEVICE";
-      document.getElementById("newDeviceGroup").classList.remove("hidden");
-      document.getElementById("newDeviceName").value = deviceName;
-    }
+    var deviceSelect = document.getElementById("deviceSelect"); var deviceFound = false;
+    for (var i = 0; i < deviceSelect.options.length; i++) { if (deviceSelect.options[i].value === deviceName) { deviceSelect.selectedIndex = i; deviceFound = true; break; } }
+    if (deviceFound) { document.getElementById("newDeviceGroup").classList.add("hidden"); document.getElementById("newDeviceName").value = ""; }
+    else if (deviceName && deviceName !== "غير مسجل") { deviceSelect.value = "NEW_DEVICE"; document.getElementById("newDeviceGroup").classList.remove("hidden"); document.getElementById("newDeviceName").value = deviceName; }
     updateDeviceSopLink(deviceSelect.value, false);
   }
 
   function populateDropdownList(selectId, items, placeholderText) {
-    var sel = document.getElementById(selectId);
-    if (!sel) return;
+    var sel = document.getElementById(selectId); if (!sel) return;
     sel.innerHTML = "<option value=''>" + placeholderText + "</option>";
-    (items || []).forEach(function (item) {
-      var opt = document.createElement("option");
-      opt.value = item;
-      opt.text = item;
-      sel.appendChild(opt);
-    });
+    (items || []).forEach(function (item) { var opt = document.createElement("option"); opt.value = item; opt.text = item; sel.appendChild(opt); });
   }
 
-  // ═══════════════════ DEVICES DROPDOWN ═══════════════════
   function populateDeviceDropdown(devicesList) {
-    var sel = document.getElementById("deviceDropdownSelect");
-    if (!sel) return;
+    var sel = document.getElementById("deviceDropdownSelect"); if (!sel) return;
     var prev = sel.value;
     sel.innerHTML = "<option value=''>-- اختر جهازاً مسجلاً سابقاً --</option>";
-    (devicesList || []).forEach(function (dev) {
-      var opt = document.createElement("option");
-      opt.value = dev;
-      opt.text = dev;
-      sel.appendChild(opt);
-    });
+    (devicesList || []).forEach(function (dev) { var opt = document.createElement("option"); opt.value = dev; opt.text = dev; sel.appendChild(opt); });
     if (prev && (devicesList || []).indexOf(prev) !== -1) sel.value = prev;
   }
 
   function applySelectedDevice() {
-    var dev = document.getElementById("deviceDropdownSelect").value;
-    if (!dev) return;
-
-    var deviceSelect = document.getElementById("deviceSelect");
-    var found = false;
-    for (var i = 0; i < deviceSelect.options.length; i++) {
-      if (deviceSelect.options[i].value === dev) {
-        deviceSelect.selectedIndex = i;
-        found = true;
-        break;
-      }
-    }
-
-    if (found) {
-      document.getElementById("newDeviceGroup").classList.add("hidden");
-      document.getElementById("newDeviceName").value = "";
-    } else {
-      deviceSelect.value = "NEW_DEVICE";
-      document.getElementById("newDeviceGroup").classList.remove("hidden");
-      document.getElementById("newDeviceName").value = dev;
-    }
-
+    var dev = document.getElementById("deviceDropdownSelect").value; if (!dev) return;
+    var deviceSelect = document.getElementById("deviceSelect"); var found = false;
+    for (var i = 0; i < deviceSelect.options.length; i++) { if (deviceSelect.options[i].value === dev) { deviceSelect.selectedIndex = i; found = true; break; } }
+    if (found) { document.getElementById("newDeviceGroup").classList.add("hidden"); document.getElementById("newDeviceName").value = ""; }
+    else { deviceSelect.value = "NEW_DEVICE"; document.getElementById("newDeviceGroup").classList.remove("hidden"); document.getElementById("newDeviceName").value = dev; }
     updateDeviceSopLink(deviceSelect.value, false);
   }
 
-  // ═══════════════════ CLIENT / SN AUTO-FILL ═══════════════════
-  function applySelectedClient() {
-    var val = document.getElementById("clientDropdownSelect").value;
-    if (val) document.getElementById("location").value = val;
-  }
+  function applySelectedClient() { var val = document.getElementById("clientDropdownSelect").value; if (val) document.getElementById("location").value = val; }
 
   function renderDeviceHistoryBySerial(snQuery) {
-    var card = document.getElementById("snHistoryCard");
-    var listEl = document.getElementById("snHistoryList");
-    var titleEl = document.getElementById("snHistoryTitle");
+    var card = document.getElementById("snHistoryCard"); var listEl = document.getElementById("snHistoryList"); var titleEl = document.getElementById("snHistoryTitle");
     var cleanSn = (snQuery || "").trim().toLowerCase();
-
     if (!cleanSn) { card.classList.add("hidden"); return; }
-
     var matches = [];
-    Object.keys(loadedCasesData).forEach(function (id) {
-      var rec = loadedCasesData[id];
-      if (rec && rec.serial && rec.serial.trim().toLowerCase() === cleanSn) {
-        matches.push({ id: id, rec: rec });
-      }
-    });
-
+    Object.keys(loadedCasesData).forEach(function (id) { var rec = loadedCasesData[id]; if (rec && rec.serial && rec.serial.trim().toLowerCase() === cleanSn) matches.push({ id: id, rec: rec }); });
     if (matches.length === 0) { card.classList.add("hidden"); return; }
-
     titleEl.innerText = "سجل الجهاز السابق للرقم التسلسلي (" + snQuery.trim() + ") — " + matches.length + " عملية مسجلة";
     listEl.innerHTML = matches.map(function (m) {
       var r = m.rec;
-      var errBadge = (r.errors && r.errors !== "لا توجد أخطاء")
-        ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + escapeHtml(truncate(r.errors, 80)) + "]</span>"
-        : "";
-      return "<div class='sn-history-item'>" +
-        "<b>" + escapeHtml(m.id) + "</b> (" + escapeHtml(r.reportDate || "بدون تاريخ") + ") — <b>" + escapeHtml(truncate(r.task || "", 60)) + "</b> [" + escapeHtml(r.status || "") + "]<br>" +
-        "الجهة: " + escapeHtml(truncate(r.location || "غير مسجلة", 60)) + " | المنفذ: " + escapeHtml(truncate(r.engineer || "غير محدد", 40)) + errBadge +
-        "</div>";
+      var errBadge = (r.errors && r.errors !== "لا توجد أخطاء") ? " <span style='color:#9e1a1a; font-weight:700;'>[ملاحظة: " + escapeHtml(truncate(r.errors, 80)) + "]</span>" : "";
+      return "<div class='sn-history-item'><b>" + escapeHtml(m.id) + "</b> (" + escapeHtml(r.reportDate || "بدون تاريخ") + ") — <b>" + escapeHtml(truncate(r.task || "", 60)) + "</b> [" + escapeHtml(r.status || "") + "]<br>الجهة: " + escapeHtml(truncate(r.location || "غير مسجلة", 60)) + " | المنفذ: " + escapeHtml(truncate(r.engineer || "غير محدد", 40)) + errBadge + "</div>";
     }).join("");
     card.classList.remove("hidden");
   }
 
   function applySelectedSerial() {
     var selectedSN = document.getElementById("serialDropdownSelect").value;
-    var noticeBox = document.getElementById("snAutofillNotice");
-    var noticeText = document.getElementById("snAutofillText");
-
-    if (!selectedSN) {
-      if (noticeBox) noticeBox.classList.add("hidden");
-      document.getElementById("snHistoryCard").classList.add("hidden");
-      return;
-    }
-
-    document.getElementById("serialNumber").value = selectedSN;
-    renderDeviceHistoryBySerial(selectedSN);
-
-    var matchedRecord = null;
-    var matchedCaseId = "";
-    var keys = Object.keys(loadedCasesData);
-    for (var i = 0; i < keys.length; i++) {
-      var rec = loadedCasesData[keys[i]];
-      if (rec && rec.serial && rec.serial.trim().toLowerCase() === selectedSN.trim().toLowerCase()) {
-        matchedRecord = rec;
-        matchedCaseId = keys[i];
-        break;
-      }
-    }
-
+    var noticeBox = document.getElementById("snAutofillNotice"); var noticeText = document.getElementById("snAutofillText");
+    if (!selectedSN) { if (noticeBox) noticeBox.classList.add("hidden"); document.getElementById("snHistoryCard").classList.add("hidden"); return; }
+    document.getElementById("serialNumber").value = selectedSN; renderDeviceHistoryBySerial(selectedSN);
+    var matchedRecord = null; var matchedCaseId = ""; var keys = Object.keys(loadedCasesData);
+    for (var i = 0; i < keys.length; i++) { var rec = loadedCasesData[keys[i]]; if (rec && rec.serial && rec.serial.trim().toLowerCase() === selectedSN.trim().toLowerCase()) { matchedRecord = rec; matchedCaseId = keys[i]; break; } }
     if (matchedRecord) {
       var matchedClient = (matchedRecord.location && matchedRecord.location !== "غير مسجلة") ? matchedRecord.location : "";
       var matchedDevice = (matchedRecord.device && matchedRecord.device !== "غير مسجل") ? matchedRecord.device : "";
-
-      if (matchedClient) {
-        document.getElementById("location").value = matchedClient;
-        var clientDropdown = document.getElementById("clientDropdownSelect");
-        for (var j = 0; j < clientDropdown.options.length; j++) {
-          if (clientDropdown.options[j].value === matchedClient) {
-            clientDropdown.selectedIndex = j;
-            break;
-          }
-        }
-      }
-
+      if (matchedClient) { document.getElementById("location").value = matchedClient; var clientDropdown = document.getElementById("clientDropdownSelect"); for (var j = 0; j < clientDropdown.options.length; j++) { if (clientDropdown.options[j].value === matchedClient) { clientDropdown.selectedIndex = j; break; } } }
       if (matchedDevice) setDeviceField(matchedDevice);
-
-      if (noticeBox && noticeText) {
-        noticeText.innerText = "تمت التعبئة التلقائية من أحدث سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة");
-        noticeBox.classList.remove("hidden");
-      }
-    } else if (noticeBox) {
-      noticeBox.classList.add("hidden");
-    }
+      if (noticeBox && noticeText) { noticeText.innerText = "تمت التعبئة التلقائية من أحدث سجل (" + matchedCaseId + "): " + (matchedDevice || "جهاز غير محدد") + " — " + (matchedClient || "جهة غير مسجلة"); noticeBox.classList.remove("hidden"); }
+    } else if (noticeBox) noticeBox.classList.add("hidden");
   }
 
-  // ═══════════════════ ANALYTICS ═══════════════════
   function populateMonthFilter() {
-    var monthSel = document.getElementById("analyticsMonthFilter");
-    if (!monthSel) return;
-    var prev = monthSel.value;
-    var monthsSet = {};
-    Object.keys(loadedCasesData).forEach(function (id) {
-      var d = (loadedCasesData[id].reportDate || "").trim();
-      var mMatch = d.match(/^(\d{4}-\d{2})/);
-      if (mMatch) monthsSet[mMatch[1]] = true;
-    });
+    var monthSel = document.getElementById("analyticsMonthFilter"); if (!monthSel) return;
+    var prev = monthSel.value; var monthsSet = {};
+    Object.keys(loadedCasesData).forEach(function (id) { var d = (loadedCasesData[id].reportDate || "").trim(); var mMatch = d.match(/^(\d{4}-\d{2})/); if (mMatch) monthsSet[mMatch[1]] = true; });
     var sortedMonths = Object.keys(monthsSet).sort().reverse();
     monthSel.innerHTML = "<option value=''>كل الأشهر</option>";
-    sortedMonths.forEach(function (m) {
-      var opt = document.createElement("option");
-      opt.value = m;
-      opt.text = m;
-      monthSel.appendChild(opt);
-    });
+    sortedMonths.forEach(function (m) { var opt = document.createElement("option"); opt.value = m; opt.text = m; monthSel.appendChild(opt); });
     if (prev && monthsSet[prev]) monthSel.value = prev;
   }
 
@@ -1631,73 +1009,39 @@
     var dropdown = document.getElementById("caseDropdownSelect");
     if (data && data.status === "success" && data.casesMap) {
       loadedCasesData = data.casesMap;
-      if (Array.isArray(data.engineers) && data.engineers.length > 0) {
-        engineersList = data.engineers;
-        renderEngineersUI();
-      }
+      if (Array.isArray(data.engineers) && data.engineers.length > 0) { engineersList = data.engineers; renderEngineersUI(); }
       populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
       populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --");
       populateDeviceDropdown(data.devicesList || []);
       populateMonthFilter();
-
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
         dropdown.innerHTML = "<option value=''>-- اختر كود المهمة --</option>";
-        keys.forEach(function (caseId) {
-          var option = document.createElement("option");
-          option.value = caseId;
-          option.text = caseId + " (" + (loadedCasesData[caseId].location || "غير مسجلة") + ")";
-          dropdown.appendChild(option);
-        });
+        keys.forEach(function (caseId) { var option = document.createElement("option"); option.value = caseId; option.text = caseId + " (" + (loadedCasesData[caseId].location || "غير مسجلة") + ")"; dropdown.appendChild(option); });
         dropdown.onchange = populateFormFields;
-      } else {
-        dropdown.innerHTML = "<option value=''>لا توجد بلاغات مسجلة</option>";
-      }
-
-      if (!document.getElementById("analyticsBody").classList.contains("hidden")) {
-        renderAnalyticsView();
-      }
+      } else dropdown.innerHTML = "<option value=''>لا توجد بلاغات مسجلة</option>";
+      if (!document.getElementById("analyticsBody").classList.contains("hidden")) renderAnalyticsView();
     }
   }
 
   async function loadAnalyticsData() {
-    var analyticsBody = document.getElementById("analyticsBody");
-    analyticsBody.classList.remove("hidden");
-
-    if (loadedCasesData && Object.keys(loadedCasesData).length > 0) {
-      renderAnalyticsView();
-      return;
-    }
-
+    var analyticsBody = document.getElementById("analyticsBody"); analyticsBody.classList.remove("hidden");
+    if (loadedCasesData && Object.keys(loadedCasesData).length > 0) { renderAnalyticsView(); return; }
     analyticsBody.innerHTML = "<p>جاري سحب وتحليل البلاغات من المستند...</p>";
-
     var data = await apiPost({ actionType: "FETCH_ALL" });
-    if (data && data.status === "success" && data.casesMap) {
-      loadedCasesData = data.casesMap;
-      if (Array.isArray(data.engineers) && data.engineers.length > 0) {
-        engineersList = data.engineers;
-        renderEngineersUI();
-      }
-      populateMonthFilter();
-      renderAnalyticsView();
-    } else {
-      analyticsBody.innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
-    }
+    if (data && data.status === "success" && data.casesMap) { loadedCasesData = data.casesMap; if (Array.isArray(data.engineers) && data.engineers.length > 0) { engineersList = data.engineers; renderEngineersUI(); } populateMonthFilter(); renderAnalyticsView(); }
+    else analyticsBody.innerHTML = "<p style='color:red;'>تعذر جلب تحليلات البيانات.</p>";
   }
 
   function getFilteredRecords() {
     var q = (document.getElementById("analyticsSearchInput").value || "").trim().toLowerCase();
     var mFilter = (document.getElementById("analyticsMonthFilter").value || "").trim();
     var out = [];
-
     Object.keys(loadedCasesData).forEach(function (id) {
-      var item = loadedCasesData[id] || {};
-      var rDate = (item.reportDate || "").trim();
+      var item = loadedCasesData[id] || {}; var rDate = (item.reportDate || "").trim();
       if (mFilter && rDate.indexOf(mFilter) !== 0) return;
-
       var hay = [id, item.location, item.device, item.serial, item.engineer, item.task, item.errors, item.notes].join(" ").toLowerCase();
       if (q && hay.indexOf(q) === -1) return;
-
       out.push({ id: id, item: item });
     });
     return out;
@@ -1706,188 +1050,93 @@
   function renderAnalyticsView() {
     var analyticsBody = document.getElementById("analyticsBody");
     var filtered = getFilteredRecords();
-
     var statusCounts = { "تم الانتهاء بنجاح": 0, "قيد التنفيذ": 0, "مؤجلة": 0 };
     var statusLists = { "تم الانتهاء بنجاح": [], "قيد التنفيذ": [], "مؤجلة": [] };
-    var byEngineer = {};
-    var byClient = {};
-    var byDevice = {};
-    var flaggedCount = 0;
-    var demoAlerts = [];
-
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    function incMap(map, key) {
-      var k = (key && key.trim()) ? key.trim() : "غير محدد";
-      map[k] = (map[k] || 0) + 1;
-    }
-
+    var byEngineer = {}, byClient = {}, byDevice = {}, flaggedCount = 0, demoAlerts = [];
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    function incMap(map, key) { var k = (key && key.trim()) ? key.trim() : "غير محدد"; map[k] = (map[k] || 0) + 1; }
     filtered.forEach(function (entry) {
-      var id = entry.id;
-      var item = entry.item;
-
+      var id = entry.id; var item = entry.item;
       var st = item.status || "تم الانتهاء بنجاح";
       if (!statusCounts[st]) { statusCounts[st] = 0; statusLists[st] = []; }
-      statusCounts[st]++;
-      statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
-
+      statusCounts[st]++; statusLists[st].push({ id: id, location: item.location, device: item.device, engineer: item.engineer });
       var engParts = (item.engineer || "غير محدد").split(/\s*\+\s*|\s*,\s*/);
       engParts.forEach(function (ep) { incMap(byEngineer, ep); });
-
-      incMap(byClient, item.location);
-      incMap(byDevice, item.device);
-
+      incMap(byClient, item.location); incMap(byDevice, item.device);
       var errText = (item.errors || "").trim();
       if (errText && errText !== "لا توجد أخطاء") flaggedCount++;
-
       if (item.demoEndDate && st !== "تم الانتهاء بنجاح") {
         var endDt = new Date(item.demoEndDate + "T00:00:00");
         var diffDays = Math.round((endDt - today) / (1000 * 60 * 60 * 24));
-        if (diffDays <= 5) {
-          demoAlerts.push("<b>" + escapeHtml(id) + "</b> (" +
-            escapeHtml(truncate(item.location || "", 35)) + " — " +
-            escapeHtml(truncate(item.device || "", 35)) + ") ينتهي: " +
-            escapeHtml(item.demoEndDate) +
-            (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
-        }
+        if (diffDays <= 5) demoAlerts.push("<b>" + escapeHtml(id) + "</b> (" + escapeHtml(truncate(item.location || "", 35)) + " — " + escapeHtml(truncate(item.device || "", 35)) + ") ينتهي: " + escapeHtml(item.demoEndDate) + (diffDays < 0 ? " [متأخر " + Math.abs(diffDays) + " يوم]" : " [باقي " + diffDays + " يوم]"));
       }
     });
-
     function topEntriesHtml(mapObj, limit) {
       var entries = Object.keys(mapObj).map(function (k) { return [k, mapObj[k]]; });
       entries.sort(function (a, b) { return b[1] - a[1]; });
       var slice = entries.slice(0, limit || 6);
       if (slice.length === 0) return "<div>لا توجد بيانات</div>";
-      return slice.map(function (pair) {
-        return "<div class='breakdown-row'><span title='" + escapeAttr(pair[0]) + "'>" + escapeHtml(truncate(pair[0], 40)) + "</span><b>" + pair[1] + "</b></div>";
-      }).join("");
+      return slice.map(function (pair) { return "<div class='breakdown-row'><span title='" + escapeAttr(pair[0]) + "'>" + escapeHtml(truncate(pair[0], 40)) + "</span><b>" + pair[1] + "</b></div>"; }).join("");
     }
-
     var html = "";
-    if (demoAlerts.length > 0) {
-      html += "<div class='demo-alert-banner'><strong>تنبيه أجهزة ديمو قريبة من الانتهاء أو متأخرة (" + demoAlerts.length + "):</strong><ul style='margin:4px 0 0 0; padding-right:18px;'>" +
-        demoAlerts.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
-    }
-
+    if (demoAlerts.length > 0) html += "<div class='demo-alert-banner'><strong>تنبيه أجهزة ديمو قريبة من الانتهاء أو متأخرة (" + demoAlerts.length + "):</strong><ul style='margin:4px 0 0 0; padding-right:18px;'>" + demoAlerts.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ul></div>";
     html += "<div class='kpi-grid'>";
     html += "<div class='kpi-card'><span class='kpi-num'>" + filtered.length + "</span><span class='kpi-lbl'>إجمالي المهام</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#0e6027;'>" + (statusCounts["تم الانتهاء بنجاح"] || 0) + "</span><span class='kpi-lbl'>مكتملة</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#8a6100;'>" + (statusCounts["قيد التنفيذ"] || 0) + "</span><span class='kpi-lbl'>قيد التنفيذ</span></div>";
     html += "<div class='kpi-card'><span class='kpi-num' style='color:#9e1a1a;'>" + flaggedCount + "</span><span class='kpi-lbl'>مهام بملاحظات/أخطاء</span></div>";
     html += "</div>";
-
-    html += "<div style='margin-bottom:10px;'>";
-    html += "<span class='badge-status status-delayed'>مؤجلة: " + (statusCounts["مؤجلة"] || 0) + "</span>";
-    html += "<span class='badge-status status-flag'>بلاغات تستدعي مراجعة أخطاء: " + flaggedCount + "</span>";
-    html += "</div>";
-
+    html += "<div style='margin-bottom:10px;'><span class='badge-status status-delayed'>مؤجلة: " + (statusCounts["مؤجلة"] || 0) + "</span><span class='badge-status status-flag'>بلاغات تستدعي مراجعة أخطاء: " + flaggedCount + "</span></div>";
     html += "<div class='breakdown-grid'>";
     html += "<div class='breakdown-box'><strong>توزيع المهام حسب المهندس</strong>" + topEntriesHtml(byEngineer, 8) + "</div>";
     html += "<div class='breakdown-box'><strong>أكثر الجهات / العملاء</strong>" + topEntriesHtml(byClient, 6) + "</div>";
     html += "<div class='breakdown-box'><strong>أكثر الأجهزة تكراراً</strong>" + topEntriesHtml(byDevice, 6) + "</div>";
     html += "<div class='breakdown-box'><strong>المهام قيد التنفيذ والمؤجلة</strong>";
     var openItems = (statusLists["قيد التنفيذ"] || []).concat(statusLists["مؤجلة"] || []);
-    if (openItems.length === 0) {
-      html += "<div>لا توجد مهام مفتوحة أو مؤجلة</div>";
-    } else {
+    if (openItems.length === 0) html += "<div>لا توجد مهام مفتوحة أو مؤجلة</div>";
+    else {
       var visibleOpen = analyticsExpanded ? openItems : openItems.slice(0, 5);
-      html += visibleOpen.map(function (t) {
-        return "<div class='breakdown-row'><span><b>" + escapeHtml(truncate(t.id, 30)) + "</b> — " + escapeHtml(truncate(t.location || "غير مسجلة", 40)) + "</span><span>" + escapeHtml(truncate(t.engineer || "", 25)) + "</span></div>";
-      }).join("");
-      if (!analyticsExpanded && openItems.length > 5) {
-        html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>" +
-          "عرض كل المهام المفتوحة (" + openItems.length + ")" +
-          "<span class='arrow'>◀</span></button>";
-      }
+      html += visibleOpen.map(function (t) { return "<div class='breakdown-row'><span><b>" + escapeHtml(truncate(t.id, 30)) + "</b> — " + escapeHtml(truncate(t.location || "غير مسجلة", 40)) + "</span><span>" + escapeHtml(truncate(t.engineer || "", 25)) + "</span></div>"; }).join("");
+      if (!analyticsExpanded && openItems.length > 5) html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>عرض كل المهام المفتوحة (" + openItems.length + ")<span class='arrow'>◀</span></button>";
     }
-    html += "</div>";
-    html += "</div>";
-
+    html += "</div></div>";
     if (analyticsExpanded && openItems.length > 5) {
-      html += "<div class='breakdown-box' style='margin-top:10px;'>";
-      html += "<strong>قائمة كاملة بالمهام المفتوحة والمؤجلة (" + openItems.length + ")</strong>";
-      html += openItems.map(function (t) {
-        return "<div class='breakdown-row'><span><b>" + escapeHtml(truncate(t.id, 30)) + "</b> — " + escapeHtml(truncate(t.location || "غير مسجلة", 40)) + "</span><span>" + escapeHtml(truncate(t.engineer || "", 25)) + "</span></div>";
-      }).join("");
-      html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>إخفاء القائمة الكاملة<span class='arrow'>◀</span></button>";
-      html += "</div>";
+      html += "<div class='breakdown-box' style='margin-top:10px;'><strong>قائمة كاملة بالمهام المفتوحة والمؤجلة (" + openItems.length + ")</strong>";
+      html += openItems.map(function (t) { return "<div class='breakdown-row'><span><b>" + escapeHtml(truncate(t.id, 30)) + "</b> — " + escapeHtml(truncate(t.location || "غير مسجلة", 40)) + "</span><span>" + escapeHtml(truncate(t.engineer || "", 25)) + "</span></div>"; }).join("");
+      html += "<button type='button' class='analytics-toggle-btn' onclick='toggleAnalyticsExpanded()'>إخفاء القائمة الكاملة<span class='arrow'>◀</span></button></div>";
     }
-
     analyticsBody.innerHTML = html;
   }
 
-  function toggleAnalyticsExpanded() {
-    analyticsExpanded = !analyticsExpanded;
-    renderAnalyticsView();
-  }
+  function toggleAnalyticsExpanded() { analyticsExpanded = !analyticsExpanded; renderAnalyticsView(); }
 
-  // ═══════════════════ CSV EXPORT ═══════════════════
   function exportFilteredCSV() {
     var records = getFilteredRecords();
     if (records.length === 0) { alert("لا توجد سجلات مطابقة لتصديرها."); return; }
-
-    var headers = [
-      "كود المهمة", "نوع المهمة", "الحالة", "الجهة / العميل", "الجهاز", "S/N",
-      "المهندس المكلف", "تاريخ الإبلاغ", "تاريخ الانتهاء", "تفاصيل التنفيذ", "النتائج والتقييم", "الأخطاء والملاحظات"
-    ];
-
-    function csvEscape(val) {
-      var s = (val === undefined || val === null) ? "" : String(val);
-      return '"' + s.replace(/"/g, '""') + '"';
-    }
-
+    var headers = ["كود المهمة", "نوع المهمة", "الحالة", "الجهة / العميل", "الجهاز", "S/N", "المهندس المكلف", "تاريخ الإبلاغ", "تاريخ الانتهاء", "تفاصيل التنفيذ", "النتائج والتقييم", "الأخطاء والملاحظات"];
+    function csvEscape(val) { var s = (val === undefined || val === null) ? "" : String(val); return '"' + s.replace(/"/g, '""') + '"'; }
     var lines = [headers.map(csvEscape).join(",")];
-    records.forEach(function (r) {
-      var it = r.item;
-      lines.push([
-        r.id, it.task, it.status, it.location, it.device, it.serial,
-        it.engineer, it.reportDate, it.endDate, it.notes, it.results, it.errors
-      ].map(csvEscape).join(","));
-    });
-
+    records.forEach(function (r) { var it = r.item; lines.push([r.id, it.task, it.status, it.location, it.device, it.serial, it.engineer, it.reportDate, it.endDate, it.notes, it.results, it.errors].map(csvEscape).join(",")); });
     var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "biomedical_tasks_export_" + new Date().toISOString().split("T")[0] + ".csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    var a = document.createElement("a"); a.href = url; a.download = "biomedical_tasks_export_" + new Date().toISOString().split("T")[0] + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   }
 
-  // ═══════════════════ FORM POPULATE ═══════════════════
   function populateFormFields() {
-    var selectedId = document.getElementById("caseDropdownSelect").value;
-    if (!selectedId || !loadedCasesData[selectedId]) return;
+    var selectedId = document.getElementById("caseDropdownSelect").value; if (!selectedId || !loadedCasesData[selectedId]) return;
     var item = loadedCasesData[selectedId];
-
     var locVal = (item.location && item.location !== "غير مسجلة") ? item.location : "";
-    document.getElementById("location").value = locVal;
-    document.getElementById("clientDropdownSelect").value = locVal;
-
+    document.getElementById("location").value = locVal; document.getElementById("clientDropdownSelect").value = locVal;
     document.getElementById("taskStatus").value = item.status || "تم الانتهاء بنجاح";
-
-    var taskSelect = document.getElementById("taskSelect");
-    taskSelect.value = item.task && taskSelect.querySelector("option[value='" + item.task + "']") ? item.task : "أخرى";
-    onTaskTypeChanged();
-
-    setDeviceField(item.device);
-    setSelectedEngineers(item.engineer);
-
+    var taskSelect = document.getElementById("taskSelect"); taskSelect.value = item.task && taskSelect.querySelector("option[value='" + item.task + "']") ? item.task : "أخرى"; onTaskTypeChanged();
+    setDeviceField(item.device); setSelectedEngineers(item.engineer);
     var snVal = item.serial === "غير مسجل" ? "" : (item.serial || "");
-    document.getElementById("serialNumber").value = snVal;
-    document.getElementById("serialDropdownSelect").value = snVal;
-    document.getElementById("snAutofillNotice").classList.add("hidden");
-    renderDeviceHistoryBySerial(snVal);
-
-    document.getElementById("reportDate").value = item.reportDate || "";
-    document.getElementById("reportTime").value = item.reportTime || "";
-    document.getElementById("endDate").value = item.endDate || "";
+    document.getElementById("serialNumber").value = snVal; document.getElementById("serialDropdownSelect").value = snVal;
+    document.getElementById("snAutofillNotice").classList.add("hidden"); renderDeviceHistoryBySerial(snVal);
+    document.getElementById("reportDate").value = item.reportDate || ""; document.getElementById("reportTime").value = item.reportTime || ""; document.getElementById("endDate").value = item.endDate || "";
     if (item.demoStartDate) document.getElementById("demoStartDate").value = item.demoStartDate;
     if (item.demoEndDate) document.getElementById("demoEndDate").value = item.demoEndDate;
-
     document.getElementById("executionNotes").value = item.notes === "لم تذكر" ? "" : (item.notes || "");
     document.getElementById("results").value = item.results === "لم تذكر" ? "" : (item.results || "");
     document.getElementById("errors").value = item.errors === "لا توجد أخطاء" ? "" : (item.errors || "");
@@ -1896,267 +1145,152 @@
 
   async function resetCounter() {
     if (currentRole !== "ADMIN") { alert("تصفير العداد متاح لـ Tarek (Admin) فقط."); return; }
-    if (confirm("هل أنت متأكد من تصفير عداد الترقيم؟")) {
-      var res = await apiPost({ actionType: "RESET_COUNTER", actorUser: currentUser });
-      alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح.");
-    }
+    if (confirm("هل أنت متأكد من تصفير عداد الترقيم؟")) { var res = await apiPost({ actionType: "RESET_COUNTER", actorUser: currentUser }); alert((res && res.message) ? res.message : "تم تصفير العداد بنجاح."); }
   }
 
-  // ═══════════════════ MAIN FORM SUBMIT ═══════════════════
   document.getElementById("medicalForm").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var submitBtn = document.getElementById("submitBtn");
-    var statusMsg = document.getElementById("statusMsg");
-    var actionType = document.getElementById("actionType").value;
-    var taskId = document.getElementById("caseDropdownSelect").value;
+    var submitBtn = document.getElementById("submitBtn"); var statusMsg = document.getElementById("statusMsg");
+    var actionType = document.getElementById("actionType").value; var taskId = document.getElementById("caseDropdownSelect").value;
     var isAdmin = (currentRole === "ADMIN");
-
-    if ((actionType === "UPDATE" || actionType === "DELETE") && !isAdmin) {
-      alert("صلاحية التعديل والحذف مقتصرة على Tarek (Admin).");
-      return;
-    }
-    if ((actionType === "UPDATE" || actionType === "DELETE") && !taskId) {
-      alert("الرجاء اختيار كود المهمة!");
-      return;
-    }
-
+    if ((actionType === "UPDATE" || actionType === "DELETE") && !isAdmin) { alert("صلاحية التعديل والحذف مقتصرة على Tarek (Admin)."); return; }
+    if ((actionType === "UPDATE" || actionType === "DELETE") && !taskId) { alert("الرجاء اختيار كود المهمة!"); return; }
     var fileInput = document.getElementById("attachmentsInput");
     if (actionType !== "DELETE" && fileInput && fileInput.files && fileInput.files.length > 0) {
-      var totalBytes = 0;
-      for (var i = 0; i < fileInput.files.length; i++) totalBytes += fileInput.files[i].size;
-      if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-        alert("إجمالي حجم المرفقات يتجاوز 15 MB. يرجى تقليل حجم أو عدد الملفات.");
-        return;
-      }
+      var totalBytes = 0; for (var i = 0; i < fileInput.files.length; i++) totalBytes += fileInput.files[i].size;
+      if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) { alert("إجمالي حجم المرفقات يتجاوز 15 MB."); return; }
     }
-
     if (actionType !== "DELETE" && !isSopTemporarilyOptional()) {
-      var missingRequired = false;
-      document.querySelectorAll(".tech-chk").forEach(function (cb) {
-        if (cb.dataset.required === "true" && !cb.checked) missingRequired = true;
-      });
-      if (missingRequired) {
-        alert("يرجى إتمام الخطوات الإلزامية (*) في إجراء التشغيل القياسي (SOP) قبل الحفظ.");
-        return;
-      }
+      var missingRequired = false; document.querySelectorAll(".tech-chk").forEach(function (cb) { if (cb.dataset.required === "true" && !cb.checked) missingRequired = true; });
+      if (missingRequired) { alert("يرجى إتمام الخطوات الإلزامية (*) في إجراء التشغيل القياسي (SOP) قبل الحفظ."); return; }
     }
-
     if (actionType === "DELETE" && !confirm("هل أنت متأكد من حذف البلاغ (" + taskId + ")؟")) return;
-
-    submitBtn.disabled = true;
-    submitBtn.innerText = "جاري الحفظ ورفع المرفقات...";
-    statusMsg.style.display = "none";
-
-    var locationVal = document.getElementById("location").value.trim();
-    var taskStatusVal = document.getElementById("taskStatus").value;
-
-    var payload = {
-      actionType: actionType,
-      taskId: taskId,
-      taskStatus: taskStatusVal,
-      actorUser: currentUser
-    };
-
+    submitBtn.disabled = true; submitBtn.innerText = "جاري الحفظ ورفع المرفقات..."; statusMsg.style.display = "none";
+    var locationVal = document.getElementById("location").value.trim(); var taskStatusVal = document.getElementById("taskStatus").value;
+    var payload = { actionType: actionType, taskId: taskId, taskStatus: taskStatusVal, actorUser: currentUser };
     if (actionType !== "DELETE") {
       var taskVal = document.getElementById("taskSelect").value;
-      if (taskVal === "أخرى") {
-        var od = document.getElementById("otherTaskDetails").value.trim();
-        taskVal = od ? "أخرى (" + od + ")" : "أخرى";
-      }
-
+      if (taskVal === "أخرى") { var od = document.getElementById("otherTaskDetails").value.trim(); taskVal = od ? "أخرى (" + od + ")" : "أخرى"; }
       var deviceVal = document.getElementById("deviceSelect").value;
-      if (deviceVal === "NEW_DEVICE") {
-        var nd = document.getElementById("newDeviceName").value.trim();
-        deviceVal = nd ? nd : "جهاز جديد غير معرف";
-      }
-
-      var demoStart = document.getElementById("demoStartDate").value;
-      var demoEnd = document.getElementById("demoEndDate").value;
-
-      var checkedChecklist = [];
-      document.querySelectorAll(".tech-chk:checked").forEach(function (c) { checkedChecklist.push(c.value); });
-
+      if (deviceVal === "NEW_DEVICE") { var nd = document.getElementById("newDeviceName").value.trim(); deviceVal = nd ? nd : "جهاز جديد غير معرف"; }
+      var demoStart = document.getElementById("demoStartDate").value; var demoEnd = document.getElementById("demoEndDate").value;
+      var checkedChecklist = []; document.querySelectorAll(".tech-chk:checked").forEach(function (c) { checkedChecklist.push(c.value); });
       var execNotes = document.getElementById("executionNotes").value.trim();
-      if (checkedChecklist.length > 0) {
-        execNotes = "[SOP المنفذ: " + checkedChecklist.join(" + ") + "] " + execNotes;
-      }
-      if (taskVal.includes("تركيب جهاز ديمو")) {
-        execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
-      }
-      var accData = collectAccessoriesData();
-      if (accData.summaryText) execNotes = accData.summaryText + " " + execNotes;
+      if (checkedChecklist.length > 0) execNotes = "[SOP المنفذ: " + checkedChecklist.join(" + ") + "] " + execNotes;
+      if (taskVal.includes("تركيب جهاز ديمو")) execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
+      var accData = collectAccessoriesData(); if (accData.summaryText) execNotes = accData.summaryText + " " + execNotes;
       payload.accessories = accData;
-
       var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
-
-      payload.task = taskVal;
-      payload.location = locationVal;
-      payload.taskStatus = taskStatusVal;
-      payload.device = deviceVal;
-      payload.serial = document.getElementById("serialNumber").value.trim();
-      payload.reporter = document.getElementById("reporterSelect").value;
-      payload.manager = document.getElementById("responsibleManager").value;
-      payload.engineer = getSelectedEngineers() || engineersList[0];
-      payload.reportDate = document.getElementById("reportDate").value;
-      payload.reportTime = document.getElementById("reportTime").value;
-      payload.endDate = document.getElementById("endDate").value;
-      payload.executionNotes = execNotes.trim();
-      payload.results = document.getElementById("results").value.trim();
-      payload.errors = document.getElementById("errors").value.trim();
+      payload.task = taskVal; payload.location = locationVal; payload.taskStatus = taskStatusVal; payload.device = deviceVal;
+      payload.serial = document.getElementById("serialNumber").value.trim(); payload.reporter = document.getElementById("reporterSelect").value;
+      payload.manager = document.getElementById("responsibleManager").value; payload.engineer = getSelectedEngineers() || engineersList[0];
+      payload.reportDate = document.getElementById("reportDate").value; payload.reportTime = document.getElementById("reportTime").value;
+      payload.endDate = document.getElementById("endDate").value; payload.executionNotes = execNotes.trim();
+      payload.results = document.getElementById("results").value.trim(); payload.errors = document.getElementById("errors").value.trim();
       payload.attachments = encodedFiles;
     }
-
     var res = await apiPost(payload);
     statusMsg.style.display = "block";
-    if (res && res.status === "error") {
-      statusMsg.className = "status-msg status-error";
-      statusMsg.innerText = res.message || "فشلت العملية";
-    } else {
+    if (res && res.status === "error") { statusMsg.className = "status-msg status-error"; statusMsg.innerText = res.message || "فشلت العملية"; }
+    else {
       statusMsg.className = "status-msg status-success";
       var createdIdMsg = (res && res.taskId) ? " (" + res.taskId + ")" : "";
       var dailyOrderMsg = (res && res.dailyOrder) ? " — مهمة #" + res.dailyOrder : "";
       var headerMsg = (res && res.headerAdded) ? " (تم إنشاء Heading اليوم)" : "";
       var filesMsg = (res && res.uploadedCount > 0) ? " | تم رفع " + res.uploadedCount + " ملف إلى Drive" : "";
-      statusMsg.innerText = actionType === "DELETE"
-        ? "تم الحذف بنجاح!"
-        : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + dailyOrderMsg + headerMsg + filesMsg;
-      document.getElementById("medicalForm").reset();
-      resetAccessoriesFields();
-      toggleAccessoriesVisibility(document.getElementById("taskSelect").value);
-      var bypassEl = document.getElementById("bypassSopRequiredChk");
-      if (bypassEl) bypassEl.checked = true;
-      renderSelectedFilesHint();
-      document.getElementById("snAutofillNotice").classList.add("hidden");
-      document.getElementById("snHistoryCard").classList.add("hidden");
-      document.getElementById("actionType").value = actionType;
-      showMainApp();
-      onTaskTypeChanged();
+      statusMsg.innerText = actionType === "DELETE" ? "تم الحذف بنجاح!" : "تم حفظ التقرير وتوثيقه بالمستند بنجاح!" + createdIdMsg + dailyOrderMsg + headerMsg + filesMsg;
+      document.getElementById("medicalForm").reset(); resetAccessoriesFields(); toggleAccessoriesVisibility(document.getElementById("taskSelect").value);
+      var bypassEl = document.getElementById("bypassSopRequiredChk"); if (bypassEl) bypassEl.checked = true;
+      renderSelectedFilesHint(); document.getElementById("snAutofillNotice").classList.add("hidden"); document.getElementById("snHistoryCard").classList.add("hidden");
+      document.getElementById("actionType").value = actionType; showMainApp(); onTaskTypeChanged();
     }
-
-    submitBtn.disabled = false;
-    submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
+    submitBtn.disabled = false; submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
   });
 
-  // ═══════════════════ QUICK ADD ═══════════════════
-  function showQuickAdd() {
-    var modal = document.getElementById("quickAddModal");
-    modal.classList.remove("hidden");
+  // ═══ QUICK ADD ═══
+  function qSetNowCairo() {
+    var parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+    var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
+    document.getElementById('qReportDate').value = map.year + '-' + map.month + '-' + map.day + 'T' + map.hour + ':' + map.minute + ':' + map.second;
+  }
 
+  function qToggleCustomChannel() {
+    var sel = document.getElementById('qReportChannel').value;
+    var group = document.getElementById('qReportChannelCustomGroup');
+    if (sel === 'أخرى') group.classList.remove('hidden'); else group.classList.add('hidden');
+  }
+
+  function showQuickAdd() {
+    var modal = document.getElementById('quickAddModal'); modal.classList.remove('hidden');
     var clientsSet = {}, devicesSet = {}, serialsSet = {};
     Object.keys(loadedCasesData).forEach(function (id) {
       var r = loadedCasesData[id];
-      if (r.location && r.location !== "غير مسجلة") clientsSet[r.location] = true;
-      if (r.device && r.device !== "غير محدد" && r.device !== "غير مسجل") devicesSet[r.device] = true;
-      if (r.serial && r.serial !== "غير مسجل") serialsSet[r.serial] = true;
+      if (r.location && r.location !== 'غير مسجلة') clientsSet[r.location] = true;
+      if (r.device && r.device !== 'غير محدد' && r.device !== 'غير مسجل') devicesSet[r.device] = true;
+      if (r.serial && r.serial !== 'غير مسجل') serialsSet[r.serial] = true;
     });
-
-    populateQuickSelect("qClient", Object.keys(clientsSet).sort(), "-- اختر جهة مسجلة --");
-    populateQuickSelect("qDeviceDropdown", Object.keys(devicesSet).sort(), "-- اختر جهازاً مسجلاً --");
-    populateQuickSelect("qSerial", Object.keys(serialsSet).sort(), "-- اختر S/N مسجل --");
-
-    // Populate device options (from static deviceSelect list)
-    var mainDeviceSelect = document.getElementById("deviceSelect");
-    var qDevice = document.getElementById("qDevice");
+    populateQuickSelect('qClient', Object.keys(clientsSet).sort(), '-- اختر جهة مسجلة --');
+    populateQuickSelect('qDeviceDropdown', Object.keys(devicesSet).sort(), '-- اختر جهازاً مسجلاً --');
+    populateQuickSelect('qSerial', Object.keys(serialsSet).sort(), '-- اختر S/N مسجل --');
+    var mainDeviceSelect = document.getElementById('deviceSelect');
+    var qDevice = document.getElementById('qDevice');
     qDevice.innerHTML = "<option value=''>-- اختر جهازاً --</option>";
     for (var i = 0; i < mainDeviceSelect.options.length; i++) {
-      var opt = mainDeviceSelect.options[i];
-      if (opt.value === "NEW_DEVICE") continue;
-      var newOpt = document.createElement("option");
-      newOpt.value = opt.value;
-      newOpt.text = opt.text;
-      qDevice.appendChild(newOpt);
+      var opt = mainDeviceSelect.options[i]; if (opt.value === 'NEW_DEVICE') continue;
+      var newOpt = document.createElement('option'); newOpt.value = opt.value; newOpt.text = opt.text; qDevice.appendChild(newOpt);
     }
-
-    // Engineers
-    var engSel = document.getElementById("qEngineer");
-    engSel.innerHTML = "";
-    engineersList.forEach(function (eng) {
-      var opt = document.createElement("option");
-      opt.value = eng;
-      opt.text = eng;
-      engSel.appendChild(opt);
-    });
-
-    // Clear previous values
-    document.getElementById("qLocation").value = "";
-    document.getElementById("qDetails").value = "";
-    document.getElementById("qErrors").value = "";
-    document.getElementById("qStatusMsg").style.display = "none";
+    var newDevOpt = document.createElement('option'); newDevOpt.value = '__NEW__'; newDevOpt.text = '➕ إضافة جهاز جديد...'; qDevice.appendChild(newDevOpt);
+    var engSel = document.getElementById('qEngineer'); engSel.innerHTML = '';
+    engineersList.forEach(function (eng) { var opt = document.createElement('option'); opt.value = eng; opt.text = eng; engSel.appendChild(opt); });
+    document.getElementById('qLocation').value = '';
+    document.getElementById('qReporter').value = '';
+    document.getElementById('qDetails').value = '';
+    document.getElementById('qErrors').value = '';
+    document.getElementById('qSerialCustom').value = '';
+    document.getElementById('qDeviceCustom').value = '';
+    document.getElementById('qReportChannelCustom').value = '';
+    document.getElementById('qReportChannelCustomGroup').classList.add('hidden');
+    document.getElementById('qDeviceCustomGroup').classList.add('hidden');
+    document.getElementById('qReportDate').value = '';
+    document.getElementById('qDueAt').value = '';
+    document.getElementById('qAvailableAt').value = '';
+    document.getElementById('qStatusMsg').style.display = 'none';
   }
 
-  function hideQuickAdd() {
-    document.getElementById("quickAddModal").classList.add("hidden");
-  }
+  function hideQuickAdd() { document.getElementById('quickAddModal').classList.add('hidden'); }
 
   function populateQuickSelect(selectId, items, placeholder) {
-    var sel = document.getElementById(selectId);
-    if (!sel) return;
+    var sel = document.getElementById(selectId); if (!sel) return;
     sel.innerHTML = "<option value=''>" + placeholder + "</option>";
-    items.forEach(function (item) {
-      var opt = document.createElement("option");
-      opt.value = item;
-      opt.text = item;
-      sel.appendChild(opt);
-    });
+    items.forEach(function (item) { var opt = document.createElement('option'); opt.value = item; opt.text = item; sel.appendChild(opt); });
   }
 
-  function quickFillClient() {
-    var val = document.getElementById("qClient").value;
-    if (val) document.getElementById("qLocation").value = val;
-  }
+  function quickFillClient() { var val = document.getElementById('qClient').value; if (val) document.getElementById('qLocation').value = val; }
 
   function quickFillDeviceFromDropdown() {
-    var dev = document.getElementById("qDeviceDropdown").value;
-    if (!dev) return;
-
-    var qDevice = document.getElementById("qDevice");
-    var found = false;
-    for (var i = 0; i < qDevice.options.length; i++) {
-      if (qDevice.options[i].value === dev) {
-        qDevice.selectedIndex = i;
-        found = true;
-        break;
-      }
-    }
-    if (!found) {
-      var newOpt = document.createElement("option");
-      newOpt.value = dev;
-      newOpt.text = dev;
-      qDevice.appendChild(newOpt);
-      qDevice.value = dev;
-    }
+    var dev = document.getElementById('qDeviceDropdown').value; if (!dev) return;
+    var qDevice = document.getElementById('qDevice'); var found = false;
+    for (var i = 0; i < qDevice.options.length; i++) { if (qDevice.options[i].value === dev) { qDevice.selectedIndex = i; found = true; break; } }
+    if (!found) { var newOpt = document.createElement('option'); newOpt.value = dev; newOpt.text = dev; qDevice.appendChild(newOpt); qDevice.value = dev; }
+    document.getElementById('qDeviceCustomGroup').classList.add('hidden');
   }
 
   function quickFillSerial() {
-    var sn = document.getElementById("qSerial").value;
-    if (!sn) return;
-
+    var sn = document.getElementById('qSerial').value; if (!sn) return;
     var keys = Object.keys(loadedCasesData);
     for (var i = 0; i < keys.length; i++) {
       var r = loadedCasesData[keys[i]];
       if (r.serial === sn) {
-        if (r.location && r.location !== "غير مسجلة") {
-          document.getElementById("qClient").value = r.location;
-          document.getElementById("qLocation").value = r.location;
+        if (r.location && r.location !== 'غير مسجلة') {
+          var qClient = document.getElementById('qClient');
+          for (var j = 0; j < qClient.options.length; j++) { if (qClient.options[j].value === r.location) { qClient.selectedIndex = j; break; } }
+          document.getElementById('qLocation').value = r.location;
         }
-        if (r.device) {
-          // Try to find in qDevice
-          var qDevice = document.getElementById("qDevice");
-          var found = false;
-          for (var j = 0; j < qDevice.options.length; j++) {
-            if (qDevice.options[j].value === r.device) {
-              qDevice.selectedIndex = j;
-              found = true;
-              break;
-            }
-          }
-          if (!found && r.device && r.device !== "غير محدد" && r.device !== "غير مسجل") {
-            var newOpt = document.createElement("option");
-            newOpt.value = r.device;
-            newOpt.text = r.device;
-            qDevice.appendChild(newOpt);
-            qDevice.value = r.device;
-          }
+        if (r.device && r.device !== 'غير محدد' && r.device !== 'غير مسجل') {
+          var qDevice = document.getElementById('qDevice'); var found = false;
+          for (var k = 0; k < qDevice.options.length; k++) { if (qDevice.options[k].value === r.device) { qDevice.selectedIndex = k; found = true; break; } }
+          if (!found) { var newOpt = document.createElement('option'); newOpt.value = r.device; newOpt.text = r.device; qDevice.appendChild(newOpt); qDevice.value = r.device; }
+          document.getElementById('qDeviceCustomGroup').classList.add('hidden');
         }
         break;
       }
@@ -2164,51 +1298,48 @@
   }
 
   async function submitQuickAdd() {
-    var btn = document.getElementById("qSubmitBtn");
-    var msg = document.getElementById("qStatusMsg");
-    btn.disabled = true;
-    btn.textContent = "جاري الإرسال...";
-    msg.className = "status-msg";
-    msg.style.display = "none";
-
-    var today = new Date().toISOString().split("T")[0];
-    var now = new Date();
-    var hh = (now.getHours() < 10 ? "0" : "") + now.getHours();
-    var mm = (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
-
+    var btn = document.getElementById('qSubmitBtn'); var msg = document.getElementById('qStatusMsg');
+    btn.disabled = true; btn.textContent = 'جاري الإرسال...'; msg.className = 'status-msg'; msg.style.display = 'none';
+    var reportDateVal = document.getElementById('qReportDate').value;
+    var reportDate = '', reportTime = '';
+    if (reportDateVal) {
+      var parts = reportDateVal.split('T');
+      reportDate = parts[0] || '';
+      if (parts[1]) reportTime = parts[1].substring(0, 5);
+    }
+    var qDeviceVal = document.getElementById('qDevice').value;
+    var qDeviceCustom = document.getElementById('qDeviceCustom').value.trim();
+    var finalDevice = (qDeviceVal === '__NEW__' || !qDeviceVal) ? qDeviceCustom : qDeviceVal;
+    var qSerialVal = document.getElementById('qSerialCustom').value.trim() || document.getElementById('qSerial').value;
+    var qReportChannelVal = document.getElementById('qReportChannel').value;
+    if (qReportChannelVal === 'أخرى') qReportChannelVal = document.getElementById('qReportChannelCustom').value.trim() || 'أخرى';
+    var reporterVal = document.getElementById('qReporter').value.trim();
+    var reporterDisplay = reporterVal + (qReportChannelVal ? ' (طريقة الإبلاغ: ' + qReportChannelVal + ')' : '');
+    var dueAtVal = document.getElementById('qDueAt').value;
+    var availAtVal = document.getElementById('qAvailableAt').value;
+    var notes = document.getElementById('qDetails').value.trim() || 'لم تذكر';
     var payload = {
-      actionType: "NEW_QUICK",
-      task: "مهمة سريعة",
-      taskStatus: document.getElementById("qStatus").value,
-      location: document.getElementById("qLocation").value.trim(),
-      device: document.getElementById("qDevice").value,
-      serial: document.getElementById("qSerial").value,
-      engineer: document.getElementById("qEngineer").value,
-      reportDate: today,
-      reportTime: hh + ":" + mm,
-      endDate: today,
-      executionNotes: document.getElementById("qDetails").value.trim() || "لم تذكر",
-      errors: document.getElementById("qErrors").value.trim() || "لا توجد أخطاء",
-      reporter: "مدير القسم",
-      manager: "طارق علام (مدير الصيانة)"
+      actionType: 'NEW_QUICK', task: 'مهمة سريعة',
+      taskStatus: document.getElementById('qStatus').value,
+      location: document.getElementById('qLocation').value.trim(),
+      device: finalDevice, serial: qSerialVal,
+      engineer: document.getElementById('qEngineer').value,
+      reportDate: reportDate, reportTime: reportTime,
+      dueAt: dueAtVal || '', availableAt: availAtVal || '',
+      executionNotes: notes,
+      errors: document.getElementById('qErrors').value.trim() || 'لا توجد أخطاء',
+      reporter: reporterDisplay || 'مدير القسم',
+      manager: 'طارق علام (مدير الصيانة)'
     };
-
     var res = await apiPost(payload);
-    btn.disabled = false;
-    btn.textContent = "إرسال";
-
-    if (res && res.status === "success") {
-      msg.className = "status-msg status-success";
-      msg.style.display = "block";
-      msg.textContent = "تمت الإضافة بنجاح! (" + res.taskId + ") — مهمة #" + (res.dailyOrder || "?") + (res.headerAdded ? " (تم إنشاء Heading اليوم)" : "");
-      setTimeout(function () {
-        hideQuickAdd();
-        loadCases();
-      }, 1500);
+    btn.disabled = false; btn.textContent = 'إرسال';
+    if (res && res.status === 'success') {
+      msg.className = 'status-msg status-success'; msg.style.display = 'block';
+      msg.textContent = 'تمت الإضافة بنجاح! (' + res.taskId + ') — مهمة #' + (res.dailyOrder || '?') + (res.headerAdded ? ' (تم إنشاء Heading اليوم)' : '');
+      setTimeout(function () { hideQuickAdd(); loadCases(); }, 1500);
     } else {
-      msg.className = "status-msg status-error";
-      msg.style.display = "block";
-      msg.textContent = (res && res.message) || "فشل الإرسال";
+      msg.className = 'status-msg status-error'; msg.style.display = 'block';
+      msg.textContent = (res && res.message) || 'فشل الإرسال';
     }
   }
 </script>
