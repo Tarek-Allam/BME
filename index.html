@@ -107,7 +107,7 @@
     .btn-mini:hover { background-color: #0043ce; }
     .btn-export { background-color: #0e6027; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .btn-export:hover { background-color: #09441b; }
-    .btn-quick { background-color: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .btn-quick { background-color: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; position: relative; }
     .btn-quick:hover { background-color: #059669; }
 
     .form-section { background: #fafbfc; border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 20px; }
@@ -215,7 +215,11 @@
     <div class="form-header">
       <h2>نظام توثيق المهام الهندسية</h2>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-quick" onclick="showQuickAdd()">⚡ إضافة سريعة</button>
+        <!-- ✅ v4.5: Quick Add with red badge -->
+        <button type="button" class="btn-quick" onclick="showQuickAdd()">
+          ⚡ إضافة سريعة
+          <span style="position: absolute; top: -8px; left: -8px; background: #dc2626; color: #fff; border-radius: 10px; padding: 2px 6px; font-size: 9px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">سريع</span>
+        </button>
         <button type="button" class="btn-logout" onclick="logout()">تسجيل الخروج</button>
       </div>
     </div>
@@ -322,7 +326,6 @@
             </div>
           </div>
 
-          <!-- ✅ v4.4: removed "الأجهزة المسجلة (Devices)" — only "نوع الجهاز" remains -->
           <div class="form-group">
             <label>نوع الجهاز:</label>
             <select id="deviceSelect" onchange="onDeviceChanged()">
@@ -360,6 +363,31 @@
           <div class="form-group hidden" id="newDeviceGroup">
             <label>اسم الجهاز الجديد:</label>
             <input type="text" id="newDeviceName" placeholder="أدخل طراز الجهاز الجديد">
+          </div>
+
+          <!-- Software Version Info (NEW in v4.5) -->
+          <div class="form-section" style="background: #f0f9ff; border-color: #93c5fd; border-right: 4px solid #0f62fe; margin-top: 16px; margin-bottom: 0; padding: 12px;">
+            <div style="font-weight: 700; font-size: 13px; color: #0a2540; margin-bottom: 10px;">🖥️ معلومات إصدار السوفت وير (Software Version)</div>
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>إصدار السوفت وير الحالي:</label>
+                <input type="text" id="swCurrentVersion" placeholder="مثال: v2.1.3">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>إصدار السوفت وير بعد التحديث:</label>
+                <input type="text" id="swUpdatedVersion" placeholder="مثال: v2.2.0">
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top: 8px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>رقم الباتش (Build):</label>
+                <input type="text" id="swPatchNumber" placeholder="مثال: Build 2026.03">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>تاريخ التحديث:</label>
+                <input type="date" id="swUpdateDate">
+              </div>
+            </div>
           </div>
 
           <div id="deviceAccessoriesGroup" style="margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;">
@@ -504,7 +532,6 @@
   </div>
 </div>
 
-<!-- ═══ QUICK ADD MODAL (v4.4 — no "الأجهزة المسجلة") ═══ -->
 <div id="quickAddModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="modal-head">
@@ -552,7 +579,6 @@
       <input type="text" id="qReportChannelCustom" placeholder="حدد طريقة الإبلاغ">
     </div>
 
-    <!-- ✅ v4.4: removed qDeviceDropdown — only "نوع الجهاز" remains -->
     <div class="form-group">
       <label>نوع الجهاز:</label>
       <select id="qDevice"><option value="">-- اختر جهازاً --</option></select>
@@ -593,7 +619,7 @@
 
 <script>
   // ═══ CONFIG ═══
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz_7cNn2qJ05u0eDUfFsAd1xfVEmbfcyWi4nkfDU58CFhIqNNxV48K2klCqig1Eawkm/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxhpnaWtk9VWuEPV7Cj--3P1K_5VVTPZbYsmT82ZsyNpkO75nF6vm0x726TwDGIdjG4Xg/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
@@ -622,14 +648,9 @@
   function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
   function truncate(str, maxLen) { var s = String(str == null ? "" : str).trim(); return s.length <= maxLen ? s : s.slice(0, maxLen - 1) + "…"; }
 
-  // ✅ Cairo today (not UTC)
   function getCairoToday() {
-    var parts = new Intl.DateTimeFormat('sv-SE', {
-      timeZone: 'Africa/Cairo',
-      year: 'numeric', month: '2-digit', day: '2-digit', hour12: false
-    }).formatToParts(new Date());
-    var map = {};
-    parts.forEach(function (p) { map[p.type] = p.value; });
+    var parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour12: false }).formatToParts(new Date());
+    var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
     return map.year + '-' + map.month + '-' + map.day;
   }
 
@@ -824,12 +845,12 @@
     var actionSelect = document.getElementById("actionType"); var updateOpt = actionSelect.querySelector("option[value='UPDATE']"); var deleteOpt = actionSelect.querySelector("option[value='DELETE']"); if (updateOpt) updateOpt.disabled = !isAdmin; if (deleteOpt) deleteOpt.disabled = !isAdmin;
     var resetBtn = document.getElementById("resetCounterBtn"); if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
     renderEngineersUI(); resetAccessoriesFields(); toggleAccessoriesVisibility(document.getElementById("taskSelect").value); renderChecklistForTask(); updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
-    // ✅ Cairo today
+    // ✅ v4.5: Always set dates to Cairo today
     var today = getCairoToday();
-    if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
-    if (!document.getElementById("endDate").value) document.getElementById("endDate").value = today;
-    if (!document.getElementById("demoStartDate").value) document.getElementById("demoStartDate").value = today;
-    if (!document.getElementById("demoEndDate").value) document.getElementById("demoEndDate").value = today;
+    document.getElementById("reportDate").value = today;
+    document.getElementById("endDate").value = today;
+    document.getElementById("demoStartDate").value = today;
+    document.getElementById("demoEndDate").value = today;
     if (!document.getElementById("reportTime").value) { var now = new Date(); document.getElementById("reportTime").value = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes(); }
     updateJobPreview(); loadCases();
   }
@@ -846,7 +867,18 @@
       taskGroup.classList.remove("hidden"); loadCases();
       if (action === "DELETE") { detailsBody.classList.add("hidden"); submitBtn.innerText = "تأكيد حذف البلاغ المحدد"; submitBtn.style.backgroundColor = "#da1e28"; }
       else { detailsBody.classList.remove("hidden"); submitBtn.innerText = "تحديث التقرير وتوثيقه بالمستند"; submitBtn.style.backgroundColor = "var(--primary-color)"; }
-    } else { taskGroup.classList.add("hidden"); detailsBody.classList.remove("hidden"); submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند"; submitBtn.style.backgroundColor = "var(--primary-color)"; }
+    } else {
+      taskGroup.classList.add("hidden"); detailsBody.classList.remove("hidden"); submitBtn.innerText = "حفظ التقرير وتوثيقه بالمستند"; submitBtn.style.backgroundColor = "var(--primary-color)";
+      // ✅ v4.5: reset dates when switching to NEW
+      if (action === "NEW") {
+        var today = getCairoToday();
+        document.getElementById("reportDate").value = today;
+        document.getElementById("endDate").value = today;
+        document.getElementById("demoStartDate").value = today;
+        document.getElementById("demoEndDate").value = today;
+        updateJobPreview();
+      }
+    }
   }
 
   function toggleInput(selectId, targetGroupId, triggerValue) { var select = document.getElementById(selectId); var group = document.getElementById(targetGroupId); if (select.value === triggerValue) group.classList.remove("hidden"); else group.classList.add("hidden"); }
@@ -902,7 +934,7 @@
   }
 
   function resetAccessoriesFields() {
-    ["printerType", "printerModel", "printerSerial", "upsType", "upsModel", "upsSerial"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
+    ["printerType", "printerModel", "printerSerial", "upsType", "upsModel", "upsSerial", "swCurrentVersion", "swUpdatedVersion", "swPatchNumber", "swUpdateDate"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
     var list = document.getElementById("extraAccessoriesList"); if (list) { list.innerHTML = ""; addExtraAccessoryRow(); }
   }
 
@@ -918,6 +950,15 @@
     if (ups.type || ups.model || ups.serial) parts.push("UPS: النوع=" + (ups.type || "-") + " | الموديل=" + (ups.model || "-") + " | S/N=" + (ups.serial || "-"));
     extras.forEach(function (ex, i) { parts.push("ملحق إضافي (" + (i + 1) + "): النوع=" + (ex.type || "-") + " | الموديل=" + (ex.model || "-") + " | S/N=" + (ex.serial || "-")); });
     return { printer: printer, ups: ups, additionalAccessories: extras, summaryText: parts.length > 0 ? "[ملحقات الجهاز: " + parts.join(" ؛ ") + "]" : "" };
+  }
+
+  // ✅ v4.5: collect software version data
+  function collectSoftwareData() {
+    var cur = (document.getElementById("swCurrentVersion")?.value || "").trim();
+    var upd = (document.getElementById("swUpdatedVersion")?.value || "").trim();
+    var patch = (document.getElementById("swPatchNumber")?.value || "").trim();
+    var dt = (document.getElementById("swUpdateDate")?.value || "").trim();
+    return { current: cur, updated: upd, patch: patch, date: dt };
   }
 
   function onTaskTypeChanged() {
@@ -940,9 +981,6 @@
     sel.innerHTML = "<option value=''>" + placeholderText + "</option>";
     (items || []).forEach(function (item) { var opt = document.createElement("option"); opt.value = item; opt.text = item; sel.appendChild(opt); });
   }
-
-  // ✅ v4.4: removed populateDeviceDropdown + applySelectedDevice
-  // (devicesList is no longer used)
 
   function applySelectedClient() { var val = document.getElementById("clientDropdownSelect").value; if (val) document.getElementById("location").value = val; }
 
@@ -996,7 +1034,6 @@
       if (Array.isArray(data.engineers) && data.engineers.length > 0) { engineersList = data.engineers; renderEngineersUI(); }
       populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
       populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --");
-      // ✅ v4.4: removed populateDeviceDropdown — devicesList no longer used
       populateMonthFilter();
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
@@ -1163,12 +1200,30 @@
       if (checkedChecklist.length > 0) execNotes = "[SOP المنفذ: " + checkedChecklist.join(" + ") + "] " + execNotes;
       if (taskVal.includes("تركيب جهاز ديمو")) execNotes = "[فترة الديمو من " + demoStart + " إلى " + demoEnd + "] - " + execNotes;
       var accData = collectAccessoriesData(); if (accData.summaryText) execNotes = accData.summaryText + " " + execNotes;
+      // ✅ v4.5: software version data
+      var swData = collectSoftwareData();
+      if (swData.current || swData.updated || swData.patch || swData.date) {
+        var swParts = [];
+        if (swData.current) swParts.push("إصدار حالي=" + swData.current);
+        if (swData.updated) swParts.push("بعد التحديث=" + swData.updated);
+        if (swData.patch) swParts.push("باتش=" + swData.patch);
+        if (swData.date) swParts.push("تاريخ التحديث=" + swData.date);
+        execNotes = "[سوفت وير: " + swParts.join(" | ") + "] " + execNotes;
+      }
       payload.accessories = accData;
+      payload.swCurrentVersion = swData.current;
+      payload.swUpdatedVersion = swData.updated;
+      payload.swPatchNumber = swData.patch;
+      payload.swUpdateDate = swData.date;
       var encodedFiles = await readFilesAsBase64(fileInput ? fileInput.files : null);
       payload.task = taskVal; payload.location = locationVal; payload.taskStatus = taskStatusVal; payload.device = deviceVal;
       payload.serial = document.getElementById("serialNumber").value.trim(); payload.reporter = document.getElementById("reporterSelect").value;
       payload.manager = document.getElementById("responsibleManager").value; payload.engineer = getSelectedEngineers() || engineersList[0];
-      payload.reportDate = document.getElementById("reportDate").value; payload.reportTime = document.getElementById("reportTime").value;
+      // ✅ v4.5: ensure reportDate is today (Cairo) if empty
+      var reportDateInput = document.getElementById("reportDate").value;
+      var reportDateFinal = (reportDateInput && /^\d{4}-\d{2}-\d{2}$/.test(reportDateInput)) ? reportDateInput : getCairoToday();
+      payload.reportDate = reportDateFinal;
+      payload.reportTime = document.getElementById("reportTime").value;
       payload.endDate = document.getElementById("endDate").value; payload.executionNotes = execNotes.trim();
       payload.results = document.getElementById("results").value.trim(); payload.errors = document.getElementById("errors").value.trim();
       payload.attachments = encodedFiles;
@@ -1191,7 +1246,7 @@
     submitBtn.disabled = false; submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
   });
 
-  // ═══ QUICK ADD (v4.4 — no qDeviceDropdown) ═══
+  // ═══ QUICK ADD ═══
   function qSetNowCairo() {
     var parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
     var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
@@ -1299,8 +1354,6 @@
     var availAtVal = document.getElementById('qAvailableAt').value;
 
     var notes = document.getElementById('qDetails').value.trim() || 'لم تذكر';
-
-    // ✅ Cairo today — if no date picked
     var finalReportDate = reportDate || getCairoToday();
 
     var payload = {
