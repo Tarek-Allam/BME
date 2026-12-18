@@ -147,7 +147,6 @@
 </head>
 <body>
 
-<!-- ═══ LOGIN ═══ -->
 <div id="loginSection" class="login-wrapper">
   <div class="login-header">
     <h2>تسجيل الدخول للنظام</h2>
@@ -167,7 +166,6 @@
   <div id="loginStatusMsg" class="status-msg"></div>
 </div>
 
-<!-- ═══ MAIN APP ═══ -->
 <div id="mainAppSection" class="container hidden">
 
   <div class="profile-card">
@@ -210,7 +208,7 @@
       <label>كلمة المرور الجديدة:</label>
       <input type="password" id="cfgNewPass" placeholder="كلمة مرور جديدة">
     </div>
-    <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في Properties</button>
+    <button type="button" class="btn-submit" style="padding: 10px; font-size: 14px;" onclick="saveIntegrationConfig()">حفظ الإعدادات في ScriptProperties</button>
   </div>
 
   <div class="form-wrapper">
@@ -222,7 +220,6 @@
       </div>
     </div>
 
-    <!-- Analytics -->
     <div class="analytics-panel">
       <div class="analytics-title">
         <span>تحليل بيانات المهام والحالات والمهندسين</span>
@@ -242,7 +239,6 @@
       </div>
     </div>
 
-    <!-- Main Form -->
     <form id="medicalForm">
 
       <div class="form-section" style="background-color: var(--accent-blue); border-color: #b8d5ff;">
@@ -326,46 +322,39 @@
             </div>
           </div>
 
-          <div class="grid-2">
-            <div class="form-group">
-              <label>الأجهزة المسجلة سابقاً (Devices):</label>
-              <select id="deviceDropdownSelect" onchange="applySelectedDevice()">
-                <option value="">-- اختر جهازاً مسجلاً سابقاً --</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>نوع الجهاز:</label>
-              <select id="deviceSelect" onchange="onDeviceChanged()">
-                <option value="INTALIGHT DREAM OCTA VG100D">INTALIGHT DREAM OCTA VG100D</option>
-                <option value="INTALIGHT DREAM OCTA VG200D">INTALIGHT DREAM OCTA VG200D</option>
-                <option value="INTALIGHT DREAM OCTA VG200C">INTALIGHT DREAM OCTA VG200C</option>
-                <option value="OPTOVUE SOLIX OCTA">OPTOVUE SOLIX OCTA</option>
-                <option value="OPTOVUE XRAVANTI OCTA">OPTOVUE XRAVANTI OCTA</option>
-                <option value="OPTOVUE IVUE80 OCT">OPTOVUE IVUE80 OCT</option>
-                <option value="OPTOVUE ISCAN OCT">OPTOVUE ISCAN OCT</option>
-                <option value="OPTOVUE RTVUE100 OCT">OPTOVUE RTVUE100 OCT</option>
-                <option value="MOVU Argos AS OCT">MOVU Argos AS OCT</option>
-                <option value="DGH Ocular UltraSound A/B Scan">DGH Ocular UltraSound A/B Scan</option>
-                <option value="DGH Ocular UltraSound A/B Scan and UBM">DGH Ocular UltraSound A/B Scan and UBM</option>
-                <option value="MicroClear Apollo Laser Retinal Fundus Camera RB">MicroClear Apollo Laser Retinal Fundus Camera RB</option>
-                <option value="MicroClear Apollo Laser Retinal Fundus Camera RGB v1.0">MicroClear Apollo Laser Retinal Fundus Camera RGB v1.0</option>
-                <option value="MicroClear ApolloLaser Retinal Fundus Camera RGB v2.0">MicroClear ApolloLaser Retinal Fundus Camera RGB v2.0</option>
-                <option value="RODENSTOCK Perimat Visual Field">RODENSTOCK Perimat Visual Field</option>
-                <option value="RODENSTOCK Perimat2 Visual Field">RODENSTOCK Perimat2 Visual Field</option>
-                <option value="RODENSTOCK Refraction Unit 500">RODENSTOCK Refraction Unit 500</option>
-                <option value="RODENSTOCK Refraction Unit 1000">RODENSTOCK Refraction Unit 1000</option>
-                <option value="RODENSTOCK Tonometer Topascope">RODENSTOCK Tonometer Topascope</option>
-                <option value="Visionix Tulip Screen Portable Autorefractor autokeratometer">Visionix Tulip Screen Portable Autorefractor autokeratometer</option>
-                <option value="Visionix Tulip sidetube Portable Autorefractor autokeratometer">Visionix Tulip sidetube Portable Autorefractor autokeratometer</option>
-                <option value="REXONE EYE Resono Dry Eye Treatment">REXONE EYE Resono Dry Eye Treatment</option>
-                <option value="SBM Dry Eye Diagnostics OS-1000">SBM Dry Eye Diagnostics OS-1000</option>
-                <option value="Peschke PXL Corneal Cross linking SAPPHIRE 318">Peschke PXL Corneal Cross linking SAPPHIRE 318</option>
-                <option value="Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer">Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer</option>
-                <option value="ENBIO Autoclave">ENBIO Autoclave</option>
-                <option value="W&H Autoclave">W&H Autoclave</option>
-                <option value="NEW_DEVICE">إضافة جهاز جديد...</option>
-              </select>
-            </div>
+          <!-- ✅ v4.4: removed "الأجهزة المسجلة (Devices)" — only "نوع الجهاز" remains -->
+          <div class="form-group">
+            <label>نوع الجهاز:</label>
+            <select id="deviceSelect" onchange="onDeviceChanged()">
+              <option value="INTALIGHT DREAM OCTA VG100D">INTALIGHT DREAM OCTA VG100D</option>
+              <option value="INTALIGHT DREAM OCTA VG200D">INTALIGHT DREAM OCTA VG200D</option>
+              <option value="INTALIGHT DREAM OCTA VG200C">INTALIGHT DREAM OCTA VG200C</option>
+              <option value="OPTOVUE SOLIX OCTA">OPTOVUE SOLIX OCTA</option>
+              <option value="OPTOVUE XRAVANTI OCTA">OPTOVUE XRAVANTI OCTA</option>
+              <option value="OPTOVUE IVUE80 OCT">OPTOVUE IVUE80 OCT</option>
+              <option value="OPTOVUE ISCAN OCT">OPTOVUE ISCAN OCT</option>
+              <option value="OPTOVUE RTVUE100 OCT">OPTOVUE RTVUE100 OCT</option>
+              <option value="MOVU Argos AS OCT">MOVU Argos AS OCT</option>
+              <option value="DGH Ocular UltraSound A/B Scan">DGH Ocular UltraSound A/B Scan</option>
+              <option value="DGH Ocular UltraSound A/B Scan and UBM">DGH Ocular UltraSound A/B Scan and UBM</option>
+              <option value="MicroClear Apollo Laser Retinal Fundus Camera RB">MicroClear Apollo Laser Retinal Fundus Camera RB</option>
+              <option value="MicroClear Apollo Laser Retinal Fundus Camera RGB v1.0">MicroClear Apollo Laser Retinal Fundus Camera RGB v1.0</option>
+              <option value="MicroClear ApolloLaser Retinal Fundus Camera RGB v2.0">MicroClear ApolloLaser Retinal Fundus Camera RGB v2.0</option>
+              <option value="RODENSTOCK Perimat Visual Field">RODENSTOCK Perimat Visual Field</option>
+              <option value="RODENSTOCK Perimat2 Visual Field">RODENSTOCK Perimat2 Visual Field</option>
+              <option value="RODENSTOCK Refraction Unit 500">RODENSTOCK Refraction Unit 500</option>
+              <option value="RODENSTOCK Refraction Unit 1000">RODENSTOCK Refraction Unit 1000</option>
+              <option value="RODENSTOCK Tonometer Topascope">RODENSTOCK Tonometer Topascope</option>
+              <option value="Visionix Tulip Screen Portable Autorefractor autokeratometer">Visionix Tulip Screen Portable Autorefractor autokeratometer</option>
+              <option value="Visionix Tulip sidetube Portable Autorefractor autokeratometer">Visionix Tulip sidetube Portable Autorefractor autokeratometer</option>
+              <option value="REXONE EYE Resono Dry Eye Treatment">REXONE EYE Resono Dry Eye Treatment</option>
+              <option value="SBM Dry Eye Diagnostics OS-1000">SBM Dry Eye Diagnostics OS-1000</option>
+              <option value="Peschke PXL Corneal Cross linking SAPPHIRE 318">Peschke PXL Corneal Cross linking SAPPHIRE 318</option>
+              <option value="Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer">Sterlink Plasmapp FPS-15s-Plus Low temp Plasma sterilizer</option>
+              <option value="ENBIO Autoclave">ENBIO Autoclave</option>
+              <option value="W&H Autoclave">W&H Autoclave</option>
+              <option value="NEW_DEVICE">إضافة جهاز جديد...</option>
+            </select>
           </div>
 
           <div class="form-group hidden" id="newDeviceGroup">
@@ -515,7 +504,7 @@
   </div>
 </div>
 
-<!-- ═══ QUICK ADD MODAL ═══ -->
+<!-- ═══ QUICK ADD MODAL (v4.4 — no "الأجهزة المسجلة") ═══ -->
 <div id="quickAddModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="modal-head">
@@ -563,10 +552,7 @@
       <input type="text" id="qReportChannelCustom" placeholder="حدد طريقة الإبلاغ">
     </div>
 
-    <div class="form-group">
-      <label>الأجهزة المسجلة (Devices):</label>
-      <select id="qDeviceDropdown" onchange="quickFillDeviceFromDropdown()"><option value="">-- اختر جهازاً مسجلاً --</option></select>
-    </div>
+    <!-- ✅ v4.4: removed qDeviceDropdown — only "نوع الجهاز" remains -->
     <div class="form-group">
       <label>نوع الجهاز:</label>
       <select id="qDevice"><option value="">-- اختر جهازاً --</option></select>
@@ -635,6 +621,17 @@
   function escapeHtml(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   function escapeAttr(s) { return escapeHtml(s).replace(/'/g,"&#39;"); }
   function truncate(str, maxLen) { var s = String(str == null ? "" : str).trim(); return s.length <= maxLen ? s : s.slice(0, maxLen - 1) + "…"; }
+
+  // ✅ Cairo today (not UTC)
+  function getCairoToday() {
+    var parts = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Africa/Cairo',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour12: false
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return map.year + '-' + map.month + '-' + map.day;
+  }
 
   async function apiPost(bodyObj) {
     try {
@@ -827,7 +824,8 @@
     var actionSelect = document.getElementById("actionType"); var updateOpt = actionSelect.querySelector("option[value='UPDATE']"); var deleteOpt = actionSelect.querySelector("option[value='DELETE']"); if (updateOpt) updateOpt.disabled = !isAdmin; if (deleteOpt) deleteOpt.disabled = !isAdmin;
     var resetBtn = document.getElementById("resetCounterBtn"); if (resetBtn) resetBtn.classList.toggle("hidden", !isAdmin);
     renderEngineersUI(); resetAccessoriesFields(); toggleAccessoriesVisibility(document.getElementById("taskSelect").value); renderChecklistForTask(); updateDeviceSopLink(document.getElementById("deviceSelect").value, false);
-    var today = new Date().toISOString().split("T")[0];
+    // ✅ Cairo today
+    var today = getCairoToday();
     if (!document.getElementById("reportDate").value) document.getElementById("reportDate").value = today;
     if (!document.getElementById("endDate").value) document.getElementById("endDate").value = today;
     if (!document.getElementById("demoStartDate").value) document.getElementById("demoStartDate").value = today;
@@ -943,22 +941,8 @@
     (items || []).forEach(function (item) { var opt = document.createElement("option"); opt.value = item; opt.text = item; sel.appendChild(opt); });
   }
 
-  function populateDeviceDropdown(devicesList) {
-    var sel = document.getElementById("deviceDropdownSelect"); if (!sel) return;
-    var prev = sel.value;
-    sel.innerHTML = "<option value=''>-- اختر جهازاً مسجلاً سابقاً --</option>";
-    (devicesList || []).forEach(function (dev) { var opt = document.createElement("option"); opt.value = dev; opt.text = dev; sel.appendChild(opt); });
-    if (prev && (devicesList || []).indexOf(prev) !== -1) sel.value = prev;
-  }
-
-  function applySelectedDevice() {
-    var dev = document.getElementById("deviceDropdownSelect").value; if (!dev) return;
-    var deviceSelect = document.getElementById("deviceSelect"); var found = false;
-    for (var i = 0; i < deviceSelect.options.length; i++) { if (deviceSelect.options[i].value === dev) { deviceSelect.selectedIndex = i; found = true; break; } }
-    if (found) { document.getElementById("newDeviceGroup").classList.add("hidden"); document.getElementById("newDeviceName").value = ""; }
-    else { deviceSelect.value = "NEW_DEVICE"; document.getElementById("newDeviceGroup").classList.remove("hidden"); document.getElementById("newDeviceName").value = dev; }
-    updateDeviceSopLink(deviceSelect.value, false);
-  }
+  // ✅ v4.4: removed populateDeviceDropdown + applySelectedDevice
+  // (devicesList is no longer used)
 
   function applySelectedClient() { var val = document.getElementById("clientDropdownSelect").value; if (val) document.getElementById("location").value = val; }
 
@@ -1012,7 +996,7 @@
       if (Array.isArray(data.engineers) && data.engineers.length > 0) { engineersList = data.engineers; renderEngineersUI(); }
       populateDropdownList("clientDropdownSelect", data.clientsList || [], "-- اختر جهة مسجلة سابقاً أو اكتب جهة جديدة --");
       populateDropdownList("serialDropdownSelect", data.serialsList || [], "-- اختر S/N مسجل سابقاً (تعبئة تلقائية + سجل الصيانة) --");
-      populateDeviceDropdown(data.devicesList || []);
+      // ✅ v4.4: removed populateDeviceDropdown — devicesList no longer used
       populateMonthFilter();
       var keys = Object.keys(loadedCasesData);
       if (keys.length > 0) {
@@ -1119,7 +1103,7 @@
     records.forEach(function (r) { var it = r.item; lines.push([r.id, it.task, it.status, it.location, it.device, it.serial, it.engineer, it.reportDate, it.endDate, it.notes, it.results, it.errors].map(csvEscape).join(",")); });
     var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     var url = URL.createObjectURL(blob);
-    var a = document.createElement("a"); a.href = url; a.download = "biomedical_tasks_export_" + new Date().toISOString().split("T")[0] + ".csv";
+    var a = document.createElement("a"); a.href = url; a.download = "biomedical_tasks_export_" + getCairoToday() + ".csv";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   }
 
@@ -1207,7 +1191,7 @@
     submitBtn.disabled = false; submitBtn.innerText = (actionType === "DELETE") ? "تأكيد حذف البلاغ المحدد" : "حفظ التقرير وتوثيقه بالمستند";
   });
 
-  // ═══ QUICK ADD ═══
+  // ═══ QUICK ADD (v4.4 — no qDeviceDropdown) ═══
   function qSetNowCairo() {
     var parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
     var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
@@ -1222,15 +1206,13 @@
 
   function showQuickAdd() {
     var modal = document.getElementById('quickAddModal'); modal.classList.remove('hidden');
-    var clientsSet = {}, devicesSet = {}, serialsSet = {};
+    var clientsSet = {}, serialsSet = {};
     Object.keys(loadedCasesData).forEach(function (id) {
       var r = loadedCasesData[id];
       if (r.location && r.location !== 'غير مسجلة') clientsSet[r.location] = true;
-      if (r.device && r.device !== 'غير محدد' && r.device !== 'غير مسجل') devicesSet[r.device] = true;
       if (r.serial && r.serial !== 'غير مسجل') serialsSet[r.serial] = true;
     });
     populateQuickSelect('qClient', Object.keys(clientsSet).sort(), '-- اختر جهة مسجلة --');
-    populateQuickSelect('qDeviceDropdown', Object.keys(devicesSet).sort(), '-- اختر جهازاً مسجلاً --');
     populateQuickSelect('qSerial', Object.keys(serialsSet).sort(), '-- اختر S/N مسجل --');
     var mainDeviceSelect = document.getElementById('deviceSelect');
     var qDevice = document.getElementById('qDevice');
@@ -1267,14 +1249,6 @@
 
   function quickFillClient() { var val = document.getElementById('qClient').value; if (val) document.getElementById('qLocation').value = val; }
 
-  function quickFillDeviceFromDropdown() {
-    var dev = document.getElementById('qDeviceDropdown').value; if (!dev) return;
-    var qDevice = document.getElementById('qDevice'); var found = false;
-    for (var i = 0; i < qDevice.options.length; i++) { if (qDevice.options[i].value === dev) { qDevice.selectedIndex = i; found = true; break; } }
-    if (!found) { var newOpt = document.createElement('option'); newOpt.value = dev; newOpt.text = dev; qDevice.appendChild(newOpt); qDevice.value = dev; }
-    document.getElementById('qDeviceCustomGroup').classList.add('hidden');
-  }
-
   function quickFillSerial() {
     var sn = document.getElementById('qSerial').value; if (!sn) return;
     var keys = Object.keys(loadedCasesData);
@@ -1300,6 +1274,7 @@
   async function submitQuickAdd() {
     var btn = document.getElementById('qSubmitBtn'); var msg = document.getElementById('qStatusMsg');
     btn.disabled = true; btn.textContent = 'جاري الإرسال...'; msg.className = 'status-msg'; msg.style.display = 'none';
+
     var reportDateVal = document.getElementById('qReportDate').value;
     var reportDate = '', reportTime = '';
     if (reportDateVal) {
@@ -1307,32 +1282,44 @@
       reportDate = parts[0] || '';
       if (parts[1]) reportTime = parts[1].substring(0, 5);
     }
+
     var qDeviceVal = document.getElementById('qDevice').value;
     var qDeviceCustom = document.getElementById('qDeviceCustom').value.trim();
     var finalDevice = (qDeviceVal === '__NEW__' || !qDeviceVal) ? qDeviceCustom : qDeviceVal;
+
     var qSerialVal = document.getElementById('qSerialCustom').value.trim() || document.getElementById('qSerial').value;
+
     var qReportChannelVal = document.getElementById('qReportChannel').value;
     if (qReportChannelVal === 'أخرى') qReportChannelVal = document.getElementById('qReportChannelCustom').value.trim() || 'أخرى';
+
     var reporterVal = document.getElementById('qReporter').value.trim();
     var reporterDisplay = reporterVal + (qReportChannelVal ? ' (طريقة الإبلاغ: ' + qReportChannelVal + ')' : '');
+
     var dueAtVal = document.getElementById('qDueAt').value;
     var availAtVal = document.getElementById('qAvailableAt').value;
+
     var notes = document.getElementById('qDetails').value.trim() || 'لم تذكر';
+
+    // ✅ Cairo today — if no date picked
+    var finalReportDate = reportDate || getCairoToday();
+
     var payload = {
       actionType: 'NEW_QUICK', task: 'مهمة سريعة',
       taskStatus: document.getElementById('qStatus').value,
       location: document.getElementById('qLocation').value.trim(),
       device: finalDevice, serial: qSerialVal,
       engineer: document.getElementById('qEngineer').value,
-      reportDate: reportDate, reportTime: reportTime,
+      reportDate: finalReportDate, reportTime: reportTime,
       dueAt: dueAtVal || '', availableAt: availAtVal || '',
       executionNotes: notes,
       errors: document.getElementById('qErrors').value.trim() || 'لا توجد أخطاء',
       reporter: reporterDisplay || 'مدير القسم',
       manager: 'طارق علام (مدير الصيانة)'
     };
+
     var res = await apiPost(payload);
     btn.disabled = false; btn.textContent = 'إرسال';
+
     if (res && res.status === 'success') {
       msg.className = 'status-msg status-success'; msg.style.display = 'block';
       msg.textContent = 'تمت الإضافة بنجاح! (' + res.taskId + ') — مهمة #' + (res.dailyOrder || '?') + (res.headerAdded ? ' (تم إنشاء Heading اليوم)' : '');
