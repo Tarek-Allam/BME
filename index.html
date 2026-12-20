@@ -172,13 +172,12 @@
     <div class="profile-info">
       <h3>Eng. Tarek Allam <span id="roleBadge" class="badge-verified">Biomedical Service Lead</span></h3>
       <p id="activeUserLabel">System Management & Documentation</p>
-    </div>
-    <div class="action-btns">
-      <a href="sop_template_page.html" class="header-btn">فهرس SOPs الأجهزة</a>
-      <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
-      <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn">فتح المستند</a>
-      <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
-    </div>
+  <div class="action-btns">
+    <a href="sop_template_page.html" class="header-btn">فهرس SOPs الأجهزة</a>
+    <button type="button" id="toggleSettingsBtn" class="header-btn hidden" onclick="toggleAdminSettings()">إعدادات الأمان والربط</button>
+    <a href="https://docs.google.com/document/d/1lRtJn33qK8Ozlv0C7zCtmJpBU-N4VXqvyYnQEnj-aGk/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="header-btn" title="فتح مستند الأرشيف الرئيسي">📄 فتح المستند</a>
+    <a href="https://docs.google.com/document/d/1cM5PS6pLmPUugY3NiY4Ojtlrlp35eVweX6NC3JCjYjs/edit?tab=t.gq5pgei60kdf" target="_blank" rel="noopener noreferrer" class="header-btn" title="فتح مستند السجل اليومي" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; border-color: #10b981;">📅 السجل اليومي</a>
+    <a href="https://www.linkedin.com/in/tarekallam-bme/" target="_blank" rel="noopener noreferrer" class="header-btn">LinkedIn</a>
   </div>
 
   <div id="adminSettingsPanel" class="form-wrapper hidden" style="margin-bottom: 20px; border: 1.5px solid #93c5fd;">
@@ -619,7 +618,7 @@
 
 <script>
   // ═══ CONFIG ═══
-  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz9l-rC4xvGMqmOYJb6UpQAFWnWsjWjJmo1zoI0574WndrzzR_kbA6ShCFQuPmfUB_b5Q/exec";
+  const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbw6wI6mrJFZTMkpGxMFy4946rbU8MT-f5rs3O3V1npGE0YwS6otO02PN-w3UZtWMTFLsw/exec";
   const GITHUB_CHECKLIST_URL = "./resources/checklists.json";
   const MAX_TOTAL_UPLOAD_BYTES = 15 * 1024 * 1024;
 
